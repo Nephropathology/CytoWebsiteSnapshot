@@ -1,4 +1,8 @@
 {
- "pick": "b1",
- "dials": {}
+ "pick": "b32",
+ "dials": {
+  "glow": 0.81,
+  "corner": 0,
+  "depth": 0.62
+ }
 }

@@ -1,4 +1,7 @@
 {
- "pick": "f1",
- "dials": {}
+ "pick": "f12",
+ "dials": {
+  "glow": 0,
+  "ease": 390
+ }
 }

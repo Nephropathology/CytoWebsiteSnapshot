@@ -1,4 +1,7 @@
 {
- "pick": "d14",
- "dials": {}
+ "pick": "d38",
+ "dials": {
+  "ground": 0.32,
+  "glow": 1
+ }
 }

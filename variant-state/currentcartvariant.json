@@ -1,4 +1,7 @@
 {
- "pick": "c2",
- "dials": {}
+ "pick": "c11",
+ "dials": {
+  "alpha": 0.78,
+  "blur": 5
+ }
 }

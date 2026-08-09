@@ -1,4 +1,8 @@
 {
- "pick": "k2",
- "dials": {}
+ "pick": "k11",
+ "dials": {
+  "blur": 8,
+  "alpha": 0.51,
+  "border": 0
+ }
 }

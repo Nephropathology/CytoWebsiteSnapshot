@@ -1,4 +1,14 @@
 {
  "pick": "o9",
- "dials": {}
+ "dials": {
+  "tint": 0.7,
+  "disp": 0.245,
+  "reflect": 0.56,
+  "transp": 1,
+  "rough": 0.15,
+  "rim": 2,
+  "ember": 0.49,
+  "moons": 1.27,
+  "orbit": 1.24
+ }
 }
