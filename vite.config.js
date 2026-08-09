@@ -21,9 +21,6 @@ const MIME = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm',
   '.avif': 'image/avif', '.pdf': 'application/pdf',
-  // SNAPSHOT copy: the app boot-fetches /variant-state/*.json which lives at this
-  // folder's root, outside public/ - let the dev middleware serve it too.
-  '.json': 'application/json',
 };
 
 function serveRootAssets() {
@@ -34,7 +31,20 @@ function serveRootAssets() {
       server.middlewares.use((req, res, next) => {
         const url = decodeURIComponent((req.url || '').split('?')[0]);
         const ext = path.extname(url).toLowerCase();
-        if (!MIME[ext]) return next(); // only take over media requests
+        // SNAPSHOT copy: the app boot-fetches /variant-state/*.json from the folder
+        // root, outside public/. ONLY that path may serve raw JSON - src/content/*.json
+        // are ES MODULE imports that need vite's transform, and serving them raw
+        // breaks every content page ("failed to fetch dynamically imported module").
+        const isVariantState = url.startsWith('/variant-state/') && ext === '.json';
+        if (!MIME[ext] && !isVariantState) return next(); // only take over media requests
+        if (isVariantState) {
+          const f = path.normalize(path.join(PROJECT_ROOT, url));
+          if (!f.startsWith(PROJECT_ROOT) || !fs.existsSync(f)) return next();
+          res.setHeader('Content-Type', 'application/json');
+          res.setHeader('Cache-Control', 'no-cache');
+          fs.createReadStream(f).pipe(res);
+          return;
+        }
         if (fs.existsSync(path.join(PUBLIC_DIR, url))) return next(); // let vite serve public/
         const file = path.normalize(path.join(PROJECT_ROOT, url));
         if (!file.startsWith(PROJECT_ROOT) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return next();
