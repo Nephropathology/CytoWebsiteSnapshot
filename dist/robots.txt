@@ -1,0 +1,5 @@
+# CytoLED snapshot review host - not for indexing (Maurits 2026-08-10).
+# The real signal is the <meta name="robots" content="noindex, nofollow"> tag
+# on every page; this file additionally asks well-behaved crawlers to stay out.
+User-agent: *
+Disallow: /
