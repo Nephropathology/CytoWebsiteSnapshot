@@ -1,0 +1,33 @@
+/* SNAPSHOT LOCK 2026-08-10: selective Carbon build.
+   The old main.jsx imported @carbon/styles/css/styles.css - every component
+   Carbon ships, ~650 kB of the 1.26 MB render-blocking stylesheet, at a few
+   percent coverage. This subset emits: reset, default type, the white-theme
+   token base at :root (index.scss re-themes day/night under
+   [data-carbon-theme=...]), and ONLY the components this site renders:
+   Accordion, Button, ClickableTile, ContentSwitcher, DataTable, Tag,
+   TextArea, TextInput (+ form base). Fonts stay self-hosted in index.scss,
+   so Carbon's own @font-face emission is off. */
+@use '@carbon/styles/scss/config' with (
+  $css--font-face: false,
+  $css--reset: true,
+  $css--default-type: true
+);
+@use '@carbon/styles/scss/themes';
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/reset';
+@use '@carbon/styles/scss/type';
+@use '@carbon/styles/scss/components/accordion';
+@use '@carbon/styles/scss/components/button';
+@use '@carbon/styles/scss/components/tile';
+@use '@carbon/styles/scss/components/content-switcher';
+@use '@carbon/styles/scss/components/data-table';
+@use '@carbon/styles/scss/components/tag';
+@use '@carbon/styles/scss/components/text-area';
+@use '@carbon/styles/scss/components/text-input';
+@use '@carbon/styles/scss/components/form';
+
+/* the white token base styles.css used to put at :root - index.scss overrides
+   per data-carbon-theme once circadian.jsx stamps the attribute */
+:root {
+  @include theme.theme(themes.$white);
+}

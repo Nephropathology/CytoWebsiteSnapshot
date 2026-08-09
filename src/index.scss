@@ -1597,38 +1597,7 @@ h3 {
 /* Maurits 2026-07-23 PHONE hero variants (data-hero, temporary picker):
    H2 = instrument big + one title line + the time readout only;
    H3 = the instrument full size, no text at all. Desktop untouched. */
-@media (width <= 820px) {
-  [data-hero="h2"] .inst-eyebrow,
-  [data-hero="h2"] .inst-sub,
-  [data-hero="h2"] .inst-readout .hint {
-    display: none;
-  }
 
-  [data-hero="h2"] .inst-stage--big {
-    inline-size: min(70svh, 91vw); /* 94vw let the Glasses orb label graze the edge */
-  }
-
-  [data-hero="h2"] .inst-title {
-    font-size: clamp(1.3rem, 5.6vw, 1.7rem);
-  }
-
-  [data-hero="h2"] .inst-hero--big {
-    gap: $spacing-04;
-  }
-
-  [data-hero="h3"] .inst-aside {
-    display: none;
-  }
-
-  [data-hero="h3"] .inst-stage--big {
-    inline-size: min(74svh, 90vw); /* 96vw pushed the Glasses orb off the right edge */
-  }
-
-  [data-hero="h3"] .inst-hero--big {
-    justify-content: center;
-    min-block-size: calc(100svh - 4.5rem);
-  }
-}
 
 /* the compact row must NEVER wrap into a second bar (it measured 103px at
    390w with the full wordmark): small phones get a smaller brand mark (the
@@ -1653,9 +1622,7 @@ h3 {
    (C4 clipped "Boot Stand · Small" against the drawer edge on phones) -
    wrap rules live in the base .cart-item-body/.cart-item-name blocks */
 
-[data-cart="c4"] .cart-item {
-  min-inline-size: 0;
-}
+
 
 /* D-L1 (deep audit): the Jelle related-card source is 700x264 - cap the
    rendered crop height at 2560 so the image is never upscaled vertically */
@@ -5292,144 +5259,49 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
 /* TEMPORARY dev chrome: the background-concept lab strip, docked under the
    header on the right. Delete with BgField.jsx once a winner is hard-wired. */
 
-.bglab {
-  position: fixed;
-  z-index: 60;
-  display: flex;
-  overflow: hidden auto;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  box-shadow: 0 8px 20px -10px rgba(20, 10, 30, 0.35);
-  color: var(--txt-dim);
-  font: 600 var(--fs-2xs) var(--mono);
-  gap: 0.5rem;
-  inset-block-start: calc(var(--header-h, 4.75rem) + 0.4rem);
-  inset-inline-end: 0.6rem;
-  /* Maurits 2026-07-25: the panel scrolls vertically instead of ever letting
-     a slider row wrap mid-control */
-  max-block-size: min(74vh, 42rem);
-  max-inline-size: min(94vw, 36rem);
-}
+
 
 /* the whole lab hides behind this one small button by default (Maurits
    2026-07-21: a Codex audit must see a clean site unless it goes hunting) */
 
-.bglab-open {
-  position: fixed;
-  z-index: 60;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  color: var(--txt-dim);
-  cursor: pointer;
-  font: 600 var(--fs-2xs) var(--mono);
-  inset-block-start: calc(var(--header-h, 4.75rem) + 0.4rem);
-  inset-inline-end: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
-.bglab-open:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
 
-.bglab-l {
-  color: var(--accent-ink);
-  letter-spacing: 0.12em;
-}
 
-.bglab-page {
-  padding: 0.1rem 0.35rem;
-  border: 1px dashed var(--frame);
-  color: var(--txt-dim);
-  text-transform: uppercase;
-}
 
-.bglab-reset {
-  padding: 0.2rem 0.45rem;
-  border: 1px solid var(--frame);
-  background: transparent;
-  color: var(--accent-ink);
-  cursor: pointer;
-  font: 600 var(--fs-2xs) var(--mono);
-  text-transform: uppercase;
-}
 
-.bglab-reset:hover {
-  border-color: var(--accent);
-}
+
+
+
+
+
+
 
 /* 2026-07-24: save-to-file controls + per-category dial rows */
-.bglab-save {
-  border-color: var(--accent-ink);
-  font-weight: 700;
-}
 
-.bglab-msg {
-  color: var(--accent-ink);
-  font: 700 var(--fs-2xs) var(--mono);
-  text-transform: uppercase;
-}
 
-.bglab-row {
-  display: contents;
-}
 
-.bglab-dial input[type="range"] {
-  inline-size: 6.5rem;
-}
 
-.bglab select {
-  padding: 0.15rem 0.3rem;
-  border: 1px solid var(--frame);
-  background: var(--cds-background);
-  color: var(--txt);
-  font: 600 var(--fs-2xs) var(--mono);
-}
 
-.bglab label {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-inline-size: 0;
-  text-transform: uppercase;
-}
 
-.bglab label b {
-  color: var(--txt);
-  font-variant-numeric: tabular-nums;
-  min-inline-size: 1.8em;
-}
+
+
+
+
+
+
+
 
 /* Maurits 2026-07-25: the range thumb sat past the row's edge and pushed the
    slider onto the next line, breaking fine adjustment - the track flexes
    inside its row instead of demanding a fixed 10rem */
 
-.bglab input[type="range"] {
-  flex: 1 1 5.5rem;
-  accent-color: var(--accent);
-  max-inline-size: 10rem;
-  min-inline-size: 0;
-}
 
-@media (width <= 1100px) {
-  .bglab {
-    flex-wrap: wrap;
-    max-inline-size: min(94vw, 30rem);
-  }
-}
+
+
 
 /* Codex audit harness note: at 390px the strip ran off-canvas (only SCL
    visible) - the 30rem cap exceeded the viewport. Phones get full wrap. */
-@media (width <= 720px) {
-  .bglab {
-    max-inline-size: calc(100vw - 1.2rem);
-  }
-}
+
 
 /* Maurits pass 2026-07-22, item 20: Carbon's accordion indents the question
    text ~14px right of the section headers above it (built-in start padding),
@@ -7469,117 +7341,44 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
 /* O2 Halo station: a smaller sphere held inside two still concentric rings -
    the dial-instrument read, no satellites */
 
-[data-orbs="o2"] .inst-stage--big .orb-sat {
-  inline-size: 11%;
-}
 
-[data-orbs="o2"] .inst-stage--big .orb-ball {
-  inset: 11%;
-}
 
-[data-orbs="o2"] .inst-stage--big .orb3d::before,
-[data-orbs="o2"] .inst-stage--big .orb3d::after {
-  position: absolute;
-  border: 1.5px solid color-mix(in srgb, var(--orb-vivid) 62%, rgba(255, 255, 255, 0.4));
-  border-radius: 50%;
-  content: "";
-  inset: -3%;
-  opacity: 0.85;
-  pointer-events: none;
-}
 
-[data-orbs="o2"] .inst-stage--big .orb3d::after {
-  border-width: 1px;
-  inset: -14%;
-  opacity: 0.45;
-}
+
+
+
+
 
 /* O3 Molten core: the sphere lit from within - a breathing emissive heart,
    no rings, no satellites */
 
-[data-orbs="o3"] .inst-stage--big .orb-refl-wrap {
-  display: none;
-}
 
-[data-orbs="o3"] .inst-stage--big .orb-sat {
-  border: 0;
-  background: radial-gradient(circle at 40% 35%, #ffffff 0%, var(--orb-vivid) 45%, color-mix(in srgb, var(--orb-vivid) 60%, #200a16) 100%);
-  box-shadow: 0 0 14px var(--orb-vivid);
-  inline-size: 9%;
-}
 
-[data-orbs="o3"] .inst-stage--big .orb-ball {
-  background:
-    radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--orb-vivid) 90%, #ffffff) 0%, color-mix(in srgb, var(--orb) 72%, transparent) 40%, rgba(10, 7, 20, 0.28) 78%);
-  box-shadow:
-    0 10px 34px rgba(0, 0, 0, 0.42),
-    0 0 58px var(--orb),
-    inset 0 -8px 22px rgba(0, 0, 0, 0.35),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.6);
-}
+
+
+
 
 /* O4 Instrument disc: flat translucent disc + one thin orbit line carrying a
    single still moon - the most minimal, chart-adjacent read */
 
-[data-orbs="o4"] .inst-stage--big .orb-refl-wrap {
-  display: none;
-}
 
-[data-orbs="o4"] .inst-stage--big .orb-sat {
-  border: 1px solid color-mix(in srgb, var(--orb-vivid) 70%, #ffffff);
-  background: var(--orb-vivid);
-  box-shadow: none;
-  inline-size: 7%;
-}
 
-[data-orbs="o4"] .inst-stage--big .orb-ball {
-  border-width: 1px;
-  backdrop-filter: none;
-  background: color-mix(in srgb, var(--orb) 32%, transparent);
-  box-shadow: none;
-}
 
-[data-orbs="o4"] .inst-stage--big .orb-ball::before {
-  background: none;
-}
 
-[data-orbs="o4"] .inst-stage--big .orb3d::after {
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--orb-vivid) 55%, transparent);
-  border-radius: 50%;
-  background: radial-gradient(circle 5.5% at 84% 26%, var(--orb-vivid) 96%, transparent 100%);
-  content: "";
-  inset: -13%;
-  pointer-events: none;
-}
+
+
+
+
+
 
 /* O5 Mesh cage: the sphere wrapped in thin wireframe hoops - the brand's
    luminous line-mesh language; satellites off, glass kept */
 
-[data-orbs="o5"] .inst-stage--big .orb3d::before,
-[data-orbs="o5"] .inst-stage--big .orb3d::after {
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--orb-vivid) 68%, rgba(255, 255, 255, 0.3));
-  border-radius: 50%;
-  content: "";
-  inset: -4%;
-  opacity: 0.75;
-  pointer-events: none;
-  transform: rotate(-16deg) scaleY(0.34);
-}
 
-[data-orbs="o5"] .inst-stage--big .orb3d::after {
-  opacity: 0.55;
-  transform: rotate(58deg) scaleY(0.3);
-}
 
-[data-orbs="o5"] .inst-stage--big .orb-ring {
-  border: 1px solid color-mix(in srgb, var(--orb-vivid) 58%, transparent);
-  border-radius: 50%;
-  inset: -4%;
-  opacity: 0.45;
-  transform: rotate(-70deg) scaleY(0.42);
-}
+
+
+
 
 /* the section label, floating above the scene, always legible.
    brief 21: etched-instrument type - a step smaller, tracked wide (with a
@@ -13886,11 +13685,7 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
 /* GPT-5.5 sanity catch: the grid is single-column at <=900px, where the
    orphan-cell rationale vanishes - the feature treatment applies only while
    two columns actually exist */
-@media (width > 900px) {
-  /* Maurits 2026-07-23: the odd-last-card full-row treatment made one article
-     header twice the width of the others ("looks weird") - every card is the
-     same size now; an empty trailing grid cell is fine. */
-}
+
 
 .hub-card-media {
   display: block;
@@ -16856,116 +16651,35 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* ---- G1 GLASS: frosted translucent panel over the page glow ---- */
-[data-graphskin="g1"] .otg-panel,
-[data-graphskin="g1"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(14px) saturate(1.35);
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.06) 60%),
-    color-mix(in srgb, var(--surface) 34%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 18px 40px -18px rgba(40, 16, 12, 0.3);
-}
 
-[data-carbon-theme="night"][data-graphskin="g1"] .otg-panel,
-[data-carbon-theme="night"][data-graphskin="g1"] .chart {
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 60%),
-    rgba(24, 18, 44, 0.42);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 18px 40px -18px rgba(0, 0, 0, 0.6);
-}
+
 
 /* ---- G2 GLOW FIELD: deep luminous ground, the light IS the background ---- */
-[data-graphskin="g2"] .otg-panel,
-[data-graphskin="g2"] .chart {
-  --otg-panel-bg: transparent;
-  --otg-ink: #f4e9dd;
-  --otg-cap: #d9c9bb;
-  --otg-readout: #f4e9dd;
-  --otg-trace: #ffd9b0;
-  --otg-grid: rgba(255, 230, 200, 0.1);
 
-  border: 1px solid rgba(255, 150, 80, 0.25);
-  background:
-    radial-gradient(85% 90% at 68% 8%, rgba(255, 106, 44, 0.28), transparent 62%),
-    radial-gradient(70% 80% at 10% 95%, rgba(140, 80, 255, 0.16), transparent 60%),
-    #16101e;
-}
 
-[data-graphskin="g2"] .chart .ctitle b { color: #f4e9dd; }
 
-[data-graphskin="g2"] .chart .ctitle span,
-[data-graphskin="g2"] .chart .chart-readout { color: #d9c9bb; }
+
+
 
 /* ---- G3 PAPER LIGHT: warm paper with a sunlit vignette, printed-spectrum ---- */
-[data-graphskin="g3"] .otg-panel,
-[data-graphskin="g3"] .chart {
-  border: 1px solid var(--frame);
-  background:
-    radial-gradient(120% 100% at 82% 0%, rgba(255, 154, 66, 0.2), transparent 55%),
-    radial-gradient(100% 100% at 8% 100%, rgba(255, 196, 130, 0.14), transparent 55%),
-    var(--otg-panel-bg, var(--surface));
-  box-shadow:
-    inset 0 0 60px rgba(224, 72, 0, 0.06),
-    0 14px 30px -16px rgba(40, 16, 12, 0.25);
-}
 
-[data-carbon-theme="night"][data-graphskin="g3"] .otg-panel,
-[data-carbon-theme="night"][data-graphskin="g3"] .chart {
-  background:
-    radial-gradient(120% 100% at 82% 0%, rgba(255, 130, 60, 0.2), transparent 55%),
-    radial-gradient(100% 100% at 8% 100%, rgba(150, 100, 255, 0.16), transparent 55%),
-    #14101e;
-}
+
+
 
 /* ---- G4 NEON EDGE: keep the ground quiet, push the DATA to glow hard ---- */
-[data-graphskin="g4"] .otg-svg path[stroke],
-[data-graphskin="g4"] .chart svg path[stroke]:not([fill]) {
-  filter:
-    drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 85%, transparent))
-    drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 45%, transparent));
-}
 
-[data-graphskin="g4"] .otg-panel,
-[data-graphskin="g4"] .chart {
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--frame));
-  box-shadow: inset 0 0 44px color-mix(in srgb, var(--accent) 7%, transparent);
-}
+
+
 
 /* ---- G5 DEEP GLASS: heavier smoked glass, night-leaning drama ---- */
-[data-graphskin="g5"] .otg-panel,
-[data-graphskin="g5"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(20px) saturate(1.5);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 55%),
-    radial-gradient(90% 80% at 80% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
-    rgba(22, 14, 30, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -14px 30px rgba(0, 0, 0, 0.2),
-    0 22px 48px -20px rgba(0, 0, 0, 0.5);
-}
 
-[data-graphskin="g5"] .otg-panel {
-  --otg-ink: #f1e9f6;
-  --otg-cap: #cfc2da;
-  --otg-readout: #f1e9f6;
-  --otg-trace: #ffd9b0;
-  --otg-grid: rgba(240, 230, 250, 0.1);
-}
 
-[data-graphskin="g5"] .chart .ctitle b { color: #f1e9f6; }
 
-[data-graphskin="g5"] .chart .ctitle span,
-[data-graphskin="g5"] .chart .chart-readout { color: #cfc2da; }
+
+
+
 
 /* ============================================================================
    MELANOPSIN SWEEP VARIANTS (Comment 13) - the loved animation, four
@@ -16981,33 +16695,13 @@ html.theme-scrub .inst-readout .hint {
   background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-mela-alpha, 0) * 100%), transparent);
 }
 
-[data-mela="m3"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) circle {
-  filter: drop-shadow(0 0 7px rgba(255, 150, 60, 0.85));
-}
 
-[data-mela="m3"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) path[stroke] {
-  filter: drop-shadow(0 0 6px rgba(255, 130, 50, 0.55));
-}
 
-[data-mela="m4"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(14px) saturate(1.35);
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 60%),
-    color-mix(in srgb, var(--surface) 30%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 18px 40px -18px rgba(40, 16, 12, 0.3);
-}
 
-[data-carbon-theme="night"][data-mela="m4"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 60%),
-    rgba(24, 18, 44, 0.42);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 18px 40px -18px rgba(0, 0, 0, 0.6);
-}
+
+
+
+
 
 /* ============================================================================
    DEPTH SCENE VARIANTS (Maurits 2026-07-21 mid-brief): five redesigns of the
@@ -17017,118 +16711,68 @@ html.theme-scrub .inst-readout .hint {
    ============================================================================ */
 
 /* D2 CINEMATIC GLOW: darker dramatic tissue, the beams carry the light */
-.pdepth--d2 .pdepth-band--epi { background: linear-gradient(180deg, #a87b60 0%, #91644a 100%); }
 
-.pdepth--d2 .pdepth-band--derm { background: linear-gradient(180deg, #7c4a38 0%, #5f3628 100%); }
 
-.pdepth--d2 .pdepth-band--deep { background: linear-gradient(180deg, #47281d 0%, #2c1712 100%); }
 
-.pdepth--d2 .pdepth-band-name {
-  color: rgba(255, 240, 228, 0.9);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
 
-.pdepth--d2 .pdepth-lab-sub {
-  color: rgba(255, 246, 240, 0.95);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-}
 
-.pdepth--d2 .pdepth-beam--red .pdepth-line {
-  box-shadow: 0 0 14px 3px rgba(240, 24, 24, 0.9), 0 0 34px 9px rgba(240, 24, 24, 0.45);
-}
 
-.pdepth--d2 .pdepth-beam--nir .pdepth-line {
-  box-shadow: 0 0 14px 3px rgba(122, 82, 255, 0.9), 0 0 34px 9px rgba(122, 82, 255, 0.5);
-}
+
+
+
+
+
+
+
 
 /* D3 GLASS PANEL: the tissue floats in a frosted glass slab */
-.pdepth--d3 .pdepth-tissue {
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(14px) saturate(1.3);
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 60%),
-    color-mix(in srgb, var(--surface) 26%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 20px 44px -18px rgba(40, 16, 12, 0.35);
-}
 
-.pdepth--d3 .pdepth-band--epi { background: linear-gradient(180deg, rgba(240, 195, 163, 0.55), rgba(216, 159, 128, 0.55)); }
 
-.pdepth--d3 .pdepth-band--derm { background: linear-gradient(180deg, rgba(205, 138, 114, 0.5), rgba(176, 111, 90, 0.5)); }
 
-.pdepth--d3 .pdepth-band--deep { background: linear-gradient(180deg, rgba(160, 106, 82, 0.45), rgba(124, 80, 61, 0.45)); }
+
+
+
+
 
 /* D4 SCHEMATIC: clean instrument diagram - flat pale layers, precise lines */
-.pdepth--d4 .pdepth-tissue {
-  background: var(--surface);
-  box-shadow: none;
-}
 
-.pdepth--d4 .pdepth-band--epi { background: #f6e3d4; }
 
-.pdepth--d4 .pdepth-band--derm { background: #efd2bd; }
 
-.pdepth--d4 .pdepth-band--deep { background: #e6c1a6; }
 
-.pdepth--d4 .pdepth-band--epi::after { display: none; }
 
-.pdepth--d4 .pdepth-band + .pdepth-band { border-block-start: 1px dashed rgba(90, 50, 30, 0.35); }
 
-.pdepth--d4 .pdepth-band-name {
-  color: #5a3220;
-  text-shadow: none;
-}
 
-.pdepth--d4 .pdepth-lab-sub {
-  color: #3a1c12;
-  text-shadow: none;
-}
 
-.pdepth--d4 .pdepth-beam--red .pdepth-line,
-.pdepth--d4 .pdepth-beam--nir .pdepth-line {
-  border-radius: 0;
-  box-shadow: none;
-  inline-size: 2.5px;
-}
 
-[data-carbon-theme="night"] .pdepth--d4 .pdepth-tissue { background: #221826; }
 
-[data-carbon-theme="night"] .pdepth--d4 .pdepth-band--epi { background: #4a3342; }
 
-[data-carbon-theme="night"] .pdepth--d4 .pdepth-band--derm { background: #3a2634; }
 
-[data-carbon-theme="night"] .pdepth--d4 .pdepth-band--deep { background: #2a1a26; }
 
-[data-carbon-theme="night"] .pdepth--d4 .pdepth-band-name {
-  color: rgba(255, 246, 240, 0.85);
-}
 
-[data-carbon-theme="night"] .pdepth--d4 .pdepth-lab-sub {
-  color: rgba(255, 246, 240, 0.92);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* D5 LIGHT CONE: the beams are soft widening light, not lines */
-.pdepth--d5 .pdepth-line {
-  border-radius: 40%;
-  filter: blur(3px);
-  inline-size: 16px;
-  opacity: 0.85;
-}
 
-.pdepth--d5 .pdepth-beam--red .pdepth-line {
-  background: linear-gradient(180deg, rgba(255, 90, 80, 0.7), rgba(243, 26, 26, 0.25) 85%, transparent);
-  box-shadow: 0 0 22px 8px rgba(240, 24, 24, 0.4);
-}
 
-.pdepth--d5 .pdepth-beam--nir .pdepth-line {
-  background: linear-gradient(180deg, rgba(154, 120, 255, 0.7), rgba(122, 82, 255, 0.25) 85%, transparent);
-  box-shadow: 0 0 22px 8px rgba(122, 82, 255, 0.4);
-}
 
-.pdepth--d5 .pdepth-tip {
-  filter: blur(0.5px);
-}
+
+
+
+
 
 /* ============================================================================
    GRAPH SKINS G6-G10 (Maurits 2026-07-21: "add 5 more variants") - the second
@@ -17136,62 +16780,21 @@ html.theme-scrub .inst-readout .hint {
    ============================================================================ */
 
 /* G6 AURORA WASH: a soft diagonal warm->violet field behind crisp data */
-[data-graphskin="g6"] .otg-panel,
-[data-graphskin="g6"] .chart {
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--frame));
-  background:
-    linear-gradient(140deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 45%),
-    linear-gradient(320deg, color-mix(in srgb, var(--moon) 14%, transparent), transparent 45%),
-    var(--otg-panel-bg, var(--surface));
-}
 
-[data-carbon-theme="night"][data-graphskin="g6"] .otg-panel,
-[data-carbon-theme="night"][data-graphskin="g6"] .chart {
-  background:
-    linear-gradient(140deg, rgba(255, 120, 50, 0.16), transparent 45%),
-    linear-gradient(320deg, rgba(140, 90, 255, 0.2), transparent 45%),
-    #131020;
-}
+
+
 
 /* G7 INK ON LIGHT: luminous bright panel, extra-bold double-glow trace */
-[data-graphskin="g7"] .otg-panel,
-[data-graphskin="g7"] .chart {
-  border: 0;
-  background:
-    radial-gradient(120% 120% at 50% 0%, #fffdf8, #f7ecdc 70%);
-  box-shadow: 0 16px 36px -18px rgba(40, 16, 12, 0.35);
-}
 
-[data-graphskin="g7"] .otg-svg path[stroke],
-[data-graphskin="g7"] .chart svg path[stroke]:not([fill]) {
-  filter:
-    drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 90%, transparent))
-    drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 50%, transparent));
-}
 
-[data-carbon-theme="night"][data-graphskin="g7"] .otg-panel,
-[data-carbon-theme="night"][data-graphskin="g7"] .chart {
-  background: radial-gradient(120% 120% at 50% 0%, #2a2140, #191227 70%);
-}
+
+
+
 
 /* G8 DUOTONE: the panel takes the brand hue, data answers in the counter-hue */
-[data-graphskin="g8"] .otg-panel,
-[data-graphskin="g8"] .chart {
-  --otg-trace: #6e3cff;
 
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  background:
-    linear-gradient(165deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), color-mix(in srgb, var(--accent) 8%, var(--surface)));
-}
 
-[data-carbon-theme="night"][data-graphskin="g8"] .otg-panel,
-[data-carbon-theme="night"][data-graphskin="g8"] .chart {
-  --otg-trace: #ffb37a;
 
-  border-color: rgba(150, 110, 255, 0.35);
-
-  background: linear-gradient(165deg, #2c1e4e, #1a1230);
-}
 
 /* G9 FLOATING: no panel at all - the chart sits directly on the page.
    R6 fix (Maurits): floating means NO backdrop surface ever - a saved
@@ -17216,26 +16819,11 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* G10 INSTRUMENT: slate scope with a phosphor-warm trace, both themes */
-[data-graphskin="g10"] .otg-panel,
-[data-graphskin="g10"] .chart {
-  --otg-panel-bg: transparent;
-  --otg-ink: #d9e2e8;
-  --otg-cap: #9fb0ba;
-  --otg-readout: #d9e2e8;
-  --otg-trace: #ffc078;
-  --otg-grid: rgba(180, 210, 225, 0.12);
 
-  border: 1px solid rgba(160, 190, 205, 0.3);
-  background:
-    radial-gradient(100% 90% at 50% 10%, rgba(70, 96, 110, 0.35), transparent 70%),
-    #16222a;
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
-}
 
-[data-graphskin="g10"] .chart .ctitle b { color: #d9e2e8; }
 
-[data-graphskin="g10"] .chart .ctitle span,
-[data-graphskin="g10"] .chart .chart-readout { color: #9fb0ba; }
+
+
 
 /* ============================================================================
    Maurits pass 2026-07-22, items 12+14: BUY BUTTON x5 (html[data-buy]) and
@@ -17252,242 +16840,91 @@ html.theme-scrub .inst-readout .hint {
 /* ---- item 12: BUY button skins ---- */
 
 /* B2 Glass gel: translucent gel over the page, vivid rim, inner glow */
-[data-buy="b2"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid color-mix(in srgb, var(--accent) 70%, #ffffff);
-  backdrop-filter: blur(10px) saturate(1.4);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 38%, transparent), color-mix(in srgb, var(--accent) 62%, transparent));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -8px 18px color-mix(in srgb, var(--accent) 35%, transparent),
-    0 calc(10px + var(--lab-buy-depth, 0) * 14px) calc(28px + var(--lab-buy-depth, 0) * 22px) -10px var(--accent),
-    0 0 calc(var(--lab-buy-glow, 0) * 24px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 65%), transparent);
-  color: var(--txt);
-}
 
-[data-buy="b2"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 50%, transparent), color-mix(in srgb, var(--accent) 74%, transparent));
-}
+
+
 
 /* B3 Split capsule: quiet surface, label left, the price as a separated
    accent chip behind a hairline - reads like a ticket */
 
-[data-buy="b3"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  padding: 0;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  box-shadow: none;
-  color: var(--txt);
-}
 
-[data-buy="b3"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner {
-  justify-content: space-between;
-  inline-size: 100%;
-  padding-inline: 1rem 0;
-}
 
-[data-buy="b3"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price {
-  display: inline-flex;
-  align-items: center;
-  align-self: stretch;
-  border: 0;
-  background: var(--accent);
-  border-inline-start: 1px solid var(--frame);
-  color: #241005;
-  padding-inline: 0.9rem;
-}
 
-[data-buy="b3"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  border-color: var(--accent);
-}
 
-[data-carbon-theme="night"][data-buy="b3"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price {
-  color: #14082e;
-}
+
+
+
+
+
 
 /* B4 Instrument frame: thin rule + mono uppercase + corner ticks; the fill
    ignites on hover */
 
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  border: 1px solid var(--accent-ink);
-  background: transparent;
-  box-shadow: none;
-  color: var(--accent-ink);
-  font-family: var(--mono);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added)::before,
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  position: absolute;
-  border: 1px solid var(--accent-ink);
-  block-size: 7px;
-  content: "";
-  inline-size: 7px;
-}
 
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added)::before {
-  border-block-end: 0;
-  border-inline-end: 0;
-  inset-block-start: -4px;
-  inset-inline-start: -4px;
-}
 
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  border-block-start: 0;
-  border-inline-start: 0;
-  inset-block-end: -4px;
-  inset-inline-end: -4px;
-}
 
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added):focus-visible {
-  background: var(--accent);
-  color: #241005;
-}
 
-[data-carbon-theme="night"][data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-carbon-theme="night"][data-buy="b4"] .buy-btn:is(.cds--btn--primary, .is-added):focus-visible {
-  color: #14082e;
-}
+
+
+
+
+
+
 
 /* B5 Warm block: confident solid accent with a soft outer bloom, gentle lift */
-[data-buy="b5"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background: var(--accent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 14px 34px -12px color-mix(in srgb, var(--accent) 80%, transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b5"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  color: #14082e;
-}
 
-[data-buy="b5"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 18px 40px -12px color-mix(in srgb, var(--accent) 95%, transparent);
-  translate: 0 -1px;
-}
+
+
+
 
 /* B6 Full bar: edge-to-edge in the buy box, label left / price right, a
    chevron that slides on hover */
 
-[data-buy="b6"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background: var(--accent-ink);
-  box-shadow: none;
-  color: var(--cds-background);
-  inline-size: 100%;
-  max-inline-size: none;
-}
 
-[data-buy="b6"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner {
-  justify-content: space-between;
-  inline-size: 100%;
-}
 
-[data-buy="b6"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price::after {
-  display: inline-block;
-  content: "›";
-  margin-inline-start: 0.55rem;
-  transition: translate 160ms ease;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  [data-buy="b6"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price::after {
-    transition: none;
-  }
-}
 
-[data-buy="b6"] .buy-btn:is(.cds--btn--primary, .is-added):hover .buy-btn-price::after {
-  translate: 4px 0;
-}
+
+
+
+
+
 
 /* ---- item 14: CART drawer skins ---- */
 
 /* C2 Glass light: frosted glass drawer over the dimmed page */
-[data-cart="c2"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 22px)) saturate(1.5);
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.55) * 100%), transparent);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.45);
-}
 
-[data-cart="c2"] .cart-item-thumb {
-  border-color: rgba(255, 255, 255, 0.5);
-}
 
-[data-cart="c2"] .cart-foot {
-  background: color-mix(in srgb, var(--cds-background) 35%, transparent);
-}
+
+
+
 
 /* C3 Glass deep: smoked dark glass + glowing CTA, both themes */
-[data-cart="c3"] .cart-drawer {
-  backdrop-filter: blur(26px) saturate(1.3);
-  background: rgba(14, 10, 24, 0.72);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.18);
-  color: #f4f0ff;
-}
 
-[data-cart="c3"] .cart-head h2,
-[data-cart="c3"] .cart-item-name,
-[data-cart="c3"] .cart-total {
-  color: #f4f0ff;
-}
 
-[data-cart="c3"] .cart-checkout {
-  background: var(--accent);
-  box-shadow: 0 0 34px -6px var(--accent);
-  color: #170b06;
-}
+
+
+
 
 /* C4 Paper receipt: opaque light sheet, ruled rows, mono numerals */
-[data-cart="c4"] .cart-drawer {
-  background: #f7f4f0;
-  color: #241a20;
-}
 
-[data-cart="c4"] .cart-head h2,
-[data-cart="c4"] .cart-item-name,
-[data-cart="c4"] .cart-total {
-  color: #241a20;
-  font-family: var(--mono);
-}
 
-[data-cart="c4"] .cart-item + .cart-item {
-  border-block-start: 1px dashed #b9b0a8;
-}
 
-[data-cart="c4"] .cart-checkout {
-  background: #241a20;
-  color: #f7f4f0;
-}
+
+
+
+
 
 /* C5 Bold commerce: accent header band, larger thumbs, chunky CTA */
-[data-cart="c5"] .cart-head {
-  background: var(--accent-ink);
-}
 
-[data-cart="c5"] .cart-head h2,
-[data-cart="c5"] .cart-close {
-  color: var(--cds-background);
-}
 
-[data-cart="c5"] .cart-item-thumb {
-  flex-basis: 4.5rem;
-  block-size: 4.5rem;
-}
 
-[data-cart="c5"] .cart-checkout {
-  font-size: var(--fs-md);
-  min-block-size: 3.5rem;
-  text-transform: uppercase;
-}
+
+
+
+
 
 /* ============================================================================
    Maurits pass 2026-07-22, item 5: FIVE NEW depth-scene variants (d6-d10)
@@ -17497,73 +16934,33 @@ html.theme-scrub .inst-readout .hint {
    ============================================================================ */
 
 /* D6 Feathered flesh: the d1 tissue with every edge feathered into the page */
-.pdepth--d6 .pdepth-tissue {
-  border: 0;
-  box-shadow: none;
-  -webkit-mask-image: radial-gradient(130% 105% at 50% 45%, #000000 52%, transparent 96%);
-  mask-image: radial-gradient(130% 105% at 50% 45%, #000000 52%, transparent 96%);
-}
+
 
 /* D7 Ghost tint: the layers as barely-there tints over the page ground */
-.pdepth--d7 .pdepth-tissue {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  -webkit-mask-image: radial-gradient(140% 110% at 50% 45%, #000000 45%, transparent 98%);
-  mask-image: radial-gradient(140% 110% at 50% 45%, #000000 45%, transparent 98%);
-}
 
-.pdepth--d7 .pdepth-band--epi { background: linear-gradient(180deg, rgba(240, 195, 163, 0.34), rgba(216, 159, 128, 0.3)); }
 
-.pdepth--d7 .pdepth-band--derm { background: linear-gradient(180deg, rgba(205, 138, 114, 0.28), rgba(176, 111, 90, 0.26)); }
 
-.pdepth--d7 .pdepth-band--deep { background: linear-gradient(180deg, rgba(160, 106, 82, 0.24), rgba(124, 80, 61, 0.2)); }
 
-.pdepth--d7 .pdepth-band-name,
-.pdepth--d10 .pdepth-band-name {
-  color: var(--txt);
-  text-shadow: none;
-}
+
+
+
+
+
 
 /* D8 Wide vignette: a broader sheet, frameless, melting out at the sides
    and base - the section reads as weather in the page, not an exhibit */
 
-.pdepth--d8 .pdepth-tissue {
-  border: 0;
-  box-shadow: none;
-  inline-size: min(100%, 34rem);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent, #000000 14%, #000000 86%, transparent),
-    linear-gradient(180deg, #000000 70%, transparent);
-  mask-image:
-    linear-gradient(90deg, transparent, #000000 14%, #000000 86%, transparent),
-    linear-gradient(180deg, #000000 70%, transparent);
-}
+
 
 /* D9 Misty section: soft, slightly translucent, side-feathered */
-.pdepth--d9 .pdepth-tissue {
-  border: 0;
-  box-shadow: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000000 18%, #000000 82%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000000 18%, #000000 82%, transparent);
-  opacity: 0.88;
-}
+
 
 /* D10 Line schematic: no fills at all - boundary lines + labels on the open
    page, the beams carrying all the colour */
 
-.pdepth--d10 .pdepth-tissue {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
 
-.pdepth--d10 .pdepth-band {
-  background: transparent;
-  border-block-start: 1px dashed color-mix(in srgb, var(--txt) 40%, transparent);
-}
+
+
 
 /* ============================================================================
    Maurits pass 2026-07-22, item 19: About "what the name means" - a composed
@@ -17612,24 +17009,9 @@ html.theme-scrub .inst-readout .hint {
 /* GPT-5.5 review of rounds D-L: cross-theme contrast for the cart skins and
    night ink for the buy skins. */
 
-[data-cart="c3"] .cart-close,
-[data-cart="c3"] .cart-qty button,
-[data-cart="c3"] .cart-qty span,
-[data-cart="c3"] .cart-item-unit,
-[data-cart="c3"] .cart-note,
-[data-cart="c3"] .cart-empty {
-  color: #d9d2ec;
-}
 
-[data-cart="c4"] .cart-close,
-[data-cart="c4"] .cart-qty button,
-[data-cart="c4"] .cart-qty span,
-[data-cart="c4"] .cart-item-unit,
-[data-cart="c4"] .cart-item-price,
-[data-cart="c4"] .cart-note,
-[data-cart="c4"] .cart-empty {
-  color: #241a20;
-}
+
+
 
 /* About: the single simple name line (Maurits: keep it like the real site) */
 .about-name-line {
@@ -17963,248 +17345,70 @@ html.theme-scrub .inst-readout .hint {
 /* dial-driven (Maurits 2026-07-24): --lab-cards-* come from the lab's CARDS
    sliders (variantlab DIAL_DEFS); the fallbacks are the skin's own defaults */
 
-[data-cards="k2"] .hub-card,
-[data-cards="k2"] .read-card {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.34));
-  backdrop-filter: blur(var(--lab-cards-blur, 18px)) saturate(1.45);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.46) * 100%), transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 18px 44px -20px rgba(20, 8, 46, 0.5);
-}
 
-[data-carbon-theme="night"][data-cards="k2"] .hub-card,
-[data-carbon-theme="night"][data-cards="k2"] .read-card {
-  border-color: rgba(255, 255, 255, var(--lab-cards-border, 0.16));
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.55) * 100%), transparent);
-}
 
-[data-cards="k2"] .hub-card::before,
-[data-cards="k2"] .read-card::before {
-  position: absolute;
-  z-index: 1;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 32%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-}
+
+
+
 
 /* K3 MIRROR GLOSS: glass + a sheen that sweeps across on hover */
-[data-cards="k3"] .hub-card,
-[data-cards="k3"] .read-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(12px) saturate(1.3);
-  background: color-mix(in srgb, var(--cds-layer-01) 62%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k3"] .hub-card::after,
-[data-cards="k3"] .read-card::after {
-  position: absolute;
-  z-index: 2;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.30) 50%, transparent 58%);
-  content: "";
-  inset: -20% -60%;
-  pointer-events: none;
-  transform: translateX(-58%);
-  transition: none;
-}
-}
 
-[data-cards="k3"] .hub-card::after,
-[data-cards="k3"] .read-card::after {
-  position: absolute;
-  z-index: 2;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.30) 50%, transparent 58%);
-  content: "";
-  inset: -20% -60%;
-  pointer-events: none;
-  transform: translateX(-58%);
-  transition: transform 700ms cubic-bezier(0.4, 0.14, 0.3, 1);
-}
 
-@media (prefers-reduced-motion: reduce) {
-  [data-cards="k3"] .hub-card::after,
-  [data-cards="k3"] .read-card::after,
-  [data-cards="k3"] .end::after {
-    transition: none;
-  }
-}
 
-[data-cards="k3"] .hub-card:hover::after,
-[data-cards="k3"] .read-card:hover::after {
-  transform: translateX(58%);
-}
+
+
+
+
+
 
 /* K4 ELEVATED: opaque, big soft float, hover lift */
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k4"] .hub-card,
-[data-cards="k4"] .read-card {
-  border: 0;
-  background: var(--cds-layer-01);
-  box-shadow:
-    0 2px 6px rgba(20, 8, 46, 0.08),
-    0 24px 60px -24px rgba(20, 8, 46, 0.35);
-  transition: none;
-}
-}
 
-[data-cards="k4"] .hub-card,
-[data-cards="k4"] .read-card {
-  border: 0;
-  background: var(--cds-layer-01);
-  box-shadow:
-    0 2px 6px rgba(20, 8, 46, 0.08),
-    0 24px 60px -24px rgba(20, 8, 46, 0.35);
-  transition: translate 200ms ease, box-shadow 200ms ease;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  [data-cards="k4"] .hub-card,
-  [data-cards="k4"] .read-card,
-  [data-cards="k4"] .end {
-    transition: none;
-  }
-}
 
-[data-cards="k4"] .hub-card:hover,
-[data-cards="k4"] .read-card:hover {
-  box-shadow:
-    0 4px 10px rgba(20, 8, 46, 0.1),
-    0 34px 80px -26px rgba(20, 8, 46, 0.45);
-  translate: 0 -3px;
-}
+
+
+
+
 
 /* K5 INSTRUMENT: hairline + corner ticks, accent ignition on hover */
-[data-cards="k5"] .hub-card,
-[data-cards="k5"] .read-card {
-  position: relative;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  box-shadow: none;
-}
 
-[data-cards="k5"] .hub-card::before,
-[data-cards="k5"] .read-card::before {
-  position: absolute;
-  block-size: 9px;
-  border-block-start: 1px solid var(--accent-ink);
-  border-inline-start: 1px solid var(--accent-ink);
-  content: "";
-  inline-size: 9px;
-  inset-block-start: -1px;
-  inset-inline-start: -1px;
-  pointer-events: none;
-}
 
-[data-cards="k5"] .hub-card:hover,
-[data-cards="k5"] .read-card:hover {
-  border-color: var(--accent-ink);
-}
+
+
+
 
 /* ============================================================
    BUY b7-b11 (Maurits 2026-07-24: "still look bad, add 5 variants")
    ============================================================ */
 
 /* B7 EMBER GRADIENT: warm ember ramp with a soft inner glow */
-[data-buy="b7"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, #ffffff) 0%, var(--accent) 42%, color-mix(in srgb, var(--accent) 72%, #400f00) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -10px 22px color-mix(in srgb, var(--accent) 40%, transparent),
-    0 12px 30px -12px color-mix(in srgb, var(--accent) 85%, transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b7"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 85%, #ffffff) 0%, var(--accent) 42%, color-mix(in srgb, var(--accent) 70%, #120433) 100%);
-  color: #14082e;
-}
 
-[data-buy="b7"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.06);
-}
+
+
+
 
 /* B8 INK UNDERLINE: quiet ink block, an accent underline that sweeps in */
-[data-buy="b8"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  box-shadow: none;
-  color: var(--txt);
-}
 
-[data-buy="b8"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  position: absolute;
-  background: var(--accent);
-  block-size: 3px;
-  content: "";
-  inline-size: 100%;
-  inset-block-end: -1px;
-  inset-inline-start: 0;
-  transform: scaleX(0.22);
-  transform-origin: left;
-  transition: transform 220ms cubic-bezier(0.4, 0.14, 0.3, 1);
-}
 
-@media (prefers-reduced-motion: reduce) {
-  [data-buy="b8"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-    transition: none;
-  }
-}
 
-[data-buy="b8"] .buy-btn:is(.cds--btn--primary, .is-added):hover::after,
-[data-buy="b8"] .buy-btn:is(.cds--btn--primary, .is-added):focus-visible::after {
-  transform: scaleX(1);
-}
+
+
+
+
 
 /* B9 TICKET MONO: mono uppercase, dashed price separation, paper-ticket read */
-[data-buy="b9"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid var(--accent-ink);
-  background: var(--cds-background);
-  box-shadow: 2px 2px 0 var(--accent-ink);
-  color: var(--accent-ink);
-  font-family: var(--mono);
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
 
-[data-buy="b9"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price {
-  border: 0;
-  border-inline-start: 1px dashed var(--accent-ink);
-  padding-inline-start: 0.7rem;
-}
 
-[data-buy="b9"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  box-shadow: 3px 3px 0 var(--accent-ink);
-  translate: -1px -1px;
-}
+
+
+
 
 /* B10 GLASS WARM: glassmorphism with a warm core - more commercial than B2 */
-[data-buy="b10"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(14px) saturate(1.5);
-  background:
-    radial-gradient(120% 160% at 50% 118%, color-mix(in srgb, var(--accent) 68%, transparent), color-mix(in srgb, var(--accent) 22%, transparent) 62%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    0 14px 34px -14px color-mix(in srgb, var(--accent) 80%, transparent);
-  color: var(--txt);
-  font-weight: 600;
-}
 
-[data-buy="b10"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background:
-    radial-gradient(120% 160% at 50% 118%, color-mix(in srgb, var(--accent) 82%, transparent), color-mix(in srgb, var(--accent) 30%, transparent) 62%);
-}
+
+
 
 /* B11 TWIN PILL: action pill + attached price pill, one object two lobes.
    Codex v2 A7-1: the Added state renders as Carbon tertiary, which used to
@@ -18212,70 +17416,21 @@ html.theme-scrub .inst-readout .hint {
    rule now also matches .is-added so the object keeps its shape and only the
    label text changes. */
 
-[data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b11"] .buy-btn.is-added {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #241005;
-}
 
-[data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner,
-[data-buy="b11"] .buy-btn.is-added .buy-btn-inner {
-  gap: 0;
-  inline-size: 100%;
-}
 
-[data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-label,
-[data-buy="b11"] .buy-btn.is-added .buy-btn-label {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  align-self: stretch;
-  justify-content: center;
-  background: var(--accent);
-  border-end-start-radius: 999px;
-  border-start-start-radius: 999px;
-  padding-inline: 1.1rem 0.7rem;
-}
 
-[data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner svg,
-[data-buy="b11"] .buy-btn.is-added .buy-btn-inner svg {
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: 0.9rem;
-}
 
-[data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price,
-[data-buy="b11"] .buy-btn.is-added .buy-btn-price {
-  display: inline-flex;
-  align-items: center;
-  align-self: stretch;
-  border: 0;
-  background: color-mix(in srgb, var(--accent) 55%, #2b0f04);
-  border-end-end-radius: 999px;
-  border-start-end-radius: 999px;
-  color: #ffe9d8;
-  margin-inline-start: 2px;
-  padding-inline: 0.9rem 1.1rem;
-}
 
-[data-carbon-theme="night"][data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-carbon-theme="night"][data-buy="b11"] .buy-btn.is-added {
-  color: #14082e;
-}
 
-[data-carbon-theme="night"][data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price,
-[data-carbon-theme="night"][data-buy="b11"] .buy-btn.is-added .buy-btn-price {
-  background: color-mix(in srgb, var(--accent) 55%, #0d0524);
-  color: #e9e2ff;
-}
 
-[data-buy="b11"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-buy="b11"] .buy-btn.is-added:hover {
-  filter: brightness(1.05);
-}
+
+
+
+
+
+
+
+
 
 /* ============================================================================
    2026-07-24 EVENING VARIANT ROUND (Maurits's category-by-category verdicts).
@@ -18285,222 +17440,51 @@ html.theme-scrub .inst-readout .hint {
    ============================================================================ */
 
 /* ---------------- HERO h4 + h5 (phone: "main element too small") ---------- */
-@media (width <= 820px) {
-  /* H4 FULL-BLEED INSTRUMENT: the dial takes ~9/10 of the short side; the
-     copy collapses to a floating glass chip pinned at the top */
 
-  [data-hero="h4"] .inst-stage--big {
-    inline-size: min(88svh, 96vw);
-  }
-
-  [data-hero="h4"] .inst-sub,
-  [data-hero="h4"] .inst-eyebrow,
-  [data-hero="h4"] .inst-readout .hint {
-    display: none;
-  }
-
-  [data-hero="h4"] .inst-aside {
-    position: absolute;
-    z-index: 9;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(10px);
-    background: color-mix(in srgb, var(--cds-background) 55%, transparent);
-    inset-block-start: 0.75rem;
-    inset-inline-start: 50%;
-    max-inline-size: 92vw;
-    min-inline-size: 0;
-    transform: translateX(-50%);
-  }
-
-  [data-hero="h4"] .inst-title {
-    font-size: clamp(1.05rem, 4.6vw, 1.35rem);
-    white-space: nowrap;
-  }
-
-  [data-hero="h4"] .inst-hero--big {
-    justify-content: center;
-    min-block-size: calc(100svh - 4.5rem);
-  }
-
-  /* H5 TALL ARC: the instrument is LARGER than the viewport and crops top
-     and bottom - an immersive arc with a single floating line below */
-
-  [data-hero="h5"] .inst-hero--big {
-    overflow: hidden;
-    justify-content: center;
-    min-block-size: calc(100svh - 4.5rem);
-  }
-
-  [data-hero="h5"] .inst-stage--big {
-    inline-size: min(118svh, 124vw);
-    margin-block: -8svh;
-  }
-
-  [data-hero="h5"] .inst-sub,
-  [data-hero="h5"] .inst-eyebrow {
-    display: none;
-  }
-
-  [data-hero="h5"] .inst-aside {
-    position: absolute;
-    z-index: 9;
-    inset-block-end: 1.1rem;
-    inset-inline: 1rem;
-    max-inline-size: none;
-    text-align: center;
-  }
-
-  [data-hero="h5"] .inst-title {
-    font-size: clamp(1.1rem, 5vw, 1.5rem);
-  }
-}
 
 /* ---------------- BUY b12-b16 (iterating from B1 + B2) -------------------- */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b12"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b14"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b15"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    none;
-}
-}
 
-[data-buy="b12"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b14"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b15"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    background 240ms ease,
-    box-shadow 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease,
-    filter 240ms ease;
-}
+
+
 
 /* B12 GEL CAPSULE: the B2 gel matured - pill, deep gradient, inner light */
-[data-buy="b12"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid rgba(255, 255, 255, calc(0.34 + var(--lab-buy-glow, 0.5) * 0.3));
-  border-radius: 999px;
-  background:
-    radial-gradient(130% 170% at 50% -30%, rgba(255, 255, 255, 0.5), transparent 42%),
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), color-mix(in srgb, var(--accent) 82%, #401200));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -8px 18px color-mix(in srgb, var(--accent) 45%, transparent),
-    0 calc(8px + var(--lab-buy-depth, 0.5) * 14px) 34px -12px color-mix(in srgb, var(--accent) 80%, transparent);
-  color: #2a1002;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b12"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  background:
-    radial-gradient(130% 170% at 50% -30%, rgba(255, 255, 255, 0.42), transparent 42%),
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, #ffffff), color-mix(in srgb, var(--accent) 78%, #16062e));
-  color: #150829;
-}
 
-[data-buy="b12"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: saturate(1.12) brightness(1.05);
-}
+
+
+
 
 /* B13 DUAL TONE: structured two-surface bar - accent action, quiet price */
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  padding: 0;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  box-shadow: 0 10px 26px -14px rgba(40, 16, 12, calc(0.3 + var(--lab-buy-depth, 0.5) * 0.4));
-  color: var(--txt);
-}
 
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner {
-  gap: 0;
-  inline-size: 100%;
-}
 
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-label {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  align-self: stretch;
-  justify-content: center;
-  background: var(--accent);
-  color: #241005;
-  font-weight: 700;
-  padding-inline: 1.2rem 0.9rem;
-}
 
-[data-carbon-theme="night"][data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-label {
-  color: #14082e;
-}
 
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner svg {
-  position: absolute;
-  z-index: 1;
-  color: #241005;
-  inset-inline-start: 0.8rem;
-}
 
-[data-carbon-theme="night"][data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-inner svg {
-  color: #14082e;
-}
 
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price {
-  display: inline-flex;
-  align-items: center;
-  align-self: stretch;
-  border: 0;
-  background: transparent;
-  border-inline-start: 1px solid var(--frame);
-  color: var(--txt);
-  padding-inline: 1rem 1.2rem;
-}
 
-[data-buy="b13"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  border-color: var(--accent);
-}
+
+
+
+
+
+
+
+
 
 /* B14 SOFT SQUARE: Carbon-square, layered soft depth, 2px accent frame */
-[data-buy="b14"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--cds-layer-01));
-  box-shadow:
-    0 2px 5px rgba(40, 16, 12, 0.12),
-    0 calc(10px + var(--lab-buy-depth, 0.5) * 16px) 34px -16px rgba(40, 16, 12, 0.4);
-  color: var(--accent-ink);
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b14"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  background: color-mix(in srgb, var(--accent) 16%, var(--cds-layer-01));
-  color: var(--accent);
-}
 
-[data-buy="b14"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background: var(--accent);
-  color: #241005;
-}
 
-[data-carbon-theme="night"][data-buy="b14"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  color: #14082e;
-}
+
+
+
+
 
 /* B15 BEACON: solid accent with a slow BREATHING halo (6s, motion-law calm) */
-[data-buy="b15"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  animation: buy-beacon 6000ms ease-in-out infinite;
-  background: var(--accent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b15"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  color: #14082e;
-}
+
+
 
 @keyframes buy-beacon {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0.5) * 60%), transparent), 0 12px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent); }
@@ -18508,623 +17492,240 @@ html.theme-scrub .inst-readout .hint {
   50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent), 0 12px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-buy="b15"] .buy-btn:is(.cds--btn--primary, .is-added) {
-    animation: none;
-  }
-}
 
-[data-buy="b15"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.07);
-}
+
+
 
 /* B16 HEAVY OUTLINE: 2px accent outline, transparent body, fill on hover */
-[data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid var(--accent);
-  background: transparent;
-  box-shadow: none;
-  color: var(--accent-ink);
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  color: var(--accent);
-}
 
-[data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added) .buy-btn-price {
-  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  margin-inline-start: 0.85rem;
-  padding-inline-start: 0.85rem;
-}
 
-[data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added):focus-visible {
-  background: var(--accent);
-  color: #241005;
-}
 
-[data-carbon-theme="night"][data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-carbon-theme="night"][data-buy="b16"] .buy-btn:is(.cds--btn--primary, .is-added):focus-visible {
-  color: #14082e;
-}
+
+
+
+
+
 
 /* ---------------- CARDS k6-k10 (vs K2 heavy glass) ------------------------ */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k6"] .hub-card,
-[data-cards="k6"] .read-card,
-[data-cards="k7"] .hub-card,
-[data-cards="k7"] .read-card,
-[data-cards="k8"] .hub-card,
-[data-cards="k8"] .read-card,
-[data-cards="k9"] .hub-card,
-[data-cards="k9"] .read-card,
-[data-cards="k10"] .hub-card,
-[data-cards="k10"] .read-card {
-  transition:
-    none;
-}
-}
 
-[data-cards="k6"] .hub-card,
-[data-cards="k6"] .read-card,
-[data-cards="k7"] .hub-card,
-[data-cards="k7"] .read-card,
-[data-cards="k8"] .hub-card,
-[data-cards="k8"] .read-card,
-[data-cards="k9"] .hub-card,
-[data-cards="k9"] .read-card,
-[data-cards="k10"] .hub-card,
-[data-cards="k10"] .read-card {
-  transition:
-    transform 300ms cubic-bezier(0.4, 0.14, 0.3, 1),
-    box-shadow 300ms cubic-bezier(0.4, 0.14, 0.3, 1),
-    border-color 240ms ease,
-    background 240ms ease;
-}
+
+
 
 /* K6 EDGE-LIT GLASS: K2's glass + a warm lit bottom edge that answers hover */
-[data-cards="k6"] .hub-card,
-[data-cards="k6"] .read-card {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.3));
-  backdrop-filter: blur(var(--lab-cards-blur, 16px)) saturate(1.4);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.5) * 100%), transparent);
-  box-shadow:
-    inset 0 -2px 0 color-mix(in srgb, var(--accent) 55%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 16px 40px -20px rgba(20, 8, 46, 0.45);
-}
 
-[data-cards="k6"] .hub-card:hover,
-[data-cards="k6"] .read-card:hover {
-  box-shadow:
-    inset 0 -3px 0 var(--accent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 24px 52px -22px rgba(20, 8, 46, 0.55);
-}
+
+
 
 /* K7 FROSTED PANEL: heavier frost, near-solid milk glass, minimal border */
-[data-cards="k7"] .hub-card,
-[data-cards="k7"] .read-card {
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.18));
-  backdrop-filter: blur(var(--lab-cards-blur, 26px)) saturate(1.2);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.72) * 100%), transparent);
-  box-shadow: 0 20px 50px -26px rgba(20, 8, 46, 0.5);
-}
+
 
 /* K8 INK PLATE: opaque plate, accent top hairline, strong type ground */
-[data-cards="k8"] .hub-card,
-[data-cards="k8"] .read-card {
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-02, var(--cds-layer-01));
-  border-block-start: 3px solid var(--accent);
-  box-shadow: 0 14px 34px -18px rgba(20, 8, 46, 0.4);
-}
 
-[data-cards="k8"] .hub-card:hover,
-[data-cards="k8"] .read-card:hover {
-  border-color: var(--accent);
-}
+
+
 
 /* K9 APERTURE: glass with a corner-tick aperture motif (the z-aperture) */
-[data-cards="k9"] .hub-card,
-[data-cards="k9"] .read-card {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.26));
-  backdrop-filter: blur(var(--lab-cards-blur, 14px)) saturate(1.3);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.56) * 100%), transparent);
-  box-shadow: 0 16px 40px -20px rgba(20, 8, 46, 0.45);
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k9"] .hub-card::before,
-[data-cards="k9"] .read-card::before {
-  position: absolute;
-  block-size: 12px;
-  border-block-start: 2px solid var(--accent-ink);
-  border-inline-start: 2px solid var(--accent-ink);
-  content: "";
-  inline-size: 12px;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  opacity: 0.55;
-  pointer-events: none;
-  transition: none;
-}
-}
 
-[data-cards="k9"] .hub-card::before,
-[data-cards="k9"] .read-card::before {
-  position: absolute;
-  block-size: 12px;
-  border-block-start: 2px solid var(--accent-ink);
-  border-inline-start: 2px solid var(--accent-ink);
-  content: "";
-  inline-size: 12px;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  opacity: 0.55;
-  pointer-events: none;
-  transition: opacity 240ms ease;
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k9"] .hub-card::after,
-[data-cards="k9"] .read-card::after {
-  position: absolute;
-  block-size: 12px;
-  border-block-end: 2px solid var(--accent-ink);
-  border-inline-end: 2px solid var(--accent-ink);
-  content: "";
-  inline-size: 12px;
-  inset-block-end: 8px;
-  inset-inline-end: 8px;
-  opacity: 0.55;
-  pointer-events: none;
-  transition: none;
-}
-}
 
-[data-cards="k9"] .hub-card::after,
-[data-cards="k9"] .read-card::after {
-  position: absolute;
-  block-size: 12px;
-  border-block-end: 2px solid var(--accent-ink);
-  border-inline-end: 2px solid var(--accent-ink);
-  content: "";
-  inline-size: 12px;
-  inset-block-end: 8px;
-  inset-inline-end: 8px;
-  opacity: 0.55;
-  pointer-events: none;
-  transition: opacity 240ms ease;
-}
 
-[data-cards="k9"] .hub-card:hover::before,
-[data-cards="k9"] .read-card:hover::before,
-[data-cards="k9"] .hub-card:hover::after,
-[data-cards="k9"] .read-card:hover::after {
-  opacity: 1;
-}
+
+
+
+
+
+
 
 /* K10 LIFTED GLASS: K2 glass + a deeper hover float */
-[data-cards="k10"] .hub-card,
-[data-cards="k10"] .read-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.32));
-  backdrop-filter: blur(var(--lab-cards-blur, 18px)) saturate(1.45);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.48) * 100%), transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 16px 40px -20px rgba(20, 8, 46, 0.45);
-}
 
-[data-cards="k10"] .hub-card:hover,
-[data-cards="k10"] .read-card:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 34px 74px -26px rgba(20, 8, 46, 0.6);
-  transform: translateY(-6px);
-}
+
+
 
 /* ---------------- CART c6-c10 (vs C2 light / C3 deep) --------------------- */
 
 /* C6 GLASS WARM: warm-tinted frost, accent-forward checkout */
-[data-cart="c6"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 20px)) saturate(1.5);
-  background: color-mix(in srgb, color-mix(in srgb, var(--accent) 10%, var(--cds-background)) calc(var(--lab-cart-alpha, 0.62) * 100%), transparent);
-  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-}
 
-[data-cart="c6"] .cart-checkout {
-  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--accent) 75%, transparent);
-}
+
+
 
 /* C7 WARM PAPER: near-opaque warm sheet, soft head shadow, calm commerce */
-[data-cart="c7"] .cart-drawer {
-  backdrop-filter: none;
-  background: color-mix(in srgb, var(--accent) 4%, var(--cds-background));
-  border-inline-start: 1px solid var(--frame);
-  box-shadow: -22px 0 54px rgba(40, 16, 12, 0.28);
-}
 
-[data-cart="c7"] .cart-head {
-  background: color-mix(in srgb, var(--accent) 8%, var(--cds-background));
-}
 
-[data-cart="c7"] .cart-foot {
-  border-block-start: 1px solid var(--frame);
-}
+
+
+
 
 /* C8 NIGHT GLASS: violet-deep at night, light veil by day */
-[data-cart="c8"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 24px)) saturate(1.35);
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.58) * 100%), transparent);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.4);
-}
 
-[data-carbon-theme="night"][data-cart="c8"] .cart-drawer {
-  background: rgba(18, 10, 40, 0.78);
-  border-inline-start: 1px solid rgba(154, 120, 255, 0.4);
-  color: #f4f0ff;
-}
 
-[data-carbon-theme="night"][data-cart="c8"] .cart-foot {
-  background: rgba(12, 6, 30, 0.6);
-}
+
+
+
 
 /* C9 INSTRUMENT TICKET: hairline dividers, mono figures, measured rhythm */
-[data-cart="c9"] .cart-drawer {
-  backdrop-filter: none;
-  background: var(--cds-layer-01);
-  border-inline-start: 1px solid var(--accent-ink);
-}
 
-[data-cart="c9"] .cart-head {
-  border-block-end: 1px solid var(--accent-ink);
-}
 
-[data-cart="c9"] .cart-item {
-  border-block-end: 1px dashed var(--line);
-  padding-block-end: 0.8rem;
-}
 
-[data-cart="c9"] .cart-item-price,
-[data-cart="c9"] .cart-total b {
-  font-family: var(--mono);
-}
 
-[data-cart="c9"] .cart-total {
-  border-block-start: 1px solid var(--accent-ink);
-  padding-block-start: 0.7rem;
-}
+
+
+
+
+
 
 /* C10 SOFT SHEET: rounded leading edge, big soft shadow, airy spacing */
-[data-cart="c10"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 12px));
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.9) * 100%), transparent);
-  border-end-start-radius: 18px;
-  border-inline-start: 0;
-  border-start-start-radius: 18px;
-  box-shadow: -26px 0 70px rgba(20, 8, 46, 0.35);
-}
 
-[data-cart="c10"] .cart-head {
-  padding-block: 1.6rem 1.1rem;
-}
 
-[data-cart="c10"] .cart-list {
-  padding-block: 0.9rem;
-}
+
+
+
 
 /* ---------------- DEPTH d11-d18 (full new set) ----------------------------- */
 
 /* D11 CLINICAL PLATE: the tissue on a light instrument plate with a
    measured frame - beams carry all the saturation */
 
-.pdepth--d11 .pdepth-tissue {
-  border: 1px solid var(--accent-ink);
-  background: color-mix(in srgb, var(--accent) 5%, var(--cds-layer-01));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 18px 44px -20px rgba(40, 16, 12, 0.4);
-}
 
-.pdepth--d11 .pdepth-band--epi { background: linear-gradient(180deg, #f6d6bd, #eec4a6); }
 
-.pdepth--d11 .pdepth-band--derm { background: linear-gradient(180deg, #e8b394, #d99e7e); }
 
-.pdepth--d11 .pdepth-band--deep { background: linear-gradient(180deg, #cf9271, #b87b5c); }
 
-.pdepth--d11 .pdepth-band-name {
-  color: rgba(58, 28, 18, 0.92);
-  text-shadow: none;
-}
+
+
+
+
+
 
 /* D12 DARK FIELD: desaturated warm-gray specimen dark (never brown), the
    beams read as luminous columns */
 
-.pdepth--d12 .pdepth-tissue {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: #171216;
-  box-shadow: inset 0 0 70px 10px rgba(0, 0, 0, 0.55);
-}
 
-.pdepth--d12 .pdepth-band--epi { background: linear-gradient(180deg, #3c3038, #332830); }
 
-.pdepth--d12 .pdepth-band--derm { background: linear-gradient(180deg, #2e242c, #271e25); }
 
-.pdepth--d12 .pdepth-band--deep { background: linear-gradient(180deg, #221a20, #19131a); }
 
-.pdepth--d12 .pdepth-band-name {
-  color: rgba(255, 246, 240, 0.85);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
+
+
+
+
+
 
 /* D13 SCHEMATIC INK: flat two-tone diagram - no gradients, dashed depth
    rules, pure z=0 drawing */
 
-.pdepth--d13 .pdepth-tissue {
-  border: 1px solid var(--accent-ink);
-  background: var(--cds-layer-01);
-  box-shadow: none;
-}
 
-.pdepth--d13 .pdepth-band--epi,
-.pdepth--d13 .pdepth-band--derm,
-.pdepth--d13 .pdepth-band--deep {
-  background: transparent;
-  border-block-end: 1px dashed var(--accent-ink);
-}
 
-.pdepth--d13 .pdepth-band--epi::after { display: none; }
 
-.pdepth--d13 .pdepth-band-name {
-  color: var(--accent-ink);
-  text-shadow: none;
-}
+
+
+
+
 
 /* D14 PEACH TRANSLUCENT: layered peach/rose translucent bands, light
    through tissue */
 
-.pdepth--d14 .pdepth-tissue {
-  border-color: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(calc(var(--lab-depth-ground, 0.5) * 12px));
-  background: color-mix(in srgb, #ffd9c2 calc(var(--lab-depth-ground, 0.5) * 60%), transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 0 calc(var(--lab-depth-glow, 0) * 70px) color-mix(in srgb, var(--accent) calc(var(--lab-depth-glow, 0) * 55%), transparent);
-}
 
-.pdepth--d14 .pdepth-band--epi { background: linear-gradient(180deg, rgba(255, 205, 170, 0.75), rgba(255, 189, 150, 0.6)); }
 
-.pdepth--d14 .pdepth-band--derm { background: linear-gradient(180deg, rgba(245, 155, 128, 0.6), rgba(233, 132, 108, 0.55)); }
 
-.pdepth--d14 .pdepth-band--deep { background: linear-gradient(180deg, rgba(210, 110, 96, 0.55), rgba(180, 88, 84, 0.5)); }
 
-.pdepth--d14 .pdepth-band-name {
-  color: rgba(70, 26, 14, 0.9);
-  text-shadow: 0 1px 2px rgba(255, 240, 228, 0.6);
-}
+
+
+
+
+
 
 /* D15 INSTRUMENT WINDOW: the tissue behind a scoped viewport with a
    corner readout chip */
 
-.pdepth--d15 .pdepth-tissue {
-  border: 1px solid var(--accent-ink);
-  border-radius: 10px;
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent),
-    0 18px 44px -20px rgba(40, 16, 12, 0.45);
-}
 
-.pdepth--d15 .pdepth-tissue::after {
-  position: absolute;
-  z-index: 3;
-  padding: 0.2rem 0.5rem;
-  background: rgba(20, 10, 6, 0.78);
-  color: #ffd9b8;
-  content: "0-3.5 mm";
-  font: 600 0.65rem var(--mono);
-  inset-block-start: 0.4rem;
-  inset-inline-start: 0.4rem;
-  letter-spacing: 0.08em;
-}
+
+
 
 /* D16 CONTOUR DEPTH: bands as fading accent fills - depth IS the fade */
-.pdepth--d16 .pdepth-tissue {
-  border-color: var(--frame);
-  background: var(--cds-layer-01);
-}
 
-.pdepth--d16 .pdepth-band--epi { background: color-mix(in srgb, var(--accent) 55%, var(--cds-layer-01)); }
 
-.pdepth--d16 .pdepth-band--derm { background: color-mix(in srgb, var(--accent) 30%, var(--cds-layer-01)); }
 
-.pdepth--d16 .pdepth-band--deep { background: color-mix(in srgb, var(--accent) 12%, var(--cds-layer-01)); }
 
-.pdepth--d16 .pdepth-band--epi::after { display: none; }
 
-.pdepth--d16 .pdepth-band-name {
-  color: var(--txt);
-  text-shadow: none;
-}
+
+
+
+
+
+
 
 /* D17 BACKLIT SPECIMEN: light ground, the tissue as a translucent slab
    edge-lit from behind */
 
-.pdepth--d17 .pdepth-tissue {
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: linear-gradient(180deg, rgba(255, 236, 220, 0.9), rgba(255, 214, 186, 0.85));
-  box-shadow:
-    0 0 44px color-mix(in srgb, var(--accent) 30%, transparent),
-    0 16px 40px -18px rgba(40, 16, 12, 0.35);
-}
 
-.pdepth--d17 .pdepth-band--epi { background: linear-gradient(180deg, rgba(255, 198, 158, 0.9), rgba(252, 184, 140, 0.85)); }
 
-.pdepth--d17 .pdepth-band--derm { background: linear-gradient(180deg, rgba(248, 165, 128, 0.85), rgba(240, 148, 112, 0.8)); }
 
-.pdepth--d17 .pdepth-band--deep { background: linear-gradient(180deg, rgba(226, 130, 100, 0.8), rgba(206, 112, 88, 0.75)); }
 
-.pdepth--d17 .pdepth-band-name {
-  color: rgba(70, 26, 14, 0.92);
-  text-shadow: 0 1px 2px rgba(255, 244, 234, 0.7);
-}
+
+
+
+
+
 
 /* D18 BANDS + DATA: the clinical plate with the depth window printed at
    each band edge */
 
-.pdepth--d18 .pdepth-tissue {
-  border: 1px solid var(--accent-ink);
-  background: var(--cds-layer-01);
-}
 
-.pdepth--d18 .pdepth-band--epi { background: linear-gradient(180deg, #f3cfae, #ecc09b); }
 
-.pdepth--d18 .pdepth-band--derm { background: linear-gradient(180deg, #e2ac89, #d29a76); }
 
-.pdepth--d18 .pdepth-band--deep { background: linear-gradient(180deg, #c78e6c, #b17a5a); }
 
-.pdepth--d18 .pdepth-band--epi::before,
-.pdepth--d18 .pdepth-band--derm::before,
-.pdepth--d18 .pdepth-band--deep::before {
-  position: absolute;
-  z-index: 2;
-  color: rgba(58, 28, 18, 0.9);
-  font: 700 0.62rem var(--mono);
-  inset-block-end: 0.3rem;
-  inset-inline-start: 0.5rem;
-  letter-spacing: 0.06em;
-}
 
-.pdepth--d18 .pdepth-band--epi::before { content: "0-0.4 mm"; }
 
-.pdepth--d18 .pdepth-band--derm::before { content: "0.4-2.0 mm"; }
 
-.pdepth--d18 .pdepth-band--deep::before { content: "2.0-3.5 mm"; }
+
+
+
+
+
+
+
+
 
 /* ---------------- GRAPH g11-g15 (vs G9 floating) --------------------------- */
 
 /* G11 FLOAT WARM: G9's floating charts + a warm ambient pool beneath */
-[data-graphskin="g11"] .otg-panel,
-[data-graphskin="g11"] .chart {
-  border: 0;
-  background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.14) * 100%), transparent), transparent 70%);
-  box-shadow: none;
-}
 
-[data-graphskin="g11"] .otg-svg path[stroke],
-[data-graphskin="g11"] .chart svg path[stroke]:not([fill]) {
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent));
-}
+
+
 
 /* G12 PLATE: thin instrument plate, corner tick, crisp and quiet */
-[data-graphskin="g12"] .otg-panel,
-[data-graphskin="g12"] .chart {
-  position: relative;
-  border: 1px solid var(--frame);
-  background: var(--cds-layer-01);
-  box-shadow: 0 10px 26px -16px rgba(40, 16, 12, 0.3);
-}
 
-[data-graphskin="g12"] .otg-panel::before,
-[data-graphskin="g12"] .chart::before {
-  position: absolute;
-  block-size: 10px;
-  border-block-start: 2px solid var(--accent-ink);
-  border-inline-start: 2px solid var(--accent-ink);
-  content: "";
-  inline-size: 10px;
-  inset-block-start: -1px;
-  inset-inline-start: -1px;
-  pointer-events: none;
-}
+
+
 
 /* G13 VELLUM: translucent drafting paper */
-[data-graphskin="g13"] .otg-panel,
-[data-graphskin="g13"] .chart {
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(var(--lab-graph-blur, 9px));
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-graph-alpha, 0.62) * 100%), transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
+
 
 /* G14 VOID FLOAT: bare charts, only a ground shadow + accent baseline */
-[data-graphskin="g14"] .otg-panel,
-[data-graphskin="g14"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 0;
-  backdrop-filter: none;
-  background: transparent;
-  border-block-end: 2px solid color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.55) * 100%), transparent);
-  box-shadow: 0 26px 30px -24px rgba(40, 16, 12, 0.35);
-}
 
 /* G15 MEASURED CARD: layer surface with a graph-paper micro grid */
-[data-graphskin="g15"] .otg-panel,
-[data-graphskin="g15"] .chart {
-  border: 1px solid var(--frame);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 21px, color-mix(in srgb, var(--accent) 7%, transparent) 21px 22px),
-    repeating-linear-gradient(90deg, transparent 0 21px, color-mix(in srgb, var(--accent) 7%, transparent) 21px 22px),
-    var(--cds-layer-01);
-  box-shadow: 0 12px 30px -18px rgba(40, 16, 12, 0.35);
-}
+
 
 /* ---------------- MELA m5-m9 (vs M2 transparent) --------------------------- */
 
 /* M5 BARE AXIS: fully chromeless - only the sweep itself, no frame air */
-[data-mela="m5"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  padding: 0;
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
+
 
 /* M6 THIN FRAME: one hairline, nothing else */
-[data-mela="m6"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border: 1px solid var(--frame);
-  background: transparent;
-  box-shadow: none;
-}
+
 
 /* M7 WASHED WINDOW: transparent with a faint theme wash pooling low */
-[data-mela="m7"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border-color: transparent;
-  background: radial-gradient(120% 80% at 50% 105%, color-mix(in srgb, var(--accent) calc(var(--lab-mela-alpha, 0.12) * 100%), transparent), transparent 70%);
-}
+
 
 /* M8 BACKPLATE BLUR: a light frost plate behind the sweep */
-[data-mela="m8"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-mela-alpha, 0.4) * 100%), transparent);
-}
+
 
 /* M9 EDGE TICKS: transparent + an instrument corner tick and baseline rule */
-[data-mela="m9"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  position: relative;
-  border-color: transparent;
-  background: transparent;
-  border-block-end: 1px solid var(--accent-ink);
-}
 
-[data-mela="m9"] .pmech-frame:has(svg[aria-label^="A probe sweeps"])::before {
-  position: absolute;
-  block-size: 11px;
-  border-block-start: 2px solid var(--accent-ink);
-  border-inline-start: 2px solid var(--accent-ink);
-  content: "";
-  inline-size: 11px;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  opacity: 0.6;
-  pointer-events: none;
-}
+
+
 
 /* ============================================================================
    2026-07-25 ROUND 2 VARIANTS (Maurits's counts, on his keeper baselines).
@@ -19135,74 +17736,39 @@ html.theme-scrub .inst-readout .hint {
    below, NEVER on the instrument). display:contents frees the aside's
    children to order around the stage. ---------------- */
 @media (width <= 820px) {
-  [data-hero="h6"] .inst-aside,
-  [data-hero="h7"] .inst-aside,
-  [data-hero="h8"] .inst-aside,
-  [data-hero="h9"] .inst-aside,
-  [data-hero="h10"] .inst-aside {
+  
+  [data-hero="h8"] .inst-aside{
     display: contents;
   }
 
-  [data-hero="h6"] .inst-hero--big,
-  [data-hero="h7"] .inst-hero--big,
-  [data-hero="h8"] .inst-hero--big,
-  [data-hero="h9"] .inst-hero--big,
-  [data-hero="h10"] .inst-hero--big {
+  
+  [data-hero="h8"] .inst-hero--big{
     justify-content: center;
     min-block-size: calc(100svh - 4.5rem);
   }
 
-  [data-hero="h6"] .inst-readout .hint,
-  [data-hero="h7"] .inst-readout .hint,
-  [data-hero="h8"] .inst-readout .hint,
-  [data-hero="h9"] .inst-readout .hint,
-  [data-hero="h10"] .inst-readout .hint {
+  
+  [data-hero="h8"] .inst-readout .hint{
     display: none;
   }
 
   /* H6 TIME ABOVE: only the big time over a near-max instrument */
-  [data-hero="h6"] .inst-eyebrow,
-  [data-hero="h6"] .inst-title,
-  [data-hero="h6"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h6"] .inst-stage--big {
-    inline-size: min(84svh, 96vw);
-  }
+  
 
-  [data-hero="h6"] .inst-readout {
-    justify-content: center;
-    order: -1;
-    margin-block-end: 0.4rem;
-  }
+  
 
-  [data-hero="h6"] .inst-readout .v {
-    font-size: clamp(1.5rem, 7vw, 2.1rem);
-  }
+  
 
   /* H7 TITLE ABOVE, TIME BELOW */
-  [data-hero="h7"] .inst-eyebrow,
-  [data-hero="h7"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h7"] .inst-title {
-    order: -1;
-    font-size: clamp(1.15rem, 5vw, 1.5rem);
-    margin-block-end: 0.5rem;
-    text-align: center;
-  }
+  
 
-  [data-hero="h7"] .inst-stage--big {
-    inline-size: min(78svh, 94vw);
-  }
+  
 
-  [data-hero="h7"] .inst-readout {
-    justify-content: center;
-    order: 1;
-    margin-block-start: 0.55rem;
-  }
+  
 
   /* H8 STACKED BRAND: eyebrow + title above, time below */
   [data-hero="h8"] .inst-sub {
@@ -19232,56 +17798,22 @@ html.theme-scrub .inst-readout .hint {
   }
 
   /* H9 TIME CHIP BELOW: max instrument, one framed time chip underneath */
-  [data-hero="h9"] .inst-eyebrow,
-  [data-hero="h9"] .inst-title,
-  [data-hero="h9"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h9"] .inst-stage--big {
-    inline-size: min(86svh, 96vw);
-  }
+  
 
-  [data-hero="h9"] .inst-readout {
-    order: 1;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid var(--frame);
-    background: color-mix(in srgb, var(--cds-layer-01) 78%, transparent);
-    margin-block-start: 0.6rem;
-  }
+  
 
   /* H10 SPLIT TOP BAR: title left, time right, instrument below */
-  [data-hero="h10"] .inst-hero--big {
-    display: grid;
-    align-content: center;
-    grid-template-areas:
-      "title time"
-      "stage stage";
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+  
 
-  [data-hero="h10"] .inst-eyebrow,
-  [data-hero="h10"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h10"] .inst-title {
-    font-size: clamp(1rem, 4.4vw, 1.3rem);
-    grid-area: title;
-    text-align: start;
-  }
+  
 
-  [data-hero="h10"] .inst-readout {
-    align-self: center;
-    grid-area: time;
-  }
+  
 
-  [data-hero="h10"] .inst-stage--big {
-    grid-area: stage;
-    inline-size: min(80svh, 94vw);
-    margin-block-start: 0.5rem;
-    margin-inline: auto;
-  }
+  
 
   /* ---- 2026-08-01 round: three new phone compositions, existing approved
      copy only (the wording gate stands) ---- */
@@ -19289,362 +17821,129 @@ html.theme-scrub .inst-readout .hint {
   /* H11 BRAND FOOTER: instrument leads, the brand line closes - readout
      above the stage, eyebrow+title BELOW it (mirror of H8) */
 
-  [data-hero="h11"] .inst-aside {
-    display: contents;
-  }
+  
 
-  [data-hero="h11"] .inst-hero--big {
-    justify-content: center;
-    min-block-size: calc(100svh - 4.5rem);
-  }
+  
 
-  [data-hero="h11"] .inst-readout .hint {
-    display: none;
-  }
+  
 
-  [data-hero="h11"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h11"] .inst-readout {
-    justify-content: center;
-    order: -1;
-    margin-block-end: 0.5rem;
-  }
+  
 
-  [data-hero="h11"] .inst-stage--big {
-    inline-size: min(76svh, 93vw);
-  }
+  
 
-  [data-hero="h11"] .inst-eyebrow {
-    order: 1;
-    margin-block-start: 0.55rem;
-    text-align: center;
-  }
+  
 
-  [data-hero="h11"] .inst-title {
-    order: 2;
-    font-size: clamp(1.1rem, 4.6vw, 1.4rem);
-    margin-block: 0.2rem 0;
-    text-align: center;
-  }
+  
 
   /* H12 TIME HALO: framed time chip above, title alone below - the two
      poles of the brand (measurement up, promise down) */
 
-  [data-hero="h12"] .inst-aside {
-    display: contents;
-  }
+  
 
-  [data-hero="h12"] .inst-hero--big {
-    justify-content: center;
-    min-block-size: calc(100svh - 4.5rem);
-  }
+  
 
-  [data-hero="h12"] .inst-readout .hint {
-    display: none;
-  }
+  
 
-  [data-hero="h12"] .inst-eyebrow,
-  [data-hero="h12"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h12"] .inst-readout {
-    justify-content: center;
-    order: -1;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid var(--frame);
-    background: color-mix(in srgb, var(--cds-layer-01) 78%, transparent);
-    margin-block-end: 0.55rem;
-  }
+  
 
-  [data-hero="h12"] .inst-stage--big {
-    inline-size: min(78svh, 94vw);
-  }
+  
 
-  [data-hero="h12"] .inst-title {
-    order: 1;
-    font-size: clamp(1.1rem, 4.6vw, 1.4rem);
-    margin-block-start: 0.55rem;
-    text-align: center;
-  }
+  
 
   /* H13 LEDGER LEFT: compact left-aligned eyebrow + time column above a
      near-max instrument (the measured-entries read) */
 
-  [data-hero="h13"] .inst-aside {
-    display: contents;
-  }
+  
 
-  [data-hero="h13"] .inst-hero--big {
-    justify-content: center;
-    min-block-size: calc(100svh - 4.5rem);
-  }
+  
 
-  [data-hero="h13"] .inst-readout .hint {
-    display: none;
-  }
+  
 
-  [data-hero="h13"] .inst-title,
-  [data-hero="h13"] .inst-sub {
-    display: none;
-  }
+  
 
-  [data-hero="h13"] .inst-eyebrow {
-    align-self: flex-start;
-    order: -2;
-    border-inline-start: 3px solid var(--accent);
-    margin-block-end: 0.15rem;
-    /* v11 M-01: at 320px the eyebrow sat 15px under the sticky header
-       (y 47.6-62.6 vs header 0-68.7) - clear it explicitly */
-    margin-block-start: 4.5rem;
-    padding-inline-start: 0.55rem;
-    text-align: start;
-  }
+  
 
-  [data-hero="h13"] .inst-readout {
-    align-self: flex-start;
-    justify-content: flex-start;
-    order: -1;
-    border-inline-start: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    margin-block-end: 0.5rem;
-    padding-inline-start: 0.55rem;
-  }
+  
 
-  [data-hero="h13"] .inst-stage--big {
-    inline-size: min(82svh, 95vw);
-  }
+  
 }
 
 /* ---------------- BUY b17-b23 (dark day borders on several; every one
    designed for BOTH themes - b2's day failure is the lesson) -------------- */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b17"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b18"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b19"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b20"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b21"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b22"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b23"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    none;
-}
-}
 
-[data-buy="b17"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b18"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b19"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b20"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b21"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b22"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b23"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    background 240ms ease,
-    box-shadow 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease,
-    filter 240ms ease;
-}
+
+
 
 /* B17 INK FRAME: accent fill inside a firm dark-ink border (day) */
-[data-buy="b17"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid #3a1608;
-  background: var(--accent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 0 calc(var(--lab-buy-glow, 0) * 24px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 65%), transparent),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 14px) 26px -12px rgba(40, 16, 12, 0.55);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b17"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: #2a1650;
-  color: #14082e;
-}
 
-[data-buy="b17"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.06);
-}
+
+
+
 
 /* B18 DARK-LINE GEL: B2's gel with the day-mode cure - a firm dark line
    and a deeper gel floor so it holds on the light page */
 
-[data-buy="b18"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(58, 22, 8, 0.85);
-  backdrop-filter: blur(10px) saturate(1.4);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 52%, transparent), color-mix(in srgb, var(--accent) 78%, transparent));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -8px 18px color-mix(in srgb, var(--accent) 40%, transparent),
-    0 calc(8px + var(--lab-buy-depth, 0.4) * 14px) calc(24px + var(--lab-buy-depth, 0.4) * 16px) -10px color-mix(in srgb, var(--accent) 80%, transparent),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 60%), transparent);
-  color: #2a1002;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b18"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: rgba(255, 255, 255, 0.5);
-  color: var(--txt);
-}
 
-[data-buy="b18"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: saturate(1.1) brightness(1.04);
-}
+
+
+
 
 /* B19 CHARCOAL PLATE: dark ink plate, accent type - strong day contrast */
-[data-buy="b19"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid #1f0c04;
-  background: linear-gradient(180deg, #35180b, #241005);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 calc(8px + var(--lab-buy-depth, 0.4) * 14px) 30px -14px rgba(20, 8, 4, 0.7),
-    0 0 calc(var(--lab-buy-glow, 0) * 26px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: var(--accent);
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b19"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: #0d0524;
-  background: linear-gradient(180deg, #231448, #150829);
-}
 
-[data-buy="b19"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.18);
-}
+
+
+
 
 /* B20 FRAMED CAPSULE: pill, dark frame, soft inner accent wash */
-[data-buy="b20"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid rgba(58, 22, 8, 0.8);
-  border-radius: 999px;
-  background:
-    radial-gradient(120% 150% at 50% -20%, rgba(255, 255, 255, 0.4), transparent 45%),
-    color-mix(in srgb, var(--accent) 26%, var(--cds-layer-01));
-  box-shadow:
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.5),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: var(--accent-ink);
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b20"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: rgba(154, 120, 255, 0.6);
-  color: var(--accent);
-}
 
-[data-buy="b20"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background:
-    radial-gradient(120% 150% at 50% -20%, rgba(255, 255, 255, 0.45), transparent 45%),
-    color-mix(in srgb, var(--accent) 40%, var(--cds-layer-01));
-}
+
+
+
 
 /* B21 SOLID INK: near-black warm ink, white label, thin accent underline */
-[data-buy="b21"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  border: 0;
-  background: #241207;
-  box-shadow:
-    inset 0 -3px 0 var(--accent),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 14px) 26px -12px rgba(20, 8, 4, 0.6),
-    0 0 calc(var(--lab-buy-glow, 0) * 24px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 50%), transparent);
-  color: #ffe9d8;
-  font-weight: 600;
-}
 
-[data-carbon-theme="night"][data-buy="b21"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  background: #17092e;
-  color: #efe8ff;
-}
 
-[data-buy="b21"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  box-shadow:
-    inset 0 -5px 0 var(--accent),
-    0 10px 30px -12px rgba(20, 8, 4, 0.65);
-}
+
+
+
 
 /* B22 UNDER-PLATE: light surface, dark border, solid accent base plate */
-[data-buy="b22"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(58, 22, 8, 0.75);
-  background: var(--cds-layer-01);
-  box-shadow:
-    0 calc(4px + var(--lab-buy-depth, 0.4) * 5px) 0 var(--accent),
-    0 calc(12px + var(--lab-buy-depth, 0.4) * 14px) 30px -14px rgba(40, 16, 12, 0.45),
-    0 0 calc(var(--lab-buy-glow, 0) * 20px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 50%), transparent);
-  color: var(--txt);
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b22"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: rgba(154, 120, 255, 0.55);
-}
 
-[data-buy="b22"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  transform: translateY(1px);
-}
+
+
+
 
 /* B23 DAY-SOLID / NIGHT-GEL: the theme-split answer - day gets a bordered
    solid accent, night gets exactly the loved B2 gel */
 
-[data-buy="b23"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid rgba(58, 22, 8, 0.85);
-  background: var(--accent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 12px) 26px -12px rgba(40, 16, 12, 0.5),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b23"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid color-mix(in srgb, var(--accent) 70%, #ffffff);
-  backdrop-filter: blur(10px) saturate(1.4);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 38%, transparent), color-mix(in srgb, var(--accent) 62%, transparent));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -8px 18px color-mix(in srgb, var(--accent) 35%, transparent),
-    0 10px 28px -10px var(--accent);
-  color: var(--txt);
-}
 
-[data-buy="b23"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.06);
-}
+
+
+
 
 /* ---------------- CARDS k11-k16 (vs K2 heavy glass + K9 aperture) --------- */
 
 @media screen and (prefers-reduced-motion: reduce) {
 [data-cards="k11"] .hub-card,
-[data-cards="k11"] .read-card,
-[data-cards="k12"] .hub-card,
-[data-cards="k12"] .read-card,
-[data-cards="k13"] .hub-card,
-[data-cards="k13"] .read-card,
-[data-cards="k14"] .hub-card,
-[data-cards="k14"] .read-card,
-[data-cards="k15"] .hub-card,
-[data-cards="k15"] .read-card,
-[data-cards="k16"] .hub-card,
-[data-cards="k16"] .read-card {
+[data-cards="k11"] .read-card{
   transition:
     none;
 }
 }
 
 [data-cards="k11"] .hub-card,
-[data-cards="k11"] .read-card,
-[data-cards="k12"] .hub-card,
-[data-cards="k12"] .read-card,
-[data-cards="k13"] .hub-card,
-[data-cards="k13"] .read-card,
-[data-cards="k14"] .hub-card,
-[data-cards="k14"] .read-card,
-[data-cards="k15"] .hub-card,
-[data-cards="k15"] .read-card,
-[data-cards="k16"] .hub-card,
-[data-cards="k16"] .read-card {
+[data-cards="k11"] .read-card{
   transition:
     transform 300ms cubic-bezier(0.4, 0.14, 0.3, 1),
     box-shadow 300ms cubic-bezier(0.4, 0.14, 0.3, 1),
@@ -19702,92 +18001,35 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* K12 ETCHED FRAME: double hairline on a calm surface */
-[data-cards="k12"] .hub-card,
-[data-cards="k12"] .read-card {
-  border: 1px solid var(--accent-ink);
-  /* V5-06: blur + border dials were dead here. The plate is now a hair
-     translucent so the blur dial genuinely frosts what passes behind it,
-     and the border dial drives the etch-ring ink. */
-  backdrop-filter: blur(var(--lab-cards-blur, 12px));
-  background: color-mix(in srgb, var(--cds-layer-01) 88%, transparent);
-  box-shadow:
-    inset 0 0 0 4px var(--cds-layer-01),
-    inset 0 0 0 5px color-mix(in srgb, var(--accent-ink) calc(var(--lab-cards-border, 0.45) * 100%), transparent),
-    0 14px 34px -18px rgba(20, 8, 46, calc(0.25 + var(--lab-cards-alpha, 0.5) * 0.3));
-}
 
-[data-cards="k12"] .hub-card:hover,
-[data-cards="k12"] .read-card:hover {
-  border-color: var(--accent);
-}
+
+
 
 /* K13 SOFT FLOAT: borderless translucent sheet on a large diffuse shadow.
    V5-06: the border dial defaults to 0 (the borderless design) but now
    REVEALS a hairline as it rises - no dead control. */
 
-[data-cards="k13"] .hub-card,
-[data-cards="k13"] .read-card {
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0));
-  backdrop-filter: blur(var(--lab-cards-blur, 10px));
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.8) * 100%), transparent);
-  box-shadow: 0 30px 70px -30px rgba(20, 8, 46, 0.55);
-}
 
-[data-cards="k13"] .hub-card:hover,
-[data-cards="k13"] .read-card:hover {
-  box-shadow: 0 40px 90px -32px rgba(20, 8, 46, 0.65);
-  transform: translateY(-4px);
-}
+
+
 
 /* K14 ACCENT SPINE: glass body with a 3px accent spine */
-[data-cards="k14"] .hub-card,
-[data-cards="k14"] .read-card {
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.26));
-  backdrop-filter: blur(var(--lab-cards-blur, 14px)) saturate(1.3);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.58) * 100%), transparent);
-  border-inline-start: 3px solid var(--accent);
-  box-shadow: 0 16px 40px -20px rgba(20, 8, 46, 0.45);
-}
 
-[data-cards="k14"] .hub-card:hover,
-[data-cards="k14"] .read-card:hover {
-  border-inline-start-color: var(--accent-vivid);
-}
+
+
 
 /* K15 DEEP GLASS: darker smoked glass with a strong top light */
-[data-cards="k15"] .hub-card,
-[data-cards="k15"] .read-card {
-  border: 1px solid rgba(255, 255, 255, var(--lab-cards-border, 0.2));
-  backdrop-filter: blur(var(--lab-cards-blur, 20px)) saturate(1.2);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 30%),
-    color-mix(in srgb, color-mix(in srgb, var(--txt) 12%, var(--cds-layer-01)) calc(var(--lab-cards-alpha, 0.6) * 100%), transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 20px 48px -22px rgba(10, 4, 26, 0.6);
-}
+
 
 /* K16 PRINT PLATE: warm paper + firm dark ink border (the day-border DNA).
    V5-06: blur now frosts through a hair-translucent paper; border drives
    the ink line's weight. */
 
-[data-cards="k16"] .hub-card,
-[data-cards="k16"] .read-card {
-  border: 1.5px solid rgba(58, 22, 8, calc(0.35 + var(--lab-cards-border, 0.35) * 0.65));
-  backdrop-filter: blur(var(--lab-cards-blur, 0));
-  background: color-mix(in srgb, color-mix(in srgb, var(--accent) 5%, var(--cds-layer-01)) 90%, transparent);
-  box-shadow: 0 12px 30px -16px rgba(40, 16, 12, calc(0.25 + var(--lab-cards-alpha, 0.5) * 0.3));
-}
 
-[data-carbon-theme="night"][data-cards="k16"] .hub-card,
-[data-carbon-theme="night"][data-cards="k16"] .read-card {
-  border-color: rgba(154, 120, 255, 0.5);
-}
 
-[data-cards="k16"] .hub-card:hover,
-[data-cards="k16"] .read-card:hover {
-  border-color: var(--accent-ink);
-}
+
+
+
 
 /* ---------------- CART c11-c15 (vs C2 light + C6 warm) -------------------- */
 
@@ -19804,356 +18046,150 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* C12 FRAMED INSTRUMENT: C2 glass inside an accent-ink frame, mono figures */
-[data-cart="c12"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 22px)) saturate(1.4);
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.6) * 100%), transparent);
-  border-inline-start: 2px solid var(--accent-ink);
-}
 
-[data-cart="c12"] .cart-head {
-  border-block-end: 1px solid var(--accent-ink);
-}
 
-[data-cart="c12"] .cart-item-price,
-[data-cart="c12"] .cart-total b {
-  font-family: var(--mono);
-}
+
+
+
 
 /* C13 DAY INK: paper sheet with a firm dark border (day-border DNA) */
-[data-cart="c13"] .cart-drawer {
-  backdrop-filter: none;
-  background: var(--cds-background);
-  border-inline-start: 2px solid rgba(58, 22, 8, 0.8);
-  box-shadow: -20px 0 50px rgba(40, 16, 12, 0.3);
-}
 
-[data-carbon-theme="night"][data-cart="c13"] .cart-drawer {
-  border-inline-start-color: rgba(154, 120, 255, 0.55);
-}
 
-[data-cart="c13"] .cart-head {
-  border-block-end: 2px solid rgba(58, 22, 8, 0.5);
-}
 
-[data-carbon-theme="night"][data-cart="c13"] .cart-head {
-  border-block-end-color: rgba(154, 120, 255, 0.35);
-}
+
+
+
+
 
 /* C14 VIOLET DUSK: theme-split - C2's light glass by day, deep violet glass
    at night (the praised night half, with a day half that works) */
 
-[data-cart="c14"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 22px)) saturate(1.5);
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.58) * 100%), transparent);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.45);
-}
 
-[data-carbon-theme="night"][data-cart="c14"] .cart-drawer {
-  background: rgba(20, 11, 44, calc(var(--lab-cart-alpha, 0.78) * 100% / 100%));
-  border-inline-start: 1px solid rgba(154, 120, 255, 0.45);
-  color: #f4f0ff;
-}
 
-[data-carbon-theme="night"][data-cart="c14"] .cart-foot {
-  background: rgba(13, 7, 32, 0.65);
-}
+
+
+
 
 /* C15 SOFT HANDLE SHEET: rounded sheet with a grab-handle bar, airy */
-[data-cart="c15"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 14px));
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.92) * 100%), transparent);
-  border-end-start-radius: 16px;
-  border-inline-start: 0;
-  border-start-start-radius: 16px;
-  box-shadow: -24px 0 64px rgba(20, 8, 46, 0.32);
-}
 
-[data-cart="c15"] .cart-head {
-  position: relative;
-  padding-block-start: 1.9rem;
-}
 
-[data-cart="c15"] .cart-head::before {
-  position: absolute;
-  border-radius: 999px;
-  background: var(--frame);
-  block-size: 4px;
-  content: "";
-  inline-size: 44px;
-  inset-block-start: 0.65rem;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-}
+
+
+
 
 /* ---------------- DEPTH: d14 label-contrast fix + d19-d24 ----------------- */
 
 /* v3 + Maurits: the beam wavelength labels ride translucent bands - give
    them a REAL chip on d14 and every new depth variant (AA anywhere) */
 
-.pdepth--d22 .pdepth-lab,
-.pdepth--d24 .pdepth-lab {
-  padding: 0.18rem 0.4rem;
-  background: rgba(255, 240, 228, 0.9);
-  color: #3a1608;
-  text-shadow: none;
-}
+
 
 /* D19 MEASURED PLATE: light instrument plate + mm ruler on the left edge */
-.pdepth--d19 .pdepth-tissue {
-  border: 1px solid var(--accent-ink);
-  background:
-    repeating-linear-gradient(180deg, color-mix(in srgb, var(--accent-ink) 55%, transparent) 0 1px, transparent 1px calc(9% + var(--lab-depth-ground, 0.5) * 2%)) 0 0 / 7px 100% no-repeat,
-    color-mix(in srgb, var(--accent) 6%, var(--cds-layer-01));
-  box-shadow: 0 16px 40px -18px rgba(40, 16, 12, calc(0.3 + var(--lab-depth-glow, 0) * 0.3));
-}
 
-.pdepth--d19 .pdepth-band--epi { background: linear-gradient(180deg, rgba(255, 200, 160, 0.65), rgba(250, 185, 142, 0.6)); }
 
-.pdepth--d19 .pdepth-band--derm { background: linear-gradient(180deg, rgba(240, 160, 122, 0.6), rgba(228, 142, 106, 0.55)); }
 
-.pdepth--d19 .pdepth-band--deep { background: linear-gradient(180deg, rgba(212, 122, 92, 0.55), rgba(190, 102, 78, 0.5)); }
 
-.pdepth--d19 .pdepth-band-name {
-  color: rgba(58, 28, 18, 0.95);
-  text-shadow: none;
-}
+
+
+
+
+
 
 /* D20 AMBER GLASS BLOCK: the D14 warmth as a real glass slab */
-.pdepth--d20 .pdepth-tissue {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(calc(var(--lab-depth-ground, 0.5) * 16px)) saturate(1.3);
-  background: color-mix(in srgb, #ffb877 calc(18% + var(--lab-depth-ground, 0.5) * 24%), transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 calc(var(--lab-depth-glow, 0.3) * 60px) color-mix(in srgb, var(--accent) 40%, transparent),
-    0 20px 46px -20px rgba(40, 16, 12, 0.45);
-}
 
-.pdepth--d20 .pdepth-band--epi { background: linear-gradient(180deg, rgba(255, 196, 150, 0.5), rgba(255, 182, 132, 0.42)); }
 
-.pdepth--d20 .pdepth-band--derm { background: linear-gradient(180deg, rgba(250, 158, 112, 0.42), rgba(240, 140, 98, 0.38)); }
 
-.pdepth--d20 .pdepth-band--deep { background: linear-gradient(180deg, rgba(224, 122, 86, 0.38), rgba(200, 102, 72, 0.34)); }
 
-.pdepth--d20 .pdepth-band-name {
-  color: rgba(58, 24, 12, 0.95);
-  text-shadow: 0 1px 2px rgba(255, 244, 234, 0.6);
-}
+
+
+
+
+
 
 /* D21 INK ON VELLUM: drafting-paper ground, band rules in ink */
-.pdepth--d21 .pdepth-tissue {
-  border: 1px solid var(--accent-ink);
-  backdrop-filter: blur(6px);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-depth-ground, 0.5) * 100% + 30%), transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
 
-.pdepth--d21 .pdepth-band--epi,
-.pdepth--d21 .pdepth-band--derm,
-.pdepth--d21 .pdepth-band--deep {
-  background: transparent;
-  border-block-end: 1px solid color-mix(in srgb, var(--accent-ink) 75%, transparent);
-}
 
-.pdepth--d21 .pdepth-band--epi::after { display: none; }
 
-.pdepth--d21 .pdepth-band-name {
-  color: var(--accent-ink);
-  text-shadow: none;
-}
+
+
+
+
 
 /* D22 NIGHT SPECIMEN: deep neutral slab, luminous band edges (theme-true:
    day gets a warm-paper inverse) */
 
-.pdepth--d22 .pdepth-tissue {
-  border: 1px solid rgba(58, 22, 8, 0.6);
-  background: color-mix(in srgb, #2a1a14 calc(var(--lab-depth-ground, 0.5) * 60% + 20%), var(--cds-layer-01));
-  box-shadow: inset 0 0 60px 8px rgba(0, 0, 0, 0.35);
-}
 
-[data-carbon-theme="night"] .pdepth--d22 .pdepth-tissue {
-  border-color: rgba(154, 120, 255, 0.35);
-  background: #171022;
-}
 
-.pdepth--d22 .pdepth-band--epi,
-.pdepth--d22 .pdepth-band--derm,
-.pdepth--d22 .pdepth-band--deep {
-  background: transparent;
-  border-block-end: 1px solid color-mix(in srgb, var(--accent) calc(30% + var(--lab-depth-glow, 0.3) * 50%), transparent);
-}
 
-.pdepth--d22 .pdepth-band--epi::after { display: none; }
 
-.pdepth--d22 .pdepth-band-name {
-  color: rgba(255, 240, 228, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-}
+
+
+
+
+
 
 /* D23 GRADIENT CORE: one continuous warm gradient + contour separators */
-.pdepth--d23 .pdepth-tissue {
-  border: 1px solid var(--frame);
-  background: linear-gradient(180deg, #f6cfae 0%, #e8a67f 40%, #ce8460 78%, #b06a4c 100%);
-  box-shadow: 0 0 calc(var(--lab-depth-glow, 0.3) * 50px) color-mix(in srgb, var(--accent) 35%, transparent);
-}
 
-.pdepth--d23 .pdepth-band--epi,
-.pdepth--d23 .pdepth-band--derm,
-.pdepth--d23 .pdepth-band--deep {
-  background: transparent;
-  border-block-end: 1px dashed rgba(58, 24, 12, calc(0.3 + var(--lab-depth-ground, 0.5) * 0.4));
-}
 
-.pdepth--d23 .pdepth-band--epi::after { display: none; }
 
-.pdepth--d23 .pdepth-band-name {
-  color: rgba(58, 24, 12, 0.92);
-  text-shadow: none;
-}
+
+
+
+
 
 /* D24 FILM PLATE: warm charcoal film, translucent warm bands, bright labels */
-.pdepth--d24 .pdepth-tissue {
-  border: 1px solid rgba(255, 220, 190, 0.25);
-  background: color-mix(in srgb, #241812 calc(50% + var(--lab-depth-ground, 0.5) * 40%), #4a3226);
-  box-shadow:
-    inset 0 0 46px 6px rgba(0, 0, 0, 0.4),
-    0 0 calc(var(--lab-depth-glow, 0.3) * 44px) color-mix(in srgb, var(--accent) 30%, transparent);
-}
 
-.pdepth--d24 .pdepth-band--epi { background: linear-gradient(180deg, rgba(255, 190, 140, 0.28), rgba(255, 176, 124, 0.22)); }
 
-.pdepth--d24 .pdepth-band--derm { background: linear-gradient(180deg, rgba(248, 152, 104, 0.22), rgba(238, 136, 92, 0.18)); }
 
-.pdepth--d24 .pdepth-band--deep { background: linear-gradient(180deg, rgba(220, 116, 80, 0.18), rgba(196, 98, 66, 0.14)); }
 
-.pdepth--d24 .pdepth-band-name {
-  color: rgba(255, 236, 220, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-}
+
+
+
+
+
 
 /* ---------------- GRAPH g16-g20 (vs G9 + G14, all floating-first) --------- */
 
 /* G16 UNDER-HALO FLOAT: G9 + a tight warm halo pooled under each chart */
-[data-graphskin="g16"] .otg-panel,
-[data-graphskin="g16"] .chart {
-  border: 0;
-  backdrop-filter: none;
-  background: radial-gradient(75% 55% at 50% 96%, color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.16) * 100%), transparent), transparent 72%);
-  box-shadow: none;
-}
 
-[data-graphskin="g16"] .otg-svg path[stroke],
-[data-graphskin="g16"] .chart svg path[stroke]:not([fill]) {
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 65%, transparent));
-}
+
+
 
 /* G17 HAIRLINE FLOAT: floating + one top rule with an index tick */
-[data-graphskin="g17"] .otg-panel,
-[data-graphskin="g17"] .chart {
-  position: relative;
-  border: 0;
-  backdrop-filter: none;
-  background: transparent;
-  border-block-start: 1px solid color-mix(in srgb, var(--accent-ink) calc(var(--lab-graph-alpha, 0.5) * 100%), transparent);
-  box-shadow: none;
-}
 
-[data-graphskin="g17"] .otg-panel::before,
-[data-graphskin="g17"] .chart::before {
-  position: absolute;
-  background: var(--accent-ink);
-  block-size: 7px;
-  content: "";
-  inline-size: 2px;
-  inset-block-start: -1px;
-  inset-inline-start: 0;
-  pointer-events: none;
-}
+
+
 
 /* G18 TRACE GLOW: floating with a heavier luminous trace, quieter grid */
-[data-graphskin="g18"] .otg-panel,
-[data-graphskin="g18"] .chart {
-  border: 0;
-  backdrop-filter: none;
-  background: transparent;
-  box-shadow: none;
-}
 
-[data-graphskin="g18"] .otg-svg path[stroke],
-[data-graphskin="g18"] .chart svg path[stroke]:not([fill]) {
-  filter:
-    drop-shadow(0 0 calc(3px + var(--lab-graph-alpha, 0.5) * 10px) color-mix(in srgb, var(--accent) 85%, transparent))
-    drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 35%, transparent));
-}
 
-[data-graphskin="g18"] .otg-grid,
-[data-graphskin="g18"] .chart .cgrid {
-  opacity: 0.5;
-}
+
+
+
 
 /* G19 SHADOW SHELF: floating charts standing on a soft shelf shadow */
-[data-graphskin="g19"] .otg-panel,
-[data-graphskin="g19"] .chart {
-  border: 0;
-  backdrop-filter: none;
-  background: radial-gradient(60% 12% at 50% 100%, rgba(40, 16, 12, calc(var(--lab-graph-alpha, 0.3) * 100% / 100%)), transparent 75%);
-  box-shadow: none;
-}
+
 
 /* G20 BLUEPRINT FLOAT: floating + a faint micro-grid behind the plot only */
-[data-graphskin="g20"] .otg-panel,
-[data-graphskin="g20"] .chart {
-  border: 0;
-  backdrop-filter: none;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 17px, color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.3) * 22%), transparent) 17px 18px),
-    repeating-linear-gradient(90deg, transparent 0 17px, color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.3) * 22%), transparent) 17px 18px);
-  box-shadow: none;
-}
+
 
 /* ---------------- MELA m10-m13 (vs M2 transparent) ------------------------ */
 
 /* M10 BASELINE RULE: M2 + a single accent baseline under the sweep */
-[data-mela="m10"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border-color: transparent;
-  background: transparent;
-  border-block-end: 2px solid color-mix(in srgb, var(--accent) calc(35% + var(--lab-mela-alpha, 0.2) * 60%), transparent);
-}
+
 
 /* M11 SIDE SCALE: M2 + a faint right-hand percentage scale */
-[data-mela="m11"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  position: relative;
-  border-color: transparent;
-  background: transparent;
-  border-inline-end: 1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent);
-}
 
-[data-mela="m11"] .pmech-frame:has(svg[aria-label^="A probe sweeps"])::after {
-  position: absolute;
-  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--accent-ink) calc(30% + var(--lab-mela-alpha, 0.2) * 50%), transparent) 0 1px, transparent 1px 12.5%);
-  block-size: 76%;
-  content: "";
-  inline-size: 6px;
-  inset-block-start: 10%;
-  inset-inline-end: -7px;
-  pointer-events: none;
-}
+
+
 
 /* M12 GHOST PLATE: the faintest possible wash, no border, no blur */
-[data-mela="m12"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--cds-layer-01) calc(6% + var(--lab-mela-alpha, 0.2) * 20%), transparent);
-  box-shadow: none;
-}
+
 
 /* M13 PEAK GLOW: M2 + a fixed soft glow under the 480 nm region (the
    sweep's own payoff zone, ~18% across the 400-850 strip) */
 
-[data-mela="m13"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border-color: transparent;
-  background: radial-gradient(24% 55% at 22% 58%, color-mix(in srgb, #00a9c8 calc(var(--lab-mela-alpha, 0.2) * 60% + 8%), transparent), transparent 75%);
-}
+
 
 /* ============================================================================
    2026-07-26 DEPTH round 3 (Maurits: d14 peach translucent is the bar; six
@@ -20194,19 +18230,11 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* W3 PANORAMA WASH: the sky owns the whole section - broader, stronger */
-[data-dial="w3"] .pdd::before {
-  opacity: calc(0.75 + var(--lab-dial-wash, 0.5) * 0.25);
-  transform: scale(1.25);
-}
 
-[data-dial="w3"] .pdd-stage {
-  border: 0;
-  box-shadow: 0 30px 70px -30px rgba(40, 16, 12, 0.5);
-}
 
-[data-dial="w3"] .pdd-cap {
-  font-size: var(--fs-sm);
-}
+
+
+
 
 /* W4 INSTRUMENT TRACK: the rail is a measured ruler; square markers,
    mono times, hairline-framed stage */
@@ -20242,92 +18270,43 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* F2 MOLTEN GLOW: the lit head as the hero - hotter chassis, glowing reds */
-[data-fam="f2"] .fscale-wrap rect[fill="#221317"] {
-  fill: #2b1109;
-  stroke: rgba(255, 154, 92, 0.4);
-}
 
-[data-fam="f2"] .fscale-wrap g[fill="#ff7a4d"] {
-  fill: #ff8352;
-  filter: drop-shadow(0 0 calc(3px + var(--lab-fam-glow, 0.5) * 6px) rgba(255, 122, 60, 0.85));
-}
 
-[data-fam="f2"] .fscale-wrap g[fill="#9b8aa4"] {
-  fill: #ac96b8;
-}
+
+
+
 
 /* F3 BLUEPRINT: the family as a drawing - transparent chassis, ink lines,
    outlined diodes */
 
-[data-fam="f3"] .fscale-wrap rect[fill="#221317"] {
-  fill: transparent;
-  stroke: var(--accent-ink);
-  stroke-width: 1.2;
-}
 
-[data-fam="f3"] .fscale-wrap g[fill="#ff7a4d"] circle {
-  fill: transparent;
-  stroke: var(--accent-ink);
-  stroke-width: 1;
-}
 
-[data-fam="f3"] .fscale-wrap g[fill="#9b8aa4"] circle {
-  fill: transparent;
-  stroke: color-mix(in srgb, var(--accent-ink) 45%, transparent);
-  stroke-width: 1;
-}
 
-[data-fam="f3"] .fscale-wrap rect[fill="url(#fsGlow)"] {
-  opacity: 0;
-}
+
+
+
+
 
 /* F4 NIGHT LUMINOUS: a dark display plate behind, diodes as real light */
-[data-fam="f4"] .pmech-frame:has(.fscale-wrap) {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: linear-gradient(180deg, #1c1014, #140a10);
-}
 
-[data-fam="f4"] .fscale-wrap g[fill="#ff7a4d"] {
-  filter: drop-shadow(0 0 calc(4px + var(--lab-fam-glow, 0.5) * 8px) rgba(255, 110, 50, 0.9));
-}
 
-[data-fam="f4"] .fscale-wrap g[fill="#9b8aa4"] {
-  fill: #b9a8c4;
-  filter: drop-shadow(0 0 3px rgba(180, 150, 210, 0.5));
-}
 
-[data-fam="f4"] .fscale-wrap {
-  --txt: #f4ece6;
-  --txt-dim: #cfc2c8;
-}
+
+
+
+
 
 /* F5 PAPER SPEC: a printed spec-sheet read - warm paper, firm ink frame */
-[data-fam="f5"] .pmech-frame:has(.fscale-wrap) {
-  border: 1.5px solid rgba(58, 22, 8, 0.7);
-  background: color-mix(in srgb, var(--accent) 4%, var(--cds-layer-01));
-}
 
-[data-fam="f5"] .fscale-wrap rect[fill="#221317"] {
-  fill: #33201c;
-}
 
-[data-fam="f5"] .fscale-wrap line {
-  stroke: rgba(58, 22, 8, 0.55);
-}
+
+
+
 
 /* F6 GLASS DISPLAY: the family inside a glass vitrine */
-[data-fam="f6"] .pmech-frame:has(.fscale-wrap) {
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(14px) saturate(1.3);
-  background: color-mix(in srgb, var(--cds-layer-01) 46%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 22px 54px -24px rgba(20, 8, 46, 0.5);
-}
 
-[data-fam="f6"] .fscale-wrap svg {
-  filter: drop-shadow(0 10px 22px rgba(40, 16, 12, calc(0.25 + var(--lab-fam-glow, 0.5) * 0.3)));
-}
+
+
 
 /* ---------------- HERO preview dials (instrument + copy size) ------------- */
 @media (width <= 820px) {
@@ -20351,155 +18330,48 @@ html.theme-scrub .inst-readout .hint {
    different finish. All ride the buy dials (glow / depth / corner).
    ============================================================================ */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b24"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b25"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b26"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b27"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    none;
-}
-}
 
-[data-buy="b24"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b25"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b26"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b27"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    background 240ms ease,
-    box-shadow 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease,
-    filter 240ms ease,
-    transform 160ms ease;
-}
+
+
 
 /* B24 SPLIT POLISHED: B23 finished properly - day solid gains a sunlit
    vertical grade + warmer thinner ink line; night gel gains a crisp inner
    rim and a violet halo instead of a smeared blob */
 
-[data-buy="b24"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(74, 28, 10, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #ffd9b8), color-mix(in srgb, var(--accent) 92%, #5a1c00));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(58, 16, 4, 0.35),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b24"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid color-mix(in srgb, var(--accent) 78%, #ffffff);
-  backdrop-filter: blur(12px) saturate(1.45);
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--accent) 58%, transparent));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 10px) 30px -8px color-mix(in srgb, var(--accent) 65%, transparent),
-    0 0 calc(8px + var(--lab-buy-glow, 0) * 26px) color-mix(in srgb, var(--accent) 35%, transparent);
-  color: #f3edff;
-}
 
-[data-buy="b24"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.07);
-}
+
+
+
 
 /* B25 GLASS CAP: day = solid accent under a glossy glass cap (top half
    sheen); night = deep-blur gel with a bright hairline - the cap reads as
    the same glass in both worlds */
 
-[data-buy="b25"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(58, 22, 8, 0.85);
-  border-radius: var(--lab-buy-corner, 8px);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 46%, transparent 52%),
-    var(--accent);
-  box-shadow:
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 13px) 26px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #2a1002;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b25"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(16px) saturate(1.5);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 46%, transparent 52%),
-    linear-gradient(165deg, color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent) 60%, transparent));
-  color: var(--txt);
-}
 
-[data-buy="b25"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  transform: translateY(-1px);
-}
+
+
+
 
 /* B26 LANTERN: day = ember grade pressed onto the page by an ink underline
    shadow; night = the gel lit from WITHIN (inset radial core) - a lantern,
    not a puddle */
 
-[data-buy="b26"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid rgba(46, 16, 6, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background: linear-gradient(180deg, #ff9a5c, #e05a1a 78%, #c44708);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 236, 210, 0.55),
-    0 calc(3px + var(--lab-buy-depth, 0.4) * 4px) 0 rgba(46, 16, 6, 0.85),
-    0 calc(10px + var(--lab-buy-depth, 0.4) * 14px) 30px -14px rgba(40, 16, 12, 0.6),
-    0 0 calc(var(--lab-buy-glow, 0) * 26px) rgba(255, 130, 60, calc(var(--lab-buy-glow, 0) * 0.6));
-  color: #2a1002;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b26"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: color-mix(in srgb, var(--accent) 65%, #ffffff);
-  backdrop-filter: blur(10px);
-  background:
-    radial-gradient(85% 120% at 50% 105%, color-mix(in srgb, var(--accent) calc(30% + var(--lab-buy-glow, 0.5) * 45%), transparent), transparent 70%),
-    color-mix(in srgb, var(--accent) 22%, rgba(20, 10, 40, 0.5));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 10px) 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
-  color: #f6f0ff;
-}
 
-[data-buy="b26"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.1);
-}
+
+
+
 
 /* B27 SPLIT PILL: the split as a capsule - day solid pill in an ink ring,
    night gel pill in a luminous ring; roundest, friendliest read */
 
-[data-buy="b27"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid rgba(58, 22, 8, 0.9);
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -6px 12px rgba(160, 60, 10, 0.35),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 26px -12px rgba(40, 16, 12, 0.5),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b27"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 2px solid color-mix(in srgb, var(--accent) 75%, #ffffff);
-  backdrop-filter: blur(12px) saturate(1.4);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 36%, transparent), color-mix(in srgb, var(--accent) 58%, transparent));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 calc(10px + var(--lab-buy-glow, 0) * 24px) color-mix(in srgb, var(--accent) 45%, transparent);
-  color: #f3edff;
-}
 
-[data-buy="b27"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-}
+
+
+
 
 /* B28 ETCHED PRESS: day = accent plate with a pressed (etched) edge and
    spaced label - machined metal; night = smoked glass gel with the accent
@@ -20508,16 +18380,7 @@ html.theme-scrub .inst-readout .hint {
 /* the corner dial reaches the OLDER buy keepers too (auto = their square
    default); the pill skins b20/b27 keep their fixed capsule radius */
 
-[data-buy="b1"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b2"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b17"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b18"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b19"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b21"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b22"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b23"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-radius: var(--lab-buy-corner, 0);
-}
+
 
 /* ============================================================================
    2026-07-26 Sol-review fixes: no dial may be dead on ANY variant of its
@@ -20549,294 +18412,128 @@ html.theme-scrub .inst-readout .hint {
    ============================================================================ */
 
 /* ---------------- DEPTH d31-d35 ------------------------------------------- */
-.pdepth--d31 .pdepth-band-name,
-.pdepth--d32 .pdepth-band-name,
-.pdepth--d33 .pdepth-band-name,
-.pdepth--d34 .pdepth-band-name,
-.pdepth--d35 .pdepth-band-name {
-  color: rgba(58, 24, 12, 0.94);
-  text-shadow: 0 1px 2px rgba(255, 244, 234, 0.55);
-}
+
 
 /* D31 AMBER SPECIMEN: a microscope-slide read - amber densities rising
    with depth, each band rim-lit along its top edge */
 
-.pdepth--d31 .pdepth-tissue {
-  border: 1px solid rgba(120, 88, 60, 0.55);
-  backdrop-filter: blur(calc(var(--lab-depth-ground, 0.5) * 8px));
-  background: color-mix(in srgb, #f6c67e calc(18% + var(--lab-depth-ground, 0.5) * 22%), transparent);
-  box-shadow:
-    inset 0 0 0 3px rgba(255, 250, 240, 0.35),
-    0 0 calc(var(--lab-depth-glow, 0.3) * 60px) rgba(246, 180, 96, calc(var(--lab-depth-glow, 0.3) * 0.5));
-}
 
-.pdepth--d31 .pdepth-band--epi {
-  background: linear-gradient(180deg, rgba(252, 214, 150, 0.62), rgba(247, 196, 122, 0.5));
-  box-shadow: inset 0 2px 0 rgba(255, 246, 224, calc(0.35 + var(--lab-depth-glow, 0.3) * 0.55));
-}
 
-.pdepth--d31 .pdepth-band--derm {
-  background: linear-gradient(180deg, rgba(240, 176, 104, 0.6), rgba(230, 156, 84, 0.55));
-  box-shadow: inset 0 2px 0 rgba(255, 240, 210, calc(0.3 + var(--lab-depth-glow, 0.3) * 0.5));
-}
 
-.pdepth--d31 .pdepth-band--deep {
-  background: linear-gradient(180deg, rgba(212, 136, 66, 0.6), rgba(188, 112, 52, 0.58));
-  box-shadow: inset 0 2px 0 rgba(255, 232, 196, calc(0.26 + var(--lab-depth-glow, 0.3) * 0.45));
-}
+
+
+
+
 
 /* D32 LIGHTBOX FILM: the section as a radiograph on a lit viewing box -
    the tissue is BRIGHT and the depths read as film density */
 
-.pdepth--d32 .pdepth-tissue {
-  border: 6px solid #241812;
-  background: color-mix(in srgb, #fff3e4 calc(55% + var(--lab-depth-ground, 0.5) * 40%), transparent);
-  box-shadow:
-    inset 0 0 60px rgba(255, 238, 214, 0.55),
-    0 0 calc(var(--lab-depth-glow, 0.3) * 80px) rgba(255, 214, 165, calc(var(--lab-depth-glow, 0.3) * 0.6));
-}
 
-.pdepth--d32 .pdepth-band--epi { background: rgba(214, 138, 96, 0.28); }
 
-.pdepth--d32 .pdepth-band--derm { background: rgba(196, 110, 74, 0.45); }
 
-.pdepth--d32 .pdepth-band--deep { background: rgba(166, 84, 58, 0.62); }
 
-[data-carbon-theme="night"] .pdepth--d32 .pdepth-tissue {
-  border-color: #0d0722;
-  background: color-mix(in srgb, #2a1c4a calc(55% + var(--lab-depth-ground, 0.5) * 40%), transparent);
-  box-shadow:
-    inset 0 0 60px rgba(154, 120, 255, 0.28),
-    0 0 calc(var(--lab-depth-glow, 0.3) * 80px) rgba(154, 120, 255, calc(var(--lab-depth-glow, 0.3) * 0.5));
-}
+
+
+
+
+
 
 /* D33 LIVING FLUSH: subsurface warmth - each band carries a soft blood
    flush that deepens with depth, plus a faint capillary stipple */
 
-.pdepth--d33 .pdepth-tissue {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: color-mix(in srgb, #ffcdb8 calc(var(--lab-depth-ground, 0.5) * 40%), transparent);
-  box-shadow: 0 0 calc(var(--lab-depth-glow, 0.3) * 70px) rgba(255, 128, 96, calc(var(--lab-depth-glow, 0.3) * 0.5));
-}
 
-.pdepth--d33 .pdepth-band--epi {
-  background:
-    radial-gradient(120% 90% at 30% 20%, rgba(255, 172, 140, 0.5), transparent 70%),
-    rgba(255, 205, 178, 0.42);
-}
 
-.pdepth--d33 .pdepth-band--derm {
-  background:
-    radial-gradient(1.5px 1.5px at 12% 40%, rgba(210, 80, 60, 0.5), transparent 100%),
-    radial-gradient(1.5px 1.5px at 44% 70%, rgba(210, 80, 60, 0.45), transparent 100%),
-    radial-gradient(1.5px 1.5px at 78% 30%, rgba(210, 80, 60, 0.5), transparent 100%),
-    radial-gradient(130% 100% at 60% 50%, rgba(244, 132, 100, 0.55), transparent 75%),
-    rgba(246, 168, 138, 0.45);
-  background-size: 90px 60px, 110px 80px, 100px 70px, 100% 100%, 100% 100%;
-}
 
-.pdepth--d33 .pdepth-band--deep {
-  background:
-    radial-gradient(140% 110% at 45% 60%, rgba(210, 96, 78, 0.65), transparent 80%),
-    rgba(206, 116, 96, 0.5);
-}
+
+
+
+
 
 /* D34 FROSTED LAMINAE: three real frosted panes - the blur itself STEPS
    with depth, so "deeper = harder to see through" is literal */
 
-.pdepth--d34 .pdepth-tissue {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
 
-.pdepth--d34 .pdepth-band--epi,
-.pdepth--d34 .pdepth-band--derm,
-.pdepth--d34 .pdepth-band--deep {
-  border-block-start: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 0 calc(var(--lab-depth-glow, 0.3) * 34px) rgba(255, 196, 160, calc(var(--lab-depth-glow, 0.3) * 0.45));
-}
 
-.pdepth--d34 .pdepth-band--epi {
-  backdrop-filter: blur(calc(2px + var(--lab-depth-ground, 0.5) * 4px));
-  background: rgba(255, 214, 186, 0.30);
-}
 
-.pdepth--d34 .pdepth-band--derm {
-  backdrop-filter: blur(calc(5px + var(--lab-depth-ground, 0.5) * 9px));
-  background: rgba(250, 180, 150, 0.34);
-}
 
-.pdepth--d34 .pdepth-band--deep {
-  backdrop-filter: blur(calc(9px + var(--lab-depth-ground, 0.5) * 15px));
-  background: rgba(232, 144, 116, 0.38);
-}
+
+
+
+
+
 
 /* D35 INK SECTION: an anatomical plate - warm paper, depth drawn as ink
    hatching that tightens with depth; the most "printed" competitor */
 
-.pdepth--d35 .pdepth-tissue {
-  border: 1.5px solid rgba(58, 22, 8, 0.75);
-  background: color-mix(in srgb, #f7e2c8 calc(40% + var(--lab-depth-ground, 0.5) * 40%), transparent);
-  box-shadow: 0 0 calc(var(--lab-depth-glow, 0.3) * 46px) color-mix(in srgb, var(--accent) calc(var(--lab-depth-glow, 0.3) * 45%), transparent);
-}
 
-.pdepth--d35 .pdepth-band--epi {
-  background: repeating-linear-gradient(115deg, rgba(122, 58, 26, 0.16) 0 1px, transparent 1px 12px);
-  border-block-start: 1px solid rgba(58, 22, 8, 0.5);
-}
 
-.pdepth--d35 .pdepth-band--derm {
-  background: repeating-linear-gradient(115deg, rgba(122, 58, 26, 0.2) 0 1px, transparent 1px 7px);
-  border-block-start: 1px solid rgba(58, 22, 8, 0.5);
-}
 
-.pdepth--d35 .pdepth-band--deep {
-  background: repeating-linear-gradient(115deg, rgba(110, 48, 22, 0.26) 0 1px, transparent 1px 4px);
-  border-block-start: 1px solid rgba(58, 22, 8, 0.5);
-}
 
-[data-carbon-theme="night"] .pdepth--d35 .pdepth-tissue {
-  border-color: rgba(154, 120, 255, 0.5);
-  background: color-mix(in srgb, #241a3e calc(40% + var(--lab-depth-ground, 0.5) * 40%), transparent);
-}
+
+
+
+
+
 
 /* ---------------- DAY DIAL w8-w10 ----------------------------------------- */
 
 /* W8 HORIZON LINE: the day pinned to a literal horizon - the stage sits ON
    a lit horizon rule and mirrors softly below it */
 
-[data-dial="w8"] .pdd-stage {
-  position: relative;
-  border: 0;
-  border-block-end: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
-  box-shadow:
-    0 26px 40px -26px color-mix(in srgb, var(--accent) calc(30% + var(--lab-dial-wash, 0.5) * 40%), transparent),
-    0 44px 70px -30px rgba(40, 16, 12, 0.4);
-}
 
-[data-dial="w8"] .pdd::before {
-  background-position: 50% 100%;
-  opacity: calc(0.6 + var(--lab-dial-wash, 0.5) * 0.4);
-}
 
-[data-dial="w8"] .pdd-time {
-  color: var(--accent-ink);
-  font-weight: 700;
-}
+
+
+
 
 /* W9 LIGHT LEDGER: the steps as a measured intensity ledger - each hour
    carries its own light bar; the footage recedes to a plain window */
 
-[data-dial="w9"] .pdd-step {
-  border-inline-start: 5px solid color-mix(in srgb, var(--accent) calc(20% + var(--lab-dial-wash, 0.5) * 55%), transparent);
-  padding-inline-start: 0.9rem;
-}
 
-[data-dial="w9"] .pdd-step:nth-child(odd) {
-  border-inline-start-color: color-mix(in srgb, var(--accent) calc(45% + var(--lab-dial-wash, 0.5) * 45%), transparent);
-}
 
-[data-dial="w9"] .pdd-rail,
-[data-dial="w9"] .pdd-rail-fill {
-  opacity: 0.35;
-}
 
-[data-dial="w9"] .pdd-stage {
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  border-radius: 0;
-}
 
-[data-dial="w9"] .pdd-cap {
-  border-block-start: 1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent);
-  font-family: var(--mono);
-}
+
+
+
+
+
 
 /* W10 GOLDEN CARDS: immersive - the footage goes big and warm, the copy
    floats as chips over it */
 
-[data-dial="w10"] .pdd-stage {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 18px;
-  box-shadow:
-    0 4px 10px rgba(40, 16, 12, 0.14),
-    0 44px 90px -34px rgba(40, 16, 12, 0.6);
-}
 
-[data-dial="w10"] .pdd::before {
-  opacity: calc(0.8 + var(--lab-dial-wash, 0.5) * 0.2);
-  transform: scale(1.15);
-}
 
-[data-dial="w10"] .pdd-body {
-  padding: 0.35rem 0.6rem;
-  border-radius: 10px;
-  backdrop-filter: blur(8px);
-  background: color-mix(in srgb, var(--cds-layer-01) 55%, transparent);
-}
 
-[data-dial="w10"] .pdd-cap {
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(20, 10, 6, 0.68);
-  color: #ffe9d8;
-}
+
+
+
+
 
 /* ---- 2026-08-01 round: three new day-dial presentations ---- */
 
 /* W11 MERIDIAN RAIL: the stage rides a thin day-arc rail with endpoint
    marks (the day carried as a measured arc under the footage) */
 
-[data-dial="w11"] .pdd-stage {
-  position: relative;
-  border: 0;
-  background:
-    radial-gradient(3px 3px at 2% 100%, color-mix(in srgb, var(--accent) 85%, transparent) 0 60%, transparent 61%),
-    radial-gradient(3px 3px at 98% 100%, color-mix(in srgb, var(--accent) 85%, transparent) 0 60%, transparent 61%),
-    radial-gradient(130% 30% at 50% 120%, transparent 56%, color-mix(in srgb, var(--accent) calc(35% + var(--lab-dial-wash, 0.5) * 45%), transparent) 57%, transparent 61%);
-  box-shadow: 0 30px 54px -32px rgba(40, 16, 12, 0.45);
-}
 
-[data-dial="w11"] .pdd-time {
-  color: var(--accent-ink);
-}
+
+
 
 /* W12 KILN GLOW: the footage window warmed from below - the day's heat
    climbing with the wash dial (kiln DNA) */
 
-[data-dial="w12"] .pdd-stage {
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  box-shadow:
-    inset 0 -26px 44px color-mix(in srgb, var(--accent) calc(14% + var(--lab-dial-wash, 0.5) * 26%), transparent),
-    0 26px 50px -28px color-mix(in srgb, var(--accent) 60%, rgba(40, 16, 12, 0.45));
-}
 
-[data-dial="w12"] .pdd::before {
-  background-position: 50% 100%;
-  opacity: calc(0.5 + var(--lab-dial-wash, 0.5) * 0.5);
-}
+
+
 
 /* W13 LEDGER DOTS: each hour step carries a dotted leader to its time -
    the measured-entries register on the dial scene */
 
-[data-dial="w13"] .pdd-stage {
-  border: 0;
-  border-block-end: 2px dotted color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  box-shadow: 0 26px 44px -30px rgba(40, 16, 12, 0.4);
-}
 
-[data-dial="w13"] .pdd-step {
-  border-block-end: 2px dotted color-mix(in srgb, var(--accent-ink) calc(30% + var(--lab-dial-wash, 0.5) * 40%), transparent);
-  padding-block-end: 0.35rem;
-}
 
-[data-dial="w13"] .pdd-time {
-  border-inline-start: 3px solid var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
-  padding-inline-start: 0.5rem;
-}
+
+
+
 
 /* ---------------- ONE HEAD f12-f16 (R6: f7-f11 cut; Maurits: "at least
    three should be see-through/transparent, or otherwise floating") ------- */
@@ -20860,128 +18557,62 @@ html.theme-scrub .inst-readout .hint {
 /* F13 HALO DOCK: transparent, the family stands in a quiet pool of the
    theme's own light - no borders anywhere (transparent) */
 
-[data-fam="f13"] .pmech-frame:has(.fscale-wrap) {
-  position: relative;
-  border-color: transparent;
-  background: transparent;
-}
 
-[data-fam="f13"] .pmech-frame:has(.fscale-wrap)::before {
-  position: absolute;
-  background: radial-gradient(58% 52% at 50% 56%, color-mix(in srgb, var(--accent) calc(12% + var(--lab-fam-glow, 0.5) * 14%), transparent), transparent 78%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-}
+
+
 
 /* F14 GLASS SLIVER: the thinnest possible vitrine - a hairline and a
    breath of blur, floating on a long soft shadow (see-through) */
 
-[data-fam="f14"] .pmech-frame:has(.fscale-wrap) {
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  backdrop-filter: blur(7px) saturate(1.15);
-  background: color-mix(in srgb, var(--cds-layer-01) 14%, transparent);
-  box-shadow: 0 30px 60px -34px rgba(20, 8, 46, 0.55);
-}
+
 
 /* F15 INK HAIRLINE: the drawing set free - transparent frame AND
    transparent chassis, everything carried by hairlines (see-through) */
 
-[data-fam="f15"] .pmech-frame:has(.fscale-wrap) {
-  border-color: transparent;
-  background: transparent;
-}
 
-[data-fam="f15"] .fscale-wrap rect[fill="#221317"] {
-  fill: transparent;
-  stroke: var(--accent-ink);
-  stroke-width: 1;
-}
 
-[data-fam="f15"] .fscale-wrap g[fill="#ff7a4d"] {
-  filter: drop-shadow(0 0 calc(2px + var(--lab-fam-glow, 0.5) * 6px) rgba(255, 110, 50, 0.7));
-}
+
+
+
 
 /* F16 CONTACT SHADOW: frameless; the family hovers above a soft
    elliptical contact shadow on the floor (floating) */
 
-[data-fam="f16"] .pmech-frame:has(.fscale-wrap) {
-  position: relative;
-  border-color: transparent;
-  background: transparent;
-}
 
-[data-fam="f16"] .pmech-frame:has(.fscale-wrap)::after {
-  position: absolute;
-  background: radial-gradient(46% 62% at 50% 50%, rgba(30, 12, 8, calc(0.2 + var(--lab-fam-glow, 0.5) * 0.14)), transparent 74%);
-  block-size: 9%;
-  content: "";
-  inset-block-end: 3%;
-  inset-inline: 16%;
-  pointer-events: none;
-}
 
-[data-carbon-theme="night"][data-fam="f16"] .pmech-frame:has(.fscale-wrap)::after {
-  background: radial-gradient(46% 62% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 74%);
-}
 
-[data-fam="f16"] .fscale-wrap svg {
-  transform: translateY(-2.5%);
-}
+
+
+
+
 
 /* ---- 2026-08-01 round: three new ONE HEAD presentations (language
    shared with the new card skins, so cross-element coherence is pickable) */
 
 /* F17 BASIN SEAT: the family sits IN a shallow basin (K22 kinship) */
-[data-fam="f17"] .pmech-frame:has(.fscale-wrap) {
-  border: 0;
-  background:
-    radial-gradient(80% 60% at 50% 90%, color-mix(in srgb, var(--accent) calc(var(--lab-fam-glow, 0.5) * 20%), transparent), transparent 72%),
-    color-mix(in srgb, var(--cds-layer-01) 74%, transparent);
-  box-shadow:
-    inset 0 2px 9px color-mix(in srgb, var(--accent-ink) 26%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 15%, transparent);
-}
+
 
 /* F18 SUN LEDGE: pooled warm light under the family (K20 kinship) */
-[data-fam="f18"] .pmech-frame:has(.fscale-wrap) {
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 20%, transparent);
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) calc(var(--lab-fam-glow, 0.5) * 24%), transparent) 0, transparent 30%),
-    color-mix(in srgb, var(--cds-layer-01) 82%, transparent);
-  box-shadow: 0 24px 44px -26px color-mix(in srgb, var(--accent) 60%, rgba(40, 16, 12, 0.4));
-}
+
 
 /* F19 WOVEN FRAME: the LT3 crosshatch weave carrying the chassis (K21
    kinship); quiet body */
 
-[data-fam="f19"] .pmech-frame:has(.fscale-wrap) {
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent);
-  background:
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent-ink) 12%, transparent) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent-ink) 12%, transparent) 0 1px, transparent 1px 7px),
-    color-mix(in srgb, var(--cds-layer-01) 90%, transparent);
-}
 
-[data-fam="f19"] .fscale-wrap g[fill="#ff7a4d"] {
-  filter: drop-shadow(0 0 calc(2px + var(--lab-fam-glow, 0.5) * 5px) rgba(255, 110, 50, 0.6));
-}
+
+
 
 /* ---------------- BUY b29-b32 --------------------------------------------- */
 
 @media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b29"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b31"] .buy-btn:is(.cds--btn--primary, .is-added),
+
 [data-buy="b32"] .buy-btn:is(.cds--btn--primary, .is-added) {
   transition:
     none;
 }
 }
 
-[data-buy="b29"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b31"] .buy-btn:is(.cds--btn--primary, .is-added),
+
 [data-buy="b32"] .buy-btn:is(.cds--btn--primary, .is-added) {
   transition:
     background 240ms ease,
@@ -20993,106 +18624,31 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* B29 SPLIT AURORA: B24's split, night border woven from BOTH families */
-[data-buy="b29"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(74, 28, 10, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, #ffe2c4), color-mix(in srgb, var(--accent) 94%, #61240a));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b29"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid transparent;
-  backdrop-filter: blur(12px) saturate(1.4);
-  background:
-    linear-gradient(165deg, color-mix(in srgb, var(--accent) 34%, rgba(16, 8, 34, 0.75)), color-mix(in srgb, var(--accent) 55%, rgba(16, 8, 34, 0.75))) padding-box,
-    linear-gradient(110deg, #9a78ff, #ff9a5c, #9a78ff) border-box;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 0 calc(10px + var(--lab-buy-glow, 0) * 24px) color-mix(in srgb, var(--accent) 40%, transparent);
-  color: #f3edff;
-}
 
-[data-buy="b29"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.07);
-}
+
+
+
 
 /* B30 DAWN PRESS: B24's solid with a single hover sheen sweep (one pass,
    never looping) */
 
-[data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  overflow: hidden;
-  border: 1.5px solid rgba(74, 28, 10, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #ffd9b8), color-mix(in srgb, var(--accent) 92%, #5a1c00));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  position: absolute;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-  transform: translateX(-130%);
-}
 
-[data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added):hover::after {
-  transform: translateX(130%);
-  transition: transform 520ms ease;
-}
 
-[data-carbon-theme="night"][data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: color-mix(in srgb, var(--accent) 75%, #ffffff);
-  backdrop-filter: blur(12px) saturate(1.4);
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 36%, transparent), color-mix(in srgb, var(--accent) 58%, transparent));
-  color: #f3edff;
-}
+
+
+
+
 
 /* B31 DAY LANTERN: B26's inner light brought to BOTH faces - lit from
    within in day too */
 
-[data-buy="b31"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1px solid rgba(46, 16, 6, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background:
-    radial-gradient(80% 130% at 50% 50%, rgba(255, 214, 150, calc(0.35 + var(--lab-buy-glow, 0.5) * 0.35)), transparent 75%),
-    linear-gradient(180deg, #ff9455, #e05a1a);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 236, 210, 0.55),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 12px) 26px -12px rgba(40, 16, 12, 0.55);
-  color: #2a1002;
-  font-weight: 700;
-}
 
-[data-carbon-theme="night"][data-buy="b31"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  /* a FULLER lantern than B26: the core fills the button and a warm rim
-     rides the glass edge - lit in both worlds is the point */
-  border-color: color-mix(in srgb, #ff9a5c 55%, var(--accent));
-  backdrop-filter: blur(10px) saturate(1.3);
-  background:
-    radial-gradient(95% 150% at 50% 60%, color-mix(in srgb, #ff9a5c calc(24% + var(--lab-buy-glow, 0.5) * 30%), transparent), transparent 80%),
-    color-mix(in srgb, var(--accent) 30%, rgba(20, 10, 40, 0.55));
-  box-shadow:
-    inset 0 0 14px color-mix(in srgb, #ff9a5c calc(20% + var(--lab-buy-glow, 0.5) * 30%), transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 calc(6px + var(--lab-buy-depth, 0.4) * 10px) 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
-  color: #fff3ea;
-}
 
-[data-buy="b31"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.09);
-}
+
+
+
 
 /* B32 DEEP CAP: B25's glass cap, deeper - stronger cap, anchored base,
    the price lobe reads as etched into the glass */
@@ -21129,170 +18685,49 @@ html.theme-scrub .inst-readout .hint {
   transform: translateY(-1px);
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-  [data-buy="b30"] .buy-btn:is(.cds--btn--primary, .is-added):hover::after {
-    transform: translateX(-130%);
-    transition: none;
-  }
-}
+
 
 
 /* ---------------- BUY b33-b36 (R6d: "a lot more original/creative") ------- */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b33"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b34"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b36"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  animation: none;
-  transition: none;
-}
-}
 
-[data-buy="b33"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b34"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added),
-[data-buy="b36"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  transition:
-    background 240ms ease,
-    background-position 620ms ease,
-    box-shadow 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease,
-    filter 240ms ease;
-}
+
+
 
 /* B33 APERTURE IRIS: the z-aperture as a control - the border is a ring
    of iris blades (repeating conic), and hovering closes the iris a step
    (the blade ring brightens + tightens). The brand mark as a button. */
 
-[data-buy="b33"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  border: 2px solid transparent;
-  border-radius: var(--lab-buy-corner, 999px);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #ffddbe), color-mix(in srgb, var(--accent) 94%, #5c2008)) padding-box,
-    repeating-conic-gradient(from 8deg, #7a2c0c 0deg 14deg, #ffb37c 14deg 22deg, #7a2c0c 22deg 36deg) border-box;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-buy="b33"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 84%, #ffe6cc), color-mix(in srgb, var(--accent) 92%, #61240a)) padding-box,
-    repeating-conic-gradient(from 8deg, #7a2c0c 0deg 10deg, #ffcf9e 10deg 26deg, #7a2c0c 26deg 36deg) border-box;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 0 0 3px color-mix(in srgb, #ffb37c 40%, transparent),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 26px -12px rgba(40, 16, 12, 0.6);
-}
 
-[data-carbon-theme="night"][data-buy="b33"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  backdrop-filter: blur(12px) saturate(1.35);
-  background:
-    linear-gradient(165deg, color-mix(in srgb, var(--accent) 36%, rgba(16, 8, 34, 0.78)), color-mix(in srgb, var(--accent) 56%, rgba(16, 8, 34, 0.78))) padding-box,
-    repeating-conic-gradient(from 8deg, #241245 0deg 14deg, #c9b4ff 14deg 22deg, #241245 22deg 36deg) border-box;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 0 calc(10px + var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) 38%, transparent);
-  color: #f3edff;
-}
+
+
+
 
 /* B34 SUNRISE FILL: a sun sleeps below the button's baseline and RISES on
    hover - day dawns inside the control (night: the moon comes up) */
 
-[data-buy="b34"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(74, 28, 10, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background:
-    radial-gradient(52% 66% at 50% 128%, rgba(255, 226, 170, 0.9), rgba(255, 170, 96, 0.42) 58%, transparent 78%),
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, #ffd2ac), color-mix(in srgb, var(--accent) 96%, #521c04));
-  background-position: 50% 130%, 50% 50%;
-  background-repeat: no-repeat;
-  background-size: 100% 200%, 100% 100%;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-buy="b34"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background-position: 50% 62%, 50% 50%;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 28px -12px rgba(40, 16, 12, 0.6),
-    0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
-}
 
-[data-carbon-theme="night"][data-buy="b34"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: color-mix(in srgb, var(--accent) 70%, #ffffff);
-  backdrop-filter: blur(12px) saturate(1.4);
-  background:
-    radial-gradient(48% 60% at 50% 128%, rgba(244, 238, 255, 0.85), rgba(190, 160, 255, 0.35) 56%, transparent 76%),
-    linear-gradient(165deg, color-mix(in srgb, var(--accent) 34%, rgba(16, 8, 34, 0.72)), color-mix(in srgb, var(--accent) 54%, rgba(16, 8, 34, 0.72)));
-  background-position: 50% 130%, 50% 50%;
-  background-repeat: no-repeat;
-  background-size: 100% 200%, 100% 100%;
-  color: #f3edff;
-}
 
-[data-carbon-theme="night"][data-buy="b34"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  background-position: 50% 62%, 50% 50%;
-}
+
+
+
+
 
 /* B35 SPECTRUM EDGE: the product's own two wavelengths on the control -
    an underline running 660 nm red into the invisible (850 nm fades past
    the visible edge). The physics as ornament. */
 
-[data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  overflow: hidden;
-  border: 1.5px solid rgba(58, 22, 8, 0.9);
-  border-radius: var(--lab-buy-corner, 8px);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #ffdcc0), color-mix(in srgb, var(--accent) 95%, #54200a));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 calc(5px + var(--lab-buy-depth, 0.4) * 12px) 24px -12px rgba(40, 16, 12, 0.55),
-    0 0 calc(var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) calc(var(--lab-buy-glow, 0) * 55%), transparent);
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  position: absolute;
-  background: linear-gradient(90deg, #a81208 0%, #e2401c 34%, #ff7a4d 58%, rgba(255, 122, 77, 0.25) 78%, transparent 96%);
-  block-size: 3px;
-  box-shadow: 0 -1px 8px rgba(226, 64, 28, 0.55);
-  content: "";
-  inset-block-end: 0;
-  inset-inline: 0;
-  pointer-events: none;
-}
 
-[data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.07);
-}
 
-[data-carbon-theme="night"][data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: transparent;
-  backdrop-filter: blur(12px) saturate(1.4);
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 36%, rgba(16, 8, 34, 0.75)), color-mix(in srgb, var(--accent) 56%, rgba(16, 8, 34, 0.75)));
-  box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
-    0 0 calc(10px + var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) 38%, transparent);
-  color: #f3edff;
-}
 
-[data-carbon-theme="night"][data-buy="b35"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  background: linear-gradient(90deg, #ff8a70 0%, #ff7a62 30%, #b295ff 62%, rgba(178, 149, 255, 0.22) 82%, transparent 96%);
-  box-shadow: 0 -1px 8px rgba(255, 122, 98, 0.5);
-}
+
+
+
+
+
 
 /* B36 ANNEAL BREATH: the buy control breathes on the site's slow anneal
    rhythm - a gentle glow swell, never a flash (reduced motion freezes) */
@@ -21303,223 +18738,68 @@ html.theme-scrub .inst-readout .hint {
   42% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 24px -12px rgba(40, 16, 12, 0.55), 0 0 26px color-mix(in srgb, var(--accent) 52%, transparent); }
 }
 
-@media screen and (prefers-reduced-motion: reduce) {
-  [data-buy="b36"] .buy-btn:is(.cds--btn--primary, .is-added) {
-    animation: none;
-  }
-}
 
-[data-buy="b36"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 1.5px solid rgba(74, 28, 10, 0.9);
-  border-radius: var(--lab-buy-corner, 999px);
-  animation: buy-anneal-breath 13000ms ease-in-out infinite;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #ffdcc0), color-mix(in srgb, var(--accent) 94%, #5c2008));
-  color: #241005;
-  font-weight: 700;
-}
 
-[data-buy="b36"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  filter: brightness(1.08);
-}
 
-[data-carbon-theme="night"][data-buy="b36"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: color-mix(in srgb, var(--accent) 70%, #ffffff);
-  backdrop-filter: blur(12px) saturate(1.4);
-  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 36%, rgba(16, 8, 34, 0.72)), color-mix(in srgb, var(--accent) 56%, rgba(16, 8, 34, 0.72)));
-  color: #f3edff;
-}
+
+
+
+
 
 /* ---------------- 2026-07-31: CARDS k17-k19, CART c16-c17, GRAPH g21-g22 -- */
 
 /* K17 LUMEN FRAME: the card edge itself is made of light - inner glow
    ring, no outer border */
 
-[data-cards="k17"] .hub-card,
-[data-cards="k17"] .read-card {
-  border: 1px solid transparent;
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.72) * 100%), transparent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--accent) 14%, transparent),
-    0 18px 44px -22px rgba(40, 16, 12, 0.35);
-}
 
-[data-cards="k17"] .hub-card:hover,
-[data-cards="k17"] .read-card:hover,
-[data-cards="k17"] .hub-card:focus-visible {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 80%, transparent),
-    inset 0 0 26px color-mix(in srgb, var(--accent) 24%, transparent),
-    0 22px 52px -22px rgba(40, 16, 12, 0.45);
-}
+
+
 
 /* K18 APERTURE TICKS: quiet surface, the z-aperture corner ticks appear
    on approach */
 
-[data-cards="k18"] .hub-card,
-[data-cards="k18"] .read-card {
-  position: relative;
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent);
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.86) * 100%), transparent);
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k18"] .hub-card::before,
-[data-cards="k18"] .read-card::before {
-  position: absolute;
-  block-size: 14px;
-  border-block-start: 2px solid var(--accent);
-  border-inline-start: 2px solid var(--accent);
-  content: "";
-  inline-size: 14px;
-  inset-block-start: 6px;
-  inset-inline-start: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-}
 
-[data-cards="k18"] .hub-card::before,
-[data-cards="k18"] .read-card::before {
-  position: absolute;
-  block-size: 14px;
-  border-block-start: 2px solid var(--accent);
-  border-inline-start: 2px solid var(--accent);
-  content: "";
-  inline-size: 14px;
-  inset-block-start: 6px;
-  inset-inline-start: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k18"] .hub-card::after,
-[data-cards="k18"] .read-card::after {
-  position: absolute;
-  block-size: 14px;
-  border-block-end: 2px solid var(--accent);
-  border-inline-end: 2px solid var(--accent);
-  content: "";
-  inline-size: 14px;
-  inset-block-end: 6px;
-  inset-inline-end: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-}
 
-[data-cards="k18"] .hub-card::after,
-[data-cards="k18"] .read-card::after {
-  position: absolute;
-  block-size: 14px;
-  border-block-end: 2px solid var(--accent);
-  border-inline-end: 2px solid var(--accent);
-  content: "";
-  inline-size: 14px;
-  inset-block-end: 6px;
-  inset-inline-end: 6px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
 
-[data-cards="k18"] .hub-card:hover::before,
-[data-cards="k18"] .read-card:hover::before,
-[data-cards="k18"] .hub-card:focus-visible::before,
-[data-cards="k18"] .hub-card:hover::after,
-[data-cards="k18"] .read-card:hover::after,
-[data-cards="k18"] .hub-card:focus-visible::after {
-  opacity: 1;
-}
+
+
+
+
+
+
 
 /* K19 LEDGER: a measured-entries read - top rule + accent index notch */
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k19"] .hub-card,
-[data-cards="k19"] .read-card {
-  border: 0;
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.62) * 100%), transparent);
-  border-block-start: 2px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
-  transition: none;
-}
-}
 
-[data-cards="k19"] .hub-card,
-[data-cards="k19"] .read-card {
-  border: 0;
-  background: color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.62) * 100%), transparent);
-  border-block-start: 2px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
 
-[data-cards="k19"] .hub-card:hover,
-[data-cards="k19"] .read-card:hover,
-[data-cards="k19"] .hub-card:focus-visible {
-  border-block-start-color: var(--accent);
-  box-shadow: inset 3px 0 0 var(--accent);
-}
+
+
+
 
 /* C16 NIGHT PANE: near-black glass sheet with a violet hairline - built
    for night, honest solid in day */
 
-[data-cart="c16"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 16px));
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.9) * 100%), transparent);
-  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: -28px 0 70px rgba(20, 8, 46, 0.4);
-}
 
-[data-carbon-theme="night"][data-cart="c16"] .cart-drawer {
-  background: color-mix(in srgb, #120b22 calc(var(--lab-cart-alpha, 0.92) * 100%), transparent);
-  box-shadow:
-    inset 1px 0 0 rgba(195, 176, 255, 0.25),
-    -28px 0 70px rgba(0, 0, 0, 0.6);
-}
+
+
 
 /* C17 PAPER SLIP: a printed receipt register - warm paper, hard edge,
    no blur anywhere (cheapest possible drawer) */
 
-[data-cart="c17"] .cart-drawer {
-  backdrop-filter: none;
-  background: color-mix(in srgb, var(--accent) 3%, var(--cds-background));
-  border-inline-start: 2px solid color-mix(in srgb, var(--accent-ink) 60%, transparent);
-  box-shadow: -18px 0 44px rgba(40, 16, 12, 0.25);
-}
 
-[data-carbon-theme="night"][data-cart="c17"] .cart-drawer {
-  background: color-mix(in srgb, var(--accent) 8%, #17102a);
-}
+
+
 
 /* G21 BASELINE DOTS: floating chart standing on a dotted accent
    baseline - float family, no surface */
 
-[data-graphskin="g21"] .otg-panel,
-[data-graphskin="g21"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 0;
-  backdrop-filter: none;
-  background: transparent;
-  border-block-end: 2px dotted color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.5) * 100%), transparent);
-  box-shadow: none;
-}
 
 /* G22 MONO GRID CARD: a quiet instrument card - hairline frame + fine
    grid, solid surface (no blur; lite-tier friendly by construction) */
 
-[data-graphskin="g22"] .otg-panel,
-[data-graphskin="g22"] .chart {
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 40%, transparent);
-  backdrop-filter: none;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 15px, color-mix(in srgb, var(--accent-ink) calc(var(--lab-graph-alpha, 0.3) * 20%), transparent) 15px 16px),
-    color-mix(in srgb, var(--cds-layer-01) 92%, transparent);
-}
+
 
 /* ============ 2026-08-01 round: 3 new skins per CSS category ============
    (keeper leanings on file: floating graphs, glass cards, warm registers;
@@ -21529,434 +18809,134 @@ html.theme-scrub .inst-readout .hint {
 /* K20 SUN LEDGE: the card stands on a pooled warm light ledge (slow-sun
    DNA); hover raises the pool */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k20"] .hub-card,
-[data-cards="k20"] .read-card {
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 22%, transparent);
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) calc(var(--lab-cards-border, 0.5) * 26%), transparent) 0, transparent 26%),
-    color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.8) * 100%), transparent);
-  box-shadow: 0 22px 40px -26px color-mix(in srgb, var(--accent) 55%, rgba(40, 16, 12, 0.4));
-  transition: none;
-}
-}
 
-[data-cards="k20"] .hub-card,
-[data-cards="k20"] .read-card {
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 22%, transparent);
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) calc(var(--lab-cards-border, 0.5) * 26%), transparent) 0, transparent 26%),
-    color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.8) * 100%), transparent);
-  box-shadow: 0 22px 40px -26px color-mix(in srgb, var(--accent) 55%, rgba(40, 16, 12, 0.4));
-  transition: box-shadow 180ms ease, border-color 180ms ease;
-}
 
-[data-cards="k20"] .hub-card:hover,
-[data-cards="k20"] .read-card:hover,
-[data-cards="k20"] .hub-card:focus-visible {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow: 0 26px 52px -24px color-mix(in srgb, var(--accent) 80%, rgba(40, 16, 12, 0.5));
-}
+
+
+
 
 /* K21 WOVEN HAIRLINE: fine crosshatch frame (LT3 weave DNA), quiet body */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k21"] .hub-card,
-[data-cards="k21"] .read-card {
-  border: 1px solid transparent;
-  background:
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent-ink) calc(var(--lab-cards-border, 0.5) * 30%), transparent) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent-ink) calc(var(--lab-cards-border, 0.5) * 30%), transparent) 0 1px, transparent 1px 7px),
-    color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.88) * 100%), transparent);
-  background-clip: border-box, border-box, padding-box;
-  transition: none;
-}
-}
 
-[data-cards="k21"] .hub-card,
-[data-cards="k21"] .read-card {
-  border: 1px solid transparent;
-  background:
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent-ink) calc(var(--lab-cards-border, 0.5) * 30%), transparent) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent-ink) calc(var(--lab-cards-border, 0.5) * 30%), transparent) 0 1px, transparent 1px 7px),
-    color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.88) * 100%), transparent);
-  background-clip: border-box, border-box, padding-box;
-  transition: background-color 180ms ease;
-}
 
-[data-cards="k21"] .hub-card:hover,
-[data-cards="k21"] .read-card:hover,
-[data-cards="k21"] .hub-card:focus-visible {
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-}
+
+
+
 
 /* K22 BASIN SHADOW: the card sits IN a shallow basin - inset ring +
    soft centered floor glow (anneal-basin DNA); hover deepens the seat */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-cards="k22"] .hub-card,
-[data-cards="k22"] .read-card {
-  border: 0;
-  background:
-    radial-gradient(85% 70% at 50% 88%, color-mix(in srgb, var(--accent) calc(var(--lab-cards-border, 0.5) * 18%), transparent), transparent 70%),
-    color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.78) * 100%), transparent);
-  box-shadow:
-    inset 0 2px 8px color-mix(in srgb, var(--accent-ink) 24%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 16%, transparent);
-  transition: none;
-}
-}
 
-[data-cards="k22"] .hub-card,
-[data-cards="k22"] .read-card {
-  border: 0;
-  background:
-    radial-gradient(85% 70% at 50% 88%, color-mix(in srgb, var(--accent) calc(var(--lab-cards-border, 0.5) * 18%), transparent), transparent 70%),
-    color-mix(in srgb, var(--cds-layer-01) calc(var(--lab-cards-alpha, 0.78) * 100%), transparent);
-  box-shadow:
-    inset 0 2px 8px color-mix(in srgb, var(--accent-ink) 24%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 16%, transparent);
-  transition: box-shadow 180ms ease;
-}
 
-[data-cards="k22"] .hub-card:hover,
-[data-cards="k22"] .read-card:hover,
-[data-cards="k22"] .hub-card:focus-visible {
-  box-shadow:
-    inset 0 3px 12px color-mix(in srgb, var(--accent-ink) 34%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
-}
+
+
+
 
 /* C18 EMBER HEARTH: warm glow rising from the drawer base - no blur,
    cheapest surface (paper-slip family, ember temperature) */
 
-[data-cart="c18"] .cart-drawer {
-  backdrop-filter: none;
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) 14%, transparent) 0, transparent 32%),
-    color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.97) * 100%), transparent);
-  border-inline-start: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  box-shadow: -22px 0 54px rgba(40, 16, 12, 0.3);
-}
 
-[data-carbon-theme="night"][data-cart="c18"] .cart-drawer {
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) 18%, transparent) 0, transparent 32%),
-    color-mix(in srgb, #150e26 calc(var(--lab-cart-alpha, 0.97) * 100%), transparent);
-  box-shadow: -22px 0 54px rgba(0, 0, 0, 0.55);
-}
+
+
 
 /* C19 INSTRUMENT RAIL: measured-entries register - a tick rail runs the
    drawer's leading edge (ledger DNA); solid, no blur */
 
-[data-cart="c19"] .cart-drawer {
-  backdrop-filter: none;
-  background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-ink) 45%, transparent) 0 2px, transparent 2px 18px) 0 0 / 8px 100% no-repeat,
-    color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.98) * 100%), transparent);
-  border-inline-start: 2px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  box-shadow: -18px 0 40px rgba(40, 16, 12, 0.22);
-}
 
-[data-carbon-theme="night"][data-cart="c19"] .cart-drawer {
-  background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 55%, transparent) 0 2px, transparent 2px 18px) 0 0 / 8px 100% no-repeat,
-    color-mix(in srgb, #140d24 calc(var(--lab-cart-alpha, 0.98) * 100%), transparent);
-  border-inline-start-color: color-mix(in srgb, var(--accent) 55%, transparent);
-}
+
+
 
 /* C20 DUSK GLASS: deep glass with the day's gradient riding the leading
    edge - dawn orange at the top into dusk violet at the base */
 
-[data-cart="c20"] .cart-drawer {
-  backdrop-filter: blur(var(--lab-cart-blur, 20px));
-  background: color-mix(in srgb, var(--cds-background) calc(var(--lab-cart-alpha, 0.82) * 100%), transparent);
-  border-image: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 40%, #7a4dff) 55%, #7a4dff 100%) 1;
-  border-inline-start: 2px solid transparent;
-  box-shadow: -26px 0 64px rgba(30, 12, 40, 0.4);
-}
 
-[data-carbon-theme="night"][data-cart="c20"] .cart-drawer {
-  background: color-mix(in srgb, #120b22 calc(var(--lab-cart-alpha, 0.86) * 100%), transparent);
-}
+
+
 
 /* G23 MERIDIAN FLOAT: float family (the recorded favorite) - the chart
    rides a thin day-arc baseline with endpoint marks */
 
-[data-graphskin="g23"] .otg-panel,
-[data-graphskin="g23"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 0;
-  backdrop-filter: none;
-  background:
-    radial-gradient(3px 3px at 2% 100%, color-mix(in srgb, var(--accent) 85%, transparent) 0 60%, transparent 61%),
-    radial-gradient(3px 3px at 98% 100%, color-mix(in srgb, var(--accent) 85%, transparent) 0 60%, transparent 61%),
-    radial-gradient(120% 26% at 50% 118%, transparent 58%, color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.5) * 100%), transparent) 59%, transparent 63%);
-  box-shadow: none;
-}
 
 /* G24 TICK FLOAT: float family - hairline top rule + a mono tick comb
    down the leading edge (instrument read, no surface) */
 
-[data-graphskin="g24"] .otg-panel,
-[data-graphskin="g24"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 0;
-  backdrop-filter: none;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--accent-ink) calc(var(--lab-graph-alpha, 0.5) * 90%), transparent) 0 1px, transparent 1px) 0 0 / 100% 1px no-repeat,
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-ink) calc(var(--lab-graph-alpha, 0.5) * 80%), transparent) 0 1px, transparent 1px 14px) 0 0 / 6px 100% no-repeat;
-  box-shadow: none;
-}
 
 /* G25 POOL FLOAT: float family - a soft light pool beneath the chart
    (F4 light-pool DNA); nothing else */
 
-[data-graphskin="g25"] .otg-panel,
-[data-graphskin="g25"] .chart {
-  --otg-panel-bg: transparent;
 
-  border: 0;
-  backdrop-filter: none;
-  background: radial-gradient(60% 30% at 50% 100%, color-mix(in srgb, var(--accent) calc(var(--lab-graph-alpha, 0.5) * 30%), transparent), transparent 72%);
-  box-shadow: none;
-}
 
 /* M14 NIGHT RAIL: vertical accent rail + faint top rule on the mela
    frame; otherwise transparent */
 
-[data-mela="m14"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border: 0;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) calc(var(--lab-mela-alpha, 0.6) * 90%), transparent) 0 3px, transparent 3px) no-repeat,
-    linear-gradient(0deg, transparent 0, transparent) no-repeat;
-  border-block-start: 1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent);
-  box-shadow: none;
-}
+
 
 /* M15 MEASURED RULE: dotted baseline + mono end caps - measurement
    language only, no physics claims on the spectral axis */
 
-[data-mela="m15"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border: 0;
-  background:
-    radial-gradient(4px 4px at 0% 100%, color-mix(in srgb, var(--accent-ink) 80%, transparent) 0 55%, transparent 56%),
-    radial-gradient(4px 4px at 100% 100%, color-mix(in srgb, var(--accent-ink) 80%, transparent) 0 55%, transparent 56%);
-  border-block-end: 2px dotted color-mix(in srgb, var(--accent-ink) calc(var(--lab-mela-alpha, 0.6) * 100%), transparent);
-  box-shadow: none;
-}
+
 
 /* M16 GLOW ANCHOR: one soft anchor glow behind the frame base (peak-glow
    family, gentler and anchored) */
 
-[data-mela="m16"] .pmech-frame:has(svg[aria-label^="A probe sweeps"]) {
-  border: 0;
-  background: radial-gradient(50% 40% at 50% 92%, color-mix(in srgb, var(--accent) calc(var(--lab-mela-alpha, 0.6) * 34%), transparent), transparent 75%);
-  box-shadow: none;
-}
+
 
 /* B37 EMBER EDGE: solid ink body; a warm ember floor rises on hover -
    night hover is EXPLICIT (the b33 source-order trap) */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b37"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) 55%, transparent) 0, transparent 34%),
-    color-mix(in srgb, var(--accent-ink) 92%, #000000);
-  box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--accent) calc(50% + var(--lab-buy-glow, 0) * 40%), transparent);
-  color: #fff8f2;
-  transition: none;
-}
-}
 
-[data-buy="b37"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) 55%, transparent) 0, transparent 34%),
-    color-mix(in srgb, var(--accent-ink) 92%, #000000);
-  box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--accent) calc(50% + var(--lab-buy-glow, 0) * 40%), transparent);
-  color: #fff8f2;
-  transition: box-shadow 180ms ease, filter 180ms ease, transform 120ms ease;
-}
 
-[data-buy="b37"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--accent) calc(70% + var(--lab-buy-glow, 0) * 30%), transparent);
-  filter: brightness(1.1);
-}
 
-[data-carbon-theme="night"][data-buy="b37"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  background:
-    linear-gradient(0deg, color-mix(in srgb, var(--accent) 60%, transparent) 0, transparent 34%),
-    color-mix(in srgb, #2a1c4a 88%, #000000);
-  color: #f4edff;
-}
 
-[data-carbon-theme="night"][data-buy="b37"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  box-shadow: 0 14px 36px -12px color-mix(in srgb, var(--accent) 75%, transparent);
-  filter: brightness(1.14);
-}
 
-[data-buy="b37"] .buy-btn:is(.cds--btn--primary, .is-added):active {
-  filter: brightness(0.95);
-  transform: translateY(1px);
-}
+
+
+
+
+
+
 
 /* B38 TICK PRESS: instrument button - hairline frame + z-aperture corner
    ticks that arrive on hover (K18 kinship) */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  background: color-mix(in srgb, var(--cds-layer-01) 94%, transparent);
-  color: var(--cds-text-primary);
-  transition: none;
-}
-}
 
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  position: relative;
-  border: 1px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
-  background: color-mix(in srgb, var(--cds-layer-01) 94%, transparent);
-  color: var(--cds-text-primary);
-  transition: background-color 180ms ease, border-color 180ms ease, transform 120ms ease;
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added)::before {
-  position: absolute;
-  block-size: 10px;
-  border-block-start: 2px solid var(--accent);
-  border-inline-start: 2px solid var(--accent);
-  content: "";
-  inline-size: 10px;
-  inset-block-start: 4px;
-  inset-inline-start: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-}
 
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added)::before {
-  position: absolute;
-  block-size: 10px;
-  border-block-start: 2px solid var(--accent);
-  border-inline-start: 2px solid var(--accent);
-  content: "";
-  inline-size: 10px;
-  inset-block-start: 4px;
-  inset-inline-start: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease;
-}
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  position: absolute;
-  block-size: 10px;
-  border-block-end: 2px solid var(--accent);
-  border-inline-end: 2px solid var(--accent);
-  content: "";
-  inline-size: 10px;
-  inset-block-end: 4px;
-  inset-inline-end: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-}
 
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added)::after {
-  position: absolute;
-  block-size: 10px;
-  border-block-end: 2px solid var(--accent);
-  border-inline-end: 2px solid var(--accent);
-  content: "";
-  inline-size: 10px;
-  inset-block-end: 4px;
-  inset-inline-end: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease;
-}
 
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--cds-layer-01));
-}
 
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added):hover::before,
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added):hover::after,
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added).is-added::before,
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added).is-added::after {
-  opacity: 1;
-}
 
-[data-carbon-theme="night"][data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: color-mix(in srgb, #1c1332 94%, transparent);
-  color: #f0e9ff;
-}
 
-[data-carbon-theme="night"][data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 20%, #1c1332);
-}
 
-[data-buy="b38"] .buy-btn:is(.cds--btn--primary, .is-added):active {
-  filter: brightness(0.96);
-  transform: translateY(1px);
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /* B39 HALO RING: a soft ring halo blooms around the button on hover
    (halo DNA); Added keeps the halo lit */
 
-@media screen and (prefers-reduced-motion: reduce) {
-[data-buy="b39"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background: color-mix(in srgb, var(--accent) 88%, #7a2c00);
-  box-shadow: 0 0 0 0 transparent;
-  color: #fff6ef;
-  transition: none;
-}
-}
 
-[data-buy="b39"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  border: 0;
-  background: color-mix(in srgb, var(--accent) 88%, #7a2c00);
-  box-shadow: 0 0 0 0 transparent;
-  color: #fff6ef;
-  transition: box-shadow 200ms ease, filter 180ms ease, transform 120ms ease;
-}
 
-[data-buy="b39"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-buy="b39"] .buy-btn.is-added {
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent),
-    0 0 calc(16px + var(--lab-buy-glow, 0) * 20px) color-mix(in srgb, var(--accent) 55%, transparent);
-}
 
-[data-carbon-theme="night"][data-buy="b39"] .buy-btn:is(.cds--btn--primary, .is-added) {
-  background: color-mix(in srgb, var(--accent) 70%, #3a2470);
-  color: #f6f0ff;
-}
 
-[data-carbon-theme="night"][data-buy="b39"] .buy-btn:is(.cds--btn--primary, .is-added):hover,
-[data-carbon-theme="night"][data-buy="b39"] .buy-btn.is-added {
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, #c9b4ff 30%, transparent),
-    0 0 20px color-mix(in srgb, var(--accent) 60%, transparent);
-}
 
-[data-buy="b39"] .buy-btn:is(.cds--btn--primary, .is-added):active {
-  filter: brightness(0.94);
-  transform: translateY(1px);
-}
+
+
+
+
+
+
 
 /* ---------------- interaction-state floor (Maurits 2026-07-28) -----------
    EVERY buy skin must answer hover AND keyboard focus in BOTH themes.
@@ -21967,22 +18947,13 @@ html.theme-scrub .inst-readout .hint {
    2. the skins' box-shadows bury Carbon's box-shadow focus ring - the
      focus indicator is an OUTLINE, which no skin layer can override. */
 
-[data-carbon-theme="night"][data-buy="b33"] .buy-btn:is(.cds--btn--primary, .is-added):hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 0 0 3px color-mix(in srgb, #c9b4ff 40%, transparent),
-    0 0 calc(14px + var(--lab-buy-glow, 0) * 22px) color-mix(in srgb, var(--accent) 50%, transparent);
-  filter: brightness(1.12);
-}
+
 
 /* v8 L-02: B27's night press read identical to hover - every skinned
    buy acknowledges the PRESS distinctly (down + dimmed, vs hover's
    up + brightened) */
 
-[data-carbon-theme="night"][data-buy="b27"] .buy-btn:is(.cds--btn--primary, .is-added):active {
-  filter: brightness(0.96);
-  transform: translateY(1px);
-}
+
 
 [data-buy] .buy-btn:is(.cds--btn--primary, .is-added):focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent) 75%, #3a1608);
@@ -22006,16 +18977,9 @@ html.theme-scrub .inst-readout .hint {
    face now keeps the primary token skin; the label swap + a soft inner
    highlight carry the state. */
 
-[data-buy="b1"] .buy-btn.is-added {
-  border: 1px solid transparent;
-  background: var(--cds-button-primary);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
-  color: var(--cds-text-on-color);
-}
 
-[data-buy="b1"] .buy-btn.is-added:hover {
-  background: var(--cds-button-primary-hover, var(--cds-button-primary));
-}
+
+
 
 
 /* v6.5 N1: the lazy-route placeholder holds the fold + keeps the footer
@@ -22382,69 +19346,24 @@ html.theme-scrub .inst-readout .hint {
 /* D36 LIVING SKIN: the flagship - pore/freckle texture, capillary flecks,
    a warm subsurface glow answering the splash */
 
-.pdepth--d36 .pdepth-tissue {
-  border-color: rgba(255, 236, 220, 0.55);
-  background: #f4c5a5;
-  box-shadow:
-    inset 0 6px 18px rgba(255, 240, 226, calc(0.3 + var(--lab-depth-glow, 0.3) * 0.4)),
-    inset 0 -30px 50px rgba(120, 58, 38, 0.35),
-    0 18px 44px -20px rgba(120, 52, 28, 0.4);
-}
 
-.pdepth--d36 .pdepth-band--epi {
-  background:
-    radial-gradient(1.6px 1.6px at 22% 42%, rgba(146, 84, 52, 0.4), transparent 100%) 0 0 / 64px 30px,
-    radial-gradient(1.2px 1.2px at 68% 68%, rgba(146, 84, 52, 0.32), transparent 100%) 0 0 / 52px 26px,
-    linear-gradient(180deg, #f6cba9 0%, #edb890 100%);
-}
 
-.pdepth--d36 .pdepth-band--derm {
-  background:
-    radial-gradient(2px 5px at 30% 30%, rgba(214, 74, 58, calc(0.3 + var(--lab-depth-ground, 0.5) * 0.25)), transparent 100%) 0 0 / 90px 56px,
-    radial-gradient(2px 6px at 74% 62%, rgba(214, 74, 58, calc(0.26 + var(--lab-depth-ground, 0.5) * 0.22)), transparent 100%) 0 0 / 110px 62px,
-    radial-gradient(120% 70% at 40% 10%, rgba(238, 128, 100, 0.4), transparent 70%),
-    linear-gradient(180deg, #dc9a7c 0%, #c07f62 100%);
-}
 
-.pdepth--d36 .pdepth-band--deep {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 226, 190, 0.11) 0 2.2px, transparent 3.6px) 0 0 / 26px 23px,
-    radial-gradient(circle at 20% 70%, rgba(255, 226, 190, 0.08) 0 1.8px, transparent 3px) 13px 11px / 30px 26px,
-    linear-gradient(180deg, #ab7156 0%, #82523c 100%);
-}
+
+
+
+
 
 /* D37 SPECIMEN SLIDE: the same tissue under laboratory cover glass */
-.pdepth--d37 .pdepth-tissue {
-  border: 1px solid rgba(150, 170, 190, 0.55);
-  border-radius: 8px;
-  animation: none;
-  background: #ecc0a2;
-  box-shadow:
-    0 0 0 4px rgba(228, 238, 246, 0.35),
-    0 14px 36px -16px rgba(60, 70, 90, 0.35);
-}
 
-.pdepth--d37 .pdepth-window::after {
-  position: absolute;
-  z-index: 4;
-  border-radius: 8px;
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, calc(0.14 + var(--lab-depth-glow, 0.3) * 0.14)) 8%, transparent 30%),
-    linear-gradient(295deg, rgba(255, 255, 255, 0.08) 4%, transparent 22%);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-}
 
-.pdepth--d37 .pdepth-band--epi { background: linear-gradient(180deg, #eec4a4 0%, #e2af8d 100%); }
 
-.pdepth--d37 .pdepth-band--derm {
-  background:
-    repeating-linear-gradient(0deg, transparent 0 7px, rgba(160, 80, 60, calc(0.05 + var(--lab-depth-ground, 0.5) * 0.05)) 7px 8px),
-    linear-gradient(180deg, #cf8f70 0%, #b3745a 100%);
-}
 
-.pdepth--d37 .pdepth-band--deep { background: linear-gradient(180deg, #a06a50 0%, #7e523c 100%); }
+
+
+
+
+
 
 /* D38 OPEN WINDOW: the section made partially TRANSPARENT - the page's own
    light passes through the tissue */
@@ -22465,65 +19384,26 @@ html.theme-scrub .inst-readout .hint {
 /* D39 SCULPTED LIGHT: photoreal-leaning gradient sculpt - a strong key
    light from the emitter side, ambient-occlusion seams, saturated bloom */
 
-.pdepth--d39 .pdepth-tissue {
-  border: 0;
-  background: #eab894;
-  box-shadow:
-    inset 0 10px 26px rgba(255, 244, 232, calc(0.4 + var(--lab-depth-glow, 0.3) * 0.5)),
-    inset 0 -40px 70px rgba(96, 40, 24, 0.55),
-    0 24px 60px -24px rgba(110, 44, 22, 0.55);
-}
 
-.pdepth--d39 .pdepth-band--epi {
-  background: linear-gradient(180deg, #ffd9b8 0%, #f2bd94 100%);
-  box-shadow: inset 0 -6px 12px rgba(150, 74, 44, 0.3);
-}
 
-.pdepth--d39 .pdepth-band--derm {
-  background:
-    radial-gradient(140% 90% at 34% 8%, rgba(255, 150, 110, calc(0.35 + var(--lab-depth-ground, 0.5) * 0.3)), transparent 70%),
-    linear-gradient(180deg, #d8926e 0%, #b56f4e 100%);
-  box-shadow: inset 0 -8px 16px rgba(110, 48, 26, 0.4);
-}
 
-.pdepth--d39 .pdepth-band--deep {
-  background:
-    radial-gradient(120% 100% at 60% 90%, rgba(70, 28, 14, 0.5), transparent 70%),
-    linear-gradient(180deg, #9c6244 0%, #6e4128 100%);
-}
+
+
+
+
 
 /* D40 DARK FIELD: the lab's dark-field microscope read - a deep warm
    silhouette where the beams are the brightest thing in the scene */
 
-.pdepth--d40 .pdepth-tissue {
-  border-color: rgba(255, 176, 120, 0.35);
-  background: #1c0d07;
-  box-shadow:
-    inset 0 0 60px rgba(0, 0, 0, 0.6),
-    0 0 calc(var(--lab-depth-glow, 0.3) * 60px) rgba(255, 140, 80, calc(var(--lab-depth-glow, 0.3) * 0.4));
-}
 
-.pdepth--d40 .pdepth-band--epi {
-  background: linear-gradient(180deg, #452317 0%, #351a10 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 190, 150, 0.35);
-}
 
-.pdepth--d40 .pdepth-band--derm {
-  background:
-    radial-gradient(120% 60% at 30% 12%, rgba(190, 84, 54, calc(0.2 + var(--lab-depth-ground, 0.5) * 0.2)), transparent 60%),
-    linear-gradient(180deg, #2e1710 0%, #22100a 100%);
-}
 
-.pdepth--d40 .pdepth-band--deep {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 200, 150, 0.08) 0 1.6px, transparent 2.6px) 0 0 / 18px 18px,
-    linear-gradient(180deg, #190c07 0%, #100704 100%);
-}
 
-.pdepth--d40 .pdepth-band-name {
-  color: rgba(255, 232, 214, 0.85);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
+
+
+
+
+
 
 /* ---- 2026-08-01 round: three new depth scenes (the honest depth ordering
    never changes; these are lighting/material treatments only) ---- */
@@ -22531,94 +19411,37 @@ html.theme-scrub .inst-readout .hint {
 /* D41 EMBER SECTION: the tissue warmed from beneath - ember under-glow
    climbing through the bands (kiln temperature on the d14 anatomy) */
 
-.pdepth--d41 .pdepth-tissue {
-  border-color: rgba(255, 214, 186, 0.5);
-  background: #f3bd98;
-  box-shadow:
-    inset 0 -34px 60px rgba(214, 92, 40, calc(0.3 + var(--lab-depth-glow, 0.3) * 0.35)),
-    inset 0 6px 16px rgba(255, 238, 222, 0.35),
-    0 18px 44px -20px rgba(150, 62, 24, 0.45);
-}
 
-.pdepth--d41 .pdepth-band--epi {
-  background: linear-gradient(180deg, #f7cda9 0%, #eeb888 100%);
-}
 
-.pdepth--d41 .pdepth-band--derm {
-  background:
-    radial-gradient(140% 80% at 50% 110%, rgba(255, 132, 60, calc(0.24 + var(--lab-depth-ground, 0.5) * 0.2)), transparent 70%),
-    linear-gradient(180deg, #e0a37c 0%, #c4835e 100%);
-}
 
-.pdepth--d41 .pdepth-band--deep {
-  background:
-    radial-gradient(120% 90% at 50% 130%, rgba(255, 110, 40, calc(0.3 + var(--lab-depth-ground, 0.5) * 0.28)), transparent 75%),
-    linear-gradient(180deg, #a86c4c 0%, #7c4c34 100%);
-}
+
+
+
+
 
 /* D42 ETCHED PLATE: the section as an engraved print - line density
    carries depth (print-plate language, warm ink) */
 
-.pdepth--d42 .pdepth-tissue {
-  border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
-  background: color-mix(in srgb, var(--accent) 4%, var(--cds-layer-01));
-  box-shadow: 0 14px 34px -18px rgba(40, 16, 12, 0.35);
-}
 
-.pdepth--d42 .pdepth-band--epi {
-  background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-ink) 16%, transparent) 0 1px, transparent 1px 9px),
-    color-mix(in srgb, var(--accent) 6%, var(--cds-layer-01));
-}
 
-.pdepth--d42 .pdepth-band--derm {
-  background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-ink) 24%, transparent) 0 1px, transparent 1px 6px),
-    color-mix(in srgb, var(--accent) 10%, var(--cds-layer-01));
-}
 
-.pdepth--d42 .pdepth-band--deep {
-  background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent-ink) 34%, transparent) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent-ink) 14%, transparent) 0 1px, transparent 1px 4px),
-    color-mix(in srgb, var(--accent) 14%, var(--cds-layer-01));
-}
 
-.pdepth--d42 .pdepth-band-name {
-  color: var(--accent-ink);
-  text-shadow: none;
-}
+
+
+
+
+
 
 /* D43 AMBER STACK: the bands as edge-lit translucent amber slabs with
    seat shadows between the laminae */
 
-.pdepth--d43 .pdepth-tissue {
-  border-color: rgba(255, 220, 170, 0.55);
-  background: #efc08e;
-  box-shadow:
-    inset 0 4px 10px rgba(255, 244, 224, 0.5),
-    0 20px 46px -22px rgba(150, 84, 20, 0.5);
-}
 
-.pdepth--d43 .pdepth-band--epi {
-  background:
-    linear-gradient(180deg, rgba(255, 246, 226, calc(0.5 + var(--lab-depth-glow, 0.3) * 0.3)) 0, transparent 22%),
-    linear-gradient(180deg, #f6d3a4 0%, #ecc08a 100%);
-  border-block-end: 1px solid rgba(120, 62, 18, 0.35);
-}
 
-.pdepth--d43 .pdepth-band--derm {
-  background:
-    linear-gradient(180deg, rgba(255, 238, 210, 0.4) 0, transparent 18%),
-    linear-gradient(180deg, #e4af78 0%, #d09a62 100%);
-  border-block-end: 1px solid rgba(110, 54, 14, 0.4);
-}
 
-.pdepth--d43 .pdepth-band--deep {
-  background:
-    linear-gradient(180deg, rgba(255, 230, 196, 0.32) 0, transparent 16%),
-    linear-gradient(180deg, #bd8148 0%, #955e30 100%);
-}
+
+
+
+
 
 /* v6 audit A21: a selector LIST loses on specificity somewhere every time a
    new skin lands (.orb-ball, .cpage .cp-body .cp-measure leaked). The lite
@@ -22657,214 +19480,72 @@ html[data-glass="lite"] .orb-ball {
 }
 
 /* O3 FROSTED: milky, soft specular */
-html[data-orbmat="o3"] .inst-stage--big .orb-ball {
-  backdrop-filter: blur(18px) saturate(1.2);
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16) 62%),
-    color-mix(in srgb, var(--orb) 34%, rgba(255, 255, 255, 0.22));
-}
 
-html[data-orbmat="o3"] .inst-stage--big .orb-ball::before {
-  background:
-    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 34%),
-    radial-gradient(circle at 66% 82%, color-mix(in srgb, var(--orb-vivid) 30%, transparent), transparent 44%);
-  filter: blur(2px);
-}
+
+
 
 /* O6 CRYSTAL BALL / O11 TEXT IN CRYSTAL: harder, brighter optics */
-html[data-orbmat="o6"] .inst-stage--big .orb-ball,
-html[data-orbmat="o11"] .inst-stage--big .orb-ball {
-  border-width: 2px;
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.03) 58%),
-    color-mix(in srgb, var(--orb) 38%, rgba(8, 6, 18, 0.24));
-  box-shadow:
-    0 8px 26px rgba(0, 0, 0, 0.45),
-    0 0 30px color-mix(in srgb, var(--orb) 55%, transparent),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.8),
-    inset 0 -12px 20px rgba(0, 0, 0, 0.25),
-    inset 6px 0 14px rgba(255, 255, 255, 0.14);
-}
+
 
 /* O7 TINTED LENS / O13 TEXT IN TINTED: deeper colour in the glass */
-html[data-orbmat="o7"] .inst-stage--big .orb-ball,
-html[data-orbmat="o13"] .inst-stage--big .orb-ball {
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.03) 62%),
-    color-mix(in srgb, var(--orb) 68%, rgba(8, 6, 18, 0.3));
-}
+
 
 /* O9 WATER / O12 TEXT IN WATER / O16 POLISHED WATER: livelier caustic + a
    second refracted lowlight */
 
-html[data-orbmat="o9"] .inst-stage--big .orb-ball::before,
-html[data-orbmat="o12"] .inst-stage--big .orb-ball::before,
-html[data-orbmat="o16"] .inst-stage--big .orb-ball::before {
+html[data-orbmat="o9"] .inst-stage--big .orb-ball::before{
   background:
     radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 24%),
     radial-gradient(circle at 62% 86%, color-mix(in srgb, var(--orb-vivid) 62%, transparent), transparent 42%),
     radial-gradient(circle at 42% 70%, rgba(255, 255, 255, 0.28), transparent 30%);
 }
 
-html[data-orbmat="o16"] .inst-stage--big .orb-ball {
-  border-color: rgba(255, 255, 255, 0.85);
-}
+
 
 /* O10 LEAD CRYSTAL / O17 HEAVY CRYSTAL: dense, dark, prismatic edge
    (orange-violet only - never green) */
 
-html[data-orbmat="o10"] .inst-stage--big .orb-ball,
-html[data-orbmat="o17"] .inst-stage--big .orb-ball {
-  border-width: 2px;
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.02) 55%),
-    color-mix(in srgb, var(--orb) 40%, rgba(6, 4, 14, 0.5));
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.5),
-    0 0 26px color-mix(in srgb, var(--orb) 45%, transparent),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.7),
-    inset 0 -14px 22px rgba(0, 0, 0, 0.36),
-    inset -6px 0 12px rgba(255, 154, 92, 0.16),
-    inset 6px 0 12px rgba(154, 120, 255, 0.16);
-}
+
 
 /* O14 MUSEUM VITRINE: almost pure display glass */
-html[data-orbmat="o14"] .inst-stage--big .orb-ball {
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02) 62%),
-    color-mix(in srgb, var(--orb) 16%, rgba(8, 6, 18, 0.1));
-  box-shadow:
-    0 8px 26px rgba(0, 0, 0, 0.32),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
-    inset 0 -8px 14px rgba(0, 0, 0, 0.14);
-}
+
 
 /* O15 DEEP WATER: darker body, caustic sunk low */
-html[data-orbmat="o15"] .inst-stage--big .orb-ball {
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03) 62%),
-    color-mix(in srgb, var(--orb) 52%, rgba(4, 3, 12, 0.46));
-}
 
-html[data-orbmat="o15"] .inst-stage--big .orb-ball::before {
-  background:
-    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 22%),
-    radial-gradient(circle at 58% 92%, color-mix(in srgb, var(--orb-vivid) 50%, transparent), transparent 38%);
-}
+
+
 
 /* O18 IRIDESCENT SHELL: thin-film sheen, brand hues only */
-html[data-orbmat="o18"] .inst-stage--big .orb-ball {
-  border-color: rgba(255, 255, 255, 0.85);
-  background:
-    conic-gradient(from 210deg, rgba(255, 154, 92, 0.16), rgba(214, 202, 255, 0.18) 30%, rgba(255, 255, 255, 0.1) 52%, rgba(154, 120, 255, 0.16) 74%, rgba(255, 154, 92, 0.16)),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 62%),
-    color-mix(in srgb, var(--orb) 26%, rgba(8, 6, 18, 0.18));
-}
+
 
 /* O19 MOLTEN CORE: dark shell, ember burning inside */
-html[data-orbmat="o19"] .inst-stage--big .orb-ball {
-  background:
-    radial-gradient(circle at 50% 58%, rgba(255, 120, 40, 0.75), rgba(200, 60, 16, 0.35) 34%, transparent 62%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 62%),
-    color-mix(in srgb, var(--orb) 30%, rgba(10, 5, 8, 0.6));
-  box-shadow:
-    0 8px 26px rgba(0, 0, 0, 0.5),
-    0 0 34px rgba(255, 110, 40, 0.5),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
-    inset 0 -12px 20px rgba(0, 0, 0, 0.4);
-}
+
 
 /* O20 MERCURY: opaque liquid metal */
-html[data-orbmat="o20"] .inst-stage--big .orb-ball {
-  border-color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: none;
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95), rgba(226, 230, 240, 0.6) 28%, transparent 46%),
-    linear-gradient(155deg, #eef1f6 0%, #b9bfcc 38%, #6f7684 62%, #3d434f 88%);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.5),
-    0 0 22px rgba(206, 215, 232, 0.4),
-    inset 0 -10px 18px rgba(20, 24, 32, 0.5);
-}
 
-html[data-orbmat="o20"] .inst-stage--big .orb-ball::before {
-  background:
-    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 20%),
-    linear-gradient(115deg, transparent 44%, rgba(255, 255, 255, 0.35) 50%, transparent 56%);
-}
+
+
 
 /* O21 ICE: pale cool frost with faceted shards */
-html[data-orbmat="o21"] .inst-stage--big .orb-ball {
-  border-color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(14px) saturate(1.1);
-  background:
-    linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.28) 42%, transparent 47%),
-    linear-gradient(64deg, transparent 55%, rgba(255, 255, 255, 0.2) 59%, transparent 64%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.12) 62%),
-    color-mix(in srgb, var(--orb) 22%, rgba(235, 240, 248, 0.28));
-}
+
 
 /* O22 PLASMA SHELL: thin luminous skin, violet-white core */
-html[data-orbmat="o22"] .inst-stage--big .orb-ball {
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  background:
-    radial-gradient(circle at 50% 52%, rgba(240, 232, 255, 0.5), rgba(154, 120, 255, 0.22) 40%, transparent 66%),
-    color-mix(in srgb, var(--orb) 14%, rgba(8, 6, 18, 0.1));
-  box-shadow:
-    0 8px 26px rgba(0, 0, 0, 0.36),
-    0 0 34px color-mix(in srgb, var(--orb) 60%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--orb-vivid) 40%, transparent);
-}
+
 
 /* O23 AMBER INCLUSION: warm fossil resin - deep body tint, matte-warm */
-html[data-orbmat="o23"] .inst-stage--big .orb-ball {
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 240, 214, 0.4), transparent 38%),
-    color-mix(in srgb, var(--orb) 62%, rgba(120, 52, 8, 0.5));
-  box-shadow:
-    0 8px 24px rgba(80, 34, 4, 0.4),
-    inset 0 0 26px rgba(150, 62, 10, 0.55);
-}
 
-html[data-orbmat="o23"] .inst-stage--big .orb-ball::before {
-  background: radial-gradient(circle at 62% 74%, rgba(255, 176, 96, 0.4), transparent 46%);
-  filter: blur(1.5px);
-}
+
+
 
 /* O24 SUNSTONE: matte warm stone, ember center - no gloss, no blur */
-html[data-orbmat="o24"] .inst-stage--big .orb-ball {
-  backdrop-filter: none;
-  background:
-    radial-gradient(circle at 50% 58%, rgba(255, 150, 70, 0.5), rgba(214, 106, 40, 0.16) 46%, transparent 68%),
-    linear-gradient(155deg, rgba(255, 244, 230, 0.3), rgba(255, 244, 230, 0.06) 55%),
-    color-mix(in srgb, var(--orb) 55%, rgba(190, 120, 70, 0.4));
-  box-shadow:
-    0 8px 22px rgba(90, 40, 8, 0.35),
-    inset 0 0 24px rgba(214, 96, 30, 0.4);
-}
 
-html[data-orbmat="o24"] .inst-stage--big .orb-ball::before {
-  background: radial-gradient(circle at 50% 60%, rgba(255, 190, 120, 0.42), transparent 44%);
-  filter: blur(3px);
-}
+
+
 
 /* O25 OBSIDIAN: volcanic mirror-dark - hard gloss on a deep body */
-html[data-orbmat="o25"] .inst-stage--big .orb-ball {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.06) 30%, transparent 44%),
-    color-mix(in srgb, var(--orb) 16%, rgba(10, 8, 14, 0.82));
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.5),
-    inset 0 0 30px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
 
-html[data-orbmat="o25"] .inst-stage--big .orb-ball::before {
-  background: radial-gradient(circle at 68% 80%, color-mix(in srgb, var(--orb-vivid) 30%, transparent), transparent 42%);
-  filter: blur(1.5px);
-}
+
+
 
 /* REDUCED MOTION, FINAL WORD (Sol): several per-skin transition:none blocks
    sit EARLIER in this file than the transition rules they disable, and at
