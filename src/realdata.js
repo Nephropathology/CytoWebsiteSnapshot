@@ -13,7 +13,10 @@ export const ASSETS = {
      panel footage (cut STRICTLY from Tminuscut/...chf3.mp4, the designated
      high-fps master; raw shoot clips are banned site-wide). */
   portalVideo: 'forge-assets/video/tminus/hero-mark-mix.mp4',
-  portalPoster: 'forge-assets/video/real/jordan-real-reading-poster.jpg',
+  /* SNAPSHOT perf: the hero poster is the home LCP element - the 800px
+     derivative (~1/3 the bytes at the rendered size) is also preloaded with
+     fetchpriority=high from index.html. Keep the two in sync. */
+  portalPoster: 'forge-assets/video/real/jordan-real-reading-poster.jpg.w800.jpg',
   recoveryPhoto: 'DownloadedImagesFromCurrentSite/One/originals/OneImage2.jpg',
   manPanels: 'DownloadedImagesFromCurrentSite/CollectionsPage/originals/6-topaz-exposure_76bf989b-0c54-4f76-9a84-926ee3d1605e.jpg',
   jordanReading: PEOPLE + 'jordan-glasses-reading-closeup.jpg',

@@ -11,6 +11,7 @@ import PinnedSpectrum from '../components/PinnedSpectrum.jsx';
 import PinnedDepth from '../components/PinnedDepth.jsx';
 import PinnedDayDial from '../components/PinnedDayDial.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Deferred from '../components/Deferred.jsx';
 import CountUp from '../components/CountUp.jsx';
 import { VIDEO, FAQ } from '../realdata.js';
 import { BENEFITS, SCIENCE, INTERVIEWS } from '../sitecontent.js';
@@ -54,7 +55,7 @@ export default function Home() {
           so per the brief it is shelved, not forced: the piece lives on in
           src/lab (the /lab gallery), not on the homepage. */}
 
-      {/* WHAT IT IS + the benefits, real cytoled.com copy (critique #15 MORE CONTENT) */}
+      <Deferred minHeight={1300}>{/* WHAT IT IS + the benefits, real cytoled.com copy (critique #15 MORE CONTENT) */}
       <section className="section">
         <div className="wrap">
           <p className="eyebrow">What this actually is</p>
@@ -91,9 +92,10 @@ export default function Home() {
       <div className="home-spectrum-tuck">
         <PinnedSpectrum />
       </div>
+      </Deferred>
 
       {/* science */}
-      <section className="section bg-soft">
+      <Deferred minHeight={900}><section className="section bg-soft">
         <div className="wrap split" style={{ alignItems: 'start' }}>
           <div className="stack-05">
             <p className="eyebrow">The science</p>
@@ -127,17 +129,17 @@ export default function Home() {
             <OriginalTransmissionGraphs />
           </div>
         </div>
-      </section>
+      </section></Deferred>
 
       {/* NEW pinned scroll animation: how deep each wavelength reaches */}
-      <PinnedDepth />
+      <Deferred minHeight={900}><PinnedDepth /></Deferred>
 
 
       {/* #9: your day with CytoLED - now a scroll-scrubbed day journey with real
           shoot photography and a warm-to-night ambient relight (was static) */}
-      <PinnedDayDial />
+      <Deferred minHeight={900}><PinnedDayDial /></Deferred>
 
-      {/* further reading, real cytoled.com articles + interviews (critique #15 MORE CONTENT) */}
+      <Deferred minHeight={760}>{/* further reading, real cytoled.com articles + interviews (critique #15 MORE CONTENT) */}
       <section className="section bg-mesh">
         <div className="wrap">
           <p className="eyebrow">If you want to go deeper</p>
@@ -155,10 +157,10 @@ export default function Home() {
             ))}
           </Reveal>
         </div>
-      </section>
+      </section></Deferred>
 
       {/* FAQ, real Carbon Accordion */}
-      <section className="section bg-mesh">
+      <Deferred minHeight={620}><section className="section bg-mesh">
         <div className="wrap" style={{ maxWidth: '56rem' }}>
           <p className="eyebrow">FAQ</p>
           <h2>Frequently asked questions.</h2>
@@ -166,10 +168,10 @@ export default function Home() {
             {FAQ.map((f, i) => (<AccordionItem key={i} title={f.q}>{f.a}</AccordionItem>))}
           </Accordion>
         </div>
-      </section>
+      </section></Deferred>
 
       {/* reviews */}
-      <section className="section">
+      <Deferred minHeight={860}><section className="section">
         <div className="wrap">
           <p className="eyebrow">Reviews</p>
           <h2>What our customers say.</h2>
@@ -178,7 +180,7 @@ export default function Home() {
           <Reviews count={6} />
           <p className="cite" style={{ marginTop: sp('06') }}>Verbatim from CytoLED affiliates. Words unedited, photos as provided. The full set of CytoSleep reviews is on the glasses page.</p>
         </div>
-      </section>
+      </section></Deferred>
 
     </>
   );

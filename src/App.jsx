@@ -11,12 +11,11 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Home from './pages/Home.jsx';
-import Panels from './pages/Panels.jsx';
-import Glasses from './pages/Glasses.jsx';
-/* v6 audit (High #1): route-level code splitting. The long-form content
-   system (articles, interviews, policies), the science hub and the dev lab
-   load only when their routes are visited; home + the two commerce pages
-   stay in the entry chunk. */
+/* v6 audit (High #1) + SNAPSHOT perf: route-level code splitting. Only home
+   stays in the entry chunk now - the two commerce pages moved out too, so
+   the first paint ships less JavaScript on 4x-throttled mobile. */
+const Panels = lazy(() => import('./pages/Panels.jsx'));
+const Glasses = lazy(() => import('./pages/Glasses.jsx'));
 const ContentPage = lazy(() => import('./pages/ContentPage.jsx'));
 const ScienceHub = lazy(() => import('./pages/ScienceHub.jsx'));
 
