@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { imgProps } from '../imgset.js';
 import { Accordion, AccordionItem } from '@carbon/react';
 import { Checkmark } from '@carbon/icons-react';
 import Chart from '../components/Chart.jsx';
@@ -98,7 +99,7 @@ export default function PanelsInstrument() {
                 product. This compact media frame renders between price and
                 selector on mobile only (hidden >900px); the real gallery below
                 stays the accessible one, so this frame is decorative. */}
-            <div className="jv-buy-media" aria-hidden="true"><img src={shots[idx]} alt="" /></div>
+            <div className="jv-buy-media" aria-hidden="true"><img {...imgProps(shots[idx], '(max-width: 720px) 44vw, 320px')} alt="" /></div>
 
             <div className="jv-selector" role="radiogroup" aria-label="Choose your panel">
               <span className="jv-selector-l">Choose your panel</span>
@@ -137,7 +138,7 @@ export default function PanelsInstrument() {
           </div>
 
           <div className="jv-gallery">
-            <div className="jv-main"><img src={shots[idx]} alt={`CytoLED ${m.name}, view ${idx + 1}`} /></div>
+            <div className="jv-main"><img {...imgProps(shots[idx], '(max-width: 720px) 92vw, 700px')} alt={`CytoLED ${m.name}, view ${idx + 1}`} /></div>
             <div className="jv-thumbs" role="group" aria-label={`${m.name} images`}>
               {shots.map((src, i) => (
                 <button key={src} type="button" className={'jv-thumb' + (i === idx ? ' on' : '')} aria-pressed={i === idx} aria-label={`View image ${i + 1} of ${shots.length}`} onClick={() => setShot(i)}>
@@ -185,7 +186,7 @@ export default function PanelsInstrument() {
               const st = STANDS[k];
               return (
                 <div key={k} className="stand-card">
-                  <div className="stand-card-media"><img src={st.img} alt={st.name + ', ' + st.material.toLowerCase() + ' vertical panel stand on wheels'} loading="lazy" /></div>
+                  <div className="stand-card-media"><img {...imgProps(st.img, '(max-width: 720px) 92vw, 420px')} alt={st.name + ', ' + st.material.toLowerCase() + ' vertical panel stand on wheels'} loading="lazy" /></div>
                   <div className="stand-card-body">
                     <h3>{st.name}</h3>
                     <p className="stand-fits">{st.fits}</p>
@@ -250,7 +251,7 @@ export default function PanelsInstrument() {
           of a mood statement. ---- */}
       <section className="section no-rule jv-band">
         <div className="wrap jv-split jv-split--rev">
-          <figure className="jv-photo"><img src="forge-assets/video/tminus/tminus-evening-couch-poster.jpg" alt="An evening panel session on the couch" loading="lazy" /></figure>
+          <figure className="jv-photo"><img {...imgProps('forge-assets/video/tminus/tminus-evening-couch-poster.jpg', '(max-width: 720px) 92vw, 640px')} alt="An evening panel session on the couch" loading="lazy" /></figure>
           <div className="jv-split-copy">
             <p className="eyebrow">Where it fits your day</p>
             <h2>Ten minutes, <b>whenever suits you.</b></h2>

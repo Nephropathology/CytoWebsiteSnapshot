@@ -1,4 +1,5 @@
 import React from 'react';
+import { imgProps } from '../imgset.js';
 import { REVIEWS } from '../realdata.js';
 
 /* ONE review component used on every page. Natural masonry WALL (CSS columns) where
@@ -10,7 +11,7 @@ function Avatar({ t }) {
   const initials = t.name.split(/[ ,]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   if (!t.img && !t.cdn) return <div className="rv-ava rv-ava--initials" aria-hidden="true">{initials}</div>;
   return (
-    <img className="rv-ava" src={t.img || t.cdn} alt={t.name} loading="lazy" referrerPolicy="no-referrer"
+    <img className="rv-ava" {...imgProps(t.img || t.cdn, '96px')} alt={t.name} loading="lazy" referrerPolicy="no-referrer"
       onError={(e) => { if (t.cdn && e.currentTarget.src !== t.cdn) e.currentTarget.src = t.cdn; }} />
   );
 }

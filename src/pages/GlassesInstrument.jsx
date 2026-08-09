@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { imgProps } from '../imgset.js';
 import { Accordion, AccordionItem } from '@carbon/react';
 import { Checkmark } from '@carbon/icons-react';
 import OriginalTransmissionGraphs from '../components/OriginalTransmissionGraphs.jsx';
@@ -41,7 +42,7 @@ export default function GlassesInstrument() {
       <section className="section no-rule jv-hero">
         <div className="wrap jv-grid">
           <div className="jv-gallery">
-            <div className="jv-main"><img src={imgs[img]} alt="CytoSleep glasses" /></div>
+            <div className="jv-main"><img {...imgProps(imgs[img], '(max-width: 720px) 92vw, 700px')} alt="CytoSleep glasses" /></div>
             <div className="jv-thumbs" role="group" aria-label="CytoSleep images">
               {imgs.map((src, i) => (
                 <button key={i} type="button" className={'jv-thumb' + (i === img ? ' on' : '')} aria-pressed={i === img} aria-label={`View image ${i + 1} of ${imgs.length}`} onClick={() => setImg(i)}>
@@ -60,7 +61,7 @@ export default function GlassesInstrument() {
             {/* Codex finding 4 (see PanelsInstrument): the product must appear
                 in the first phone viewport - shape/appearance is the core
                 decision input for glasses. Mobile-only, decorative. */}
-            <div className="jv-buy-media" aria-hidden="true"><img src={imgs[img]} alt="" /></div>
+            <div className="jv-buy-media" aria-hidden="true"><img {...imgProps(imgs[img], '(max-width: 720px) 44vw, 320px')} alt="" /></div>
             <p className="jv-fit"><span>Best for</span> reading screens after dark without losing sleep.</p>
             <BuyButton label="Add to cart" price={GLASSES.price_eur} id="cytosleep" name="CytoSleep glasses" />
             <ul className="jv-trust">

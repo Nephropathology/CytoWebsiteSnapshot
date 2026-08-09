@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { imgProps } from '../imgset.js';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import { Accordion, AccordionItem, TextInput, TextArea, Button } from '@carbon/react';
 import { ArrowRight } from '@carbon/icons-react';
@@ -226,7 +227,7 @@ function Section({ s }) {
           {s.heading && <h2>{s.heading}</h2>}
           <div className="cp-manual-row">
             <div className="cp-manual-cover">
-              <img src={asUrl(s.cover)} alt={s.coverAlt || (s.heading ? s.heading + ' manual cover' : 'Manual cover')} loading="lazy" onError={hideOnError('.cp-manual-cover')} />
+              <img {...imgProps(asUrl(s.cover), '(max-width: 720px) 45vw, 280px')} alt={s.coverAlt || (s.heading ? s.heading + ' manual cover' : 'Manual cover')} loading="lazy" onError={hideOnError('.cp-manual-cover')} />
             </div>
             <ul className="cp-manual-links">
               {(s.items || []).map((it, i) => (
@@ -258,7 +259,7 @@ function Figure({ img, variant }) {
   if (!img) return null;
   return (
     <figure className={'cp-figure' + (variant ? ' cp-figure--' + variant : '')}>
-      <div className="cp-frame"><img src={asUrl(img.src)} alt={img.alt || ''} loading="lazy" onError={hideOnError('.cp-figure')} /></div>
+      <div className="cp-frame"><img {...imgProps(asUrl(img.src), '(max-width: 720px) 92vw, 720px')} alt={img.alt || ''} loading="lazy" onError={hideOnError('.cp-figure')} /></div>
       {img.alt && <figcaption className="cp-figcap">{img.alt}</figcaption>}
     </figure>
   );
@@ -470,7 +471,7 @@ function EditorialPage({ d, slug }) {
               const img = (r.images || [])[0];
               return (
                 <RouterLink key={r.slug} className="cp-rel-card" to={'/science/' + r.slug}>
-                  {img && <span className="cp-rel-media"><img src={asUrl(img.src)} alt={img.alt || ''} loading="lazy" onError={hideOnError('.cp-rel-media')} /></span>}
+                  {img && <span className="cp-rel-media"><img {...imgProps(asUrl(img.src), '(max-width: 720px) 30vw, 220px')} alt={img.alt || ''} loading="lazy" onError={hideOnError('.cp-rel-media')} /></span>}
                   <span className="cp-rel-body">
                     <span className="cp-rel-kind">{r.kind === 'interview' ? 'Interview' : 'Article'}</span>
                     <h3>{r.title}</h3>
@@ -528,7 +529,7 @@ export default function ContentPage({ slug: fixedSlug }) {
           About - the page opens typographically (title + the kytos line). */}
       {hero && d.kind !== 'faq' && slug !== 'about' && (
         <section className="section no-rule cp-heromedia"><div className="wrap">
-          <figure className="cp-frame"><img src={asUrl(hero.src)} alt={hero.alt || ''} loading="lazy" /></figure>
+          <figure className="cp-frame"><img {...imgProps(asUrl(hero.src), '(max-width: 720px) 92vw, 860px')} alt={hero.alt || ''} loading="lazy" /></figure>
         </div></section>
       )}
       {slug === 'about' && (

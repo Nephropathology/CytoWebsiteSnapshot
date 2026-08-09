@@ -1,4 +1,5 @@
 import React from 'react';
+import { imgProps } from '../imgset.js';
 import { Link as RouterLink } from 'react-router-dom';
 import { ArrowRight } from '@carbon/icons-react';
 import CountUp from '../components/CountUp.jsx';
@@ -33,7 +34,7 @@ function Card({ d }) {
   const to = '/science/' + d.slug;
   return (
     <RouterLink className="hub-card" to={to}>
-      {src && <span className="hub-card-media"><img src={src} alt={(img && img.alt) || ''} loading="lazy" /></span>}
+      {src && <span className="hub-card-media"><img {...imgProps(src, '(max-width: 720px) 92vw, 480px')} alt={(img && img.alt) || ''} loading="lazy" /></span>}
       <span className="hub-card-body">
         <span className="tag">{d.kind === 'interview' ? 'Interview' : 'Article'}</span>
         <h3>{d.title}</h3>

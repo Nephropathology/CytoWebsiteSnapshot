@@ -1,4 +1,5 @@
 import React from 'react';
+import { imgProps } from '../imgset.js';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { Button, ClickableTile, Accordion, AccordionItem } from '@carbon/react';
 import { ArrowRight } from '@carbon/icons-react';
@@ -145,7 +146,7 @@ export default function Home() {
           <Reveal className="read-grid" style={{ marginTop: sp('07') }}>
             {INTERVIEWS.map((v) => (
               <RouterLink key={v.name} to={v.to} className="read-card read-card--face">
-                {v.img && <span className="read-face"><img src={v.img} alt={v.name} loading="lazy" /></span>}
+                {v.img && <span className="read-face"><img {...imgProps(v.img, '56px')} alt={v.name} loading="lazy" /></span>}
                 <span className="read-k">Interview</span>
                 <h3>{v.name}</h3>
                 <p>{v.note}</p>
