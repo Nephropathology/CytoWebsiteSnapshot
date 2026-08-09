@@ -13,7 +13,7 @@ import re
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PORT = 8155
+PORT = 8255  # snapshot copy: 8155 is owned by the web worker's server on the OLD folder
 STATE_DIR = os.path.join(ROOT, 'variant-state')
 NAME_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,63}$')
 

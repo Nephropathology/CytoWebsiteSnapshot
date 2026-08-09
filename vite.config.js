@@ -13,12 +13,17 @@ import { fileURLToPath } from 'node:url';
 // <video>, so the HMR dev server renders identically to the built site. `vite build`
 // output is untouched (apply: 'serve').
 const CONFIG_DIR = fileURLToPath(new URL('.', import.meta.url));
-const PROJECT_ROOT = path.resolve(CONFIG_DIR, '..');
+// SNAPSHOT copy: this folder IS the project root (media was copied into public/,
+// variant-state/ sits at this root) - the original resolved one level up.
+const PROJECT_ROOT = path.resolve(CONFIG_DIR, '.');
 const PUBLIC_DIR = path.join(CONFIG_DIR, 'public');
 const MIME = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm',
   '.avif': 'image/avif', '.pdf': 'application/pdf',
+  // SNAPSHOT copy: the app boot-fetches /variant-state/*.json which lives at this
+  // folder's root, outside public/ - let the dev middleware serve it too.
+  '.json': 'application/json',
 };
 
 function serveRootAssets() {

@@ -40,7 +40,9 @@ export const FILE_OF = {
    review-workflow chrome (dies with the lab at variant lock). Allowed only on
    localhost / RFC1918 LAN / tailnet hosts; anywhere else saves are inert. */
 const REVIEW_HOST = /^(localhost|127\.|192\.168\.|10\.|100\.|172\.(1[6-9]|2\d|3[01])\.)/.test(window.location.hostname);
-const saveBase = () => (REVIEW_HOST ? `${window.location.protocol}//${window.location.hostname}:8155` : null);
+/* SNAPSHOT copy: 8155 is the web worker's server on the OLD folder; saves must
+   land in THIS folder's variant-state/, which serve_lan.py here owns on 8255. */
+const saveBase = () => (REVIEW_HOST ? `${window.location.protocol}//${window.location.hostname}:8255` : null);
 
 export async function saveVariantFile(category, data) {
   const name = FILE_OF[category];

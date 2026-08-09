@@ -16,7 +16,7 @@ from http.server import ThreadingHTTPServer
 
 from serve_lan import ROOT, RangeHandler
 
-PORT = 8146
+PORT = 8246  # snapshot copy: 8146 is owned by the web worker's probe server on the OLD folder
 
 
 class ProbeServer(ThreadingHTTPServer):
