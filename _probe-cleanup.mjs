@@ -1,0 +1,18 @@
+﻿import puppeteer from "puppeteer";
+const b = await puppeteer.launch({ headless: "new", args: ["--no-sandbox","--enable-unsafe-swiftshader"] });
+const pg = await b.newPage();
+await pg.setViewport({ width: 1440, height: 900 });
+await pg.setRequestInterception(true);
+pg.on("request", (r) => { if (r.url().includes("ipapi.co")) r.abort(); else r.continue(); });
+const errs = [];
+pg.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0,120)); });
+pg.on("pageerror", (e) => errs.push("PAGEERR " + String(e.message).slice(0,120)));
+await pg.goto("http://localhost:5174/", { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 1200));
+await pg.evaluate(() => { [...document.querySelectorAll(".dnc-seg")].find((x) => x.textContent.includes("Day"))?.click(); });
+await new Promise((r) => setTimeout(r, 900));
+await pg.evaluate(() => { [...document.querySelectorAll(".dnc-seg")].find((x) => x.textContent.includes("Night"))?.click(); });
+await new Promise((r) => setTimeout(r, 1400));
+const rest = await pg.evaluate(() => [...document.querySelectorAll("div[aria-hidden=\"true\"]")].some((d) => d.style.zIndex === "9000"));
+console.log("overlay at rest after full play:", rest, "| console errors:", errs.length ? errs.join(" || ") : "none");
+await b.close();

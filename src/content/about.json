@@ -1,0 +1,98 @@
+﻿{
+    "slug":  "about",
+    "kind":  "company",
+    "title":  "About Us",
+    "eyebrow":  "Company",
+    "intro":  "",
+    "sections":  [
+                     {
+                         "type":  "prose",
+                         "heading":  "Our Mission",
+                         "paras":  [
+                                       "At CytoLED we\u0027re committed to accurate scientific information on red light therapy, even when it\u0027s not pretty. We commit to providing accurate and reliable measurements on our devices, and delivering quality writeups on the use of red light therapy for various indications. Unfortunately, misleading measurements with inaccurate equipment, outright lies about power consumption, irradiance or total light output have been the norm rather than the exception, we hope to break that trend."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "How did we get started?",
+                         "paras":  [
+                                       "Seeing a serious lack of affordable consumer options on the market nearly a decade ago, we had our own devices custom manufactured. Our growing interest in refining and understanding these devices eventually led us to designing our own devices and founding CytoLED."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Where are we located?",
+                         "paras":  [
+                                       "We are headquartered in the Netherlands but operating as a mix of full-time workers and freelancers all over the world. Design, production, testing, storage, shipping, all of it occurs at different locations."
+                                   ]
+                     },
+                     {
+                         "type":  "steps",
+                         "heading":  "",
+                         "items":  [
+                                       {
+                                           "t":  "Scientific Integrity",
+                                           "d":  "We\u0027re committed to providing precise measurements of our devices"
+                                       },
+                                       {
+                                           "t":  "Red light therapy education",
+                                           "d":  "We\u0027re committed to providing factually accurate information and education on red light therapy"
+                                       },
+                                       {
+                                           "t":  "Commitment to innovation",
+                                           "d":  "We\u0027re always looking at novel ways of improving our products and red light therapy itself"
+                                       }
+                                   ]
+                     },
+                     {
+                         "type":  "links",
+                         "heading":  "",
+                         "items":  [
+                                       {
+                                           "label":  "Shop devices",
+                                           "href":  "/collections/products"
+                                       },
+                                       {
+                                           "label":  "Read articles",
+                                           "href":  "/pages/articles-interviews"
+                                       }
+                                   ]
+                     }
+                 ],
+    "images":  [
+                   {
+                       "src":  "PicsAndVidsOfPeople/TMinus_Promotional_Shoot/tminus-e0cfcf/IMG_5196.web.jpg",
+                       "alt":  "A man in a calm red light session, eyes closed, bathed in warm light",
+                       "placement":  "hero"
+                   },
+                   {
+                       "src":  "PicsAndVidsOfPeople/TMinus_Promotional_Shoot/tminus-e0cfcf/IMG_5220.web.jpg",
+                       "alt":  "Man reclining on a grey sofa with a CytoLED red light panel on the table in front of him",
+                       "placement":  "inline"
+                   },
+                   {
+                       "src":  "DownloadedImagesFromCurrentSite\\CytoSleepGlasses\\originals\\pf-d45c72b9--WillJCircle2.png",
+                       "alt":  "Founder portrait: man in a black t-shirt and glasses standing on a city street (likely Will Jr)",
+                       "placement":  "inline"
+                   }
+               ],
+    "flags":  {
+                  "emdash_normalized":  0,
+                  "stripped":  [
+                                   "site nav/header (Products, Articles + Interviews, Affiliates, Manuals, FAQ, About, Contact, language/account/cart)",
+                                   "newsletter signup block (Stay In Touch!)",
+                                   "footer links (Products, Shipping, Returns, Terms And Conditions, Privacy Policy)",
+                                   "social media links (Facebook, Instagram)",
+                                   "currency selector",
+                                   "copyright line and site-wide medical/FDA disclaimer boilerplate",
+                                   "payment methods strip"
+                               ],
+                  "gaps":  [
+                               "Page has no standalone lead/intro paragraph in the scrape; first content is the \u0027Our Mission\u0027 section, so intro is empty",
+                               "The three commitment cards and the CTA button pair have no section heading in the scrape; headings left empty rather than invented",
+                               "The three commitment blurbs end without terminal punctuation in the scrape and may be card teasers; captured verbatim as-is",
+                               "No stale promos/discount codes were present in this scrape, so none stripped",
+                               "Founder portrait image (WillJCircle2) is classified quality \u0027soft\u0027 (low-res) in the asset inventory; included because it is the only founder imagery available for a company page"
+                           ]
+              }
+}

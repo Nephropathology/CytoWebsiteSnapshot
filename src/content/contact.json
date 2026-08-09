@@ -1,0 +1,63 @@
+{
+  "slug": "contact",
+  "kind": "company",
+  "title": "Contact",
+  "eyebrow": "Company",
+  "intro": "",
+  "sections": [
+    {
+      "type": "form",
+      "heading": "Contact form",
+      "items": [
+        {
+          "t": "Name",
+          "d": "text"
+        },
+        {
+          "t": "Email",
+          "d": "email"
+        },
+        {
+          "t": "Phone number",
+          "d": "tel"
+        },
+        {
+          "t": "Comment",
+          "d": "textarea"
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "heading": "Social Media Links",
+      "items": [
+        {
+          "label": "Facebook",
+          "href": "https://www.facebook.com/CytoLEDmedia/"
+        },
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/cytoledmedia/"
+        }
+      ]
+    }
+  ],
+  "images": [],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "header navigation and language selector",
+      "account/cart utility links",
+      "footer navigation (Products, Shipping, Returns, Terms And Conditions, Privacy Policy)",
+      "currency selector and payment methods list",
+      "copyright line",
+      "site-wide footer legal disclaimer (not a policy page)"
+    ],
+    "gaps": [
+      "The page's entire main content is a Shopify contact form; it has no prose, intro copy, or headings beyond the 'Contact' title",
+      "Form field labels (Name, Email, Phone number, Comment) and the Submit button are JS-rendered and were not captured by static fetch; the scrape lists them as the standard CytoLED/Shopify contact form fields for parity, so they are reconstructed, not verbatim-captured",
+      "No email address, phone number, or physical address is displayed inline on the page; per the scrape, contact is handled entirely through the form and the social links in the footer (which is why the footer social links are retained here as a section)"
+    ],
+    "imagery_fix_2026_07_11": "was: night-stars-hero-4k.jpg, day-dawn-4k.jpg"
+  }
+}

@@ -1,0 +1,32 @@
+/* CircadianTwilightLadder lab mechanic (co-located). Square, 1px, no radius,
+   no transitions (pure function of progress; easing would smear the scrub).
+   The scene paints its own sky/ground palette; only the frame line rides the
+   page theme.
+
+   Sizing (Codex deep-responsive audit 2026-07-21, finding 1, root-caused
+   further here): inside the centered pmech grid, percentage sizes on the
+   item do not resolve - the drawing's other dimension TRANSFERRED through
+   aspect-ratio instead, clipping the right half on phone (765px into a
+   309px column) and the chip/footer vertically on desktop. The ladder is
+   now WIDTH-DRIVEN at every size with an explicit desktop cap chosen so the
+   wide drawing (1000x640) lands at the frame's design height (~34rem tall
+   at 53rem wide); its frame releases the fixed height (see index.scss).
+   The aspect-ratio itself is an inline style from the component (wide
+   1000/640 or compact 620/720). */
+
+.ctladder {
+  border: 1px solid var(--frame);
+  block-size: auto;
+  inline-size: min(100%, 53rem);
+  margin-inline: auto;
+}
+
+.ctladder--compact {
+  inline-size: 100%;
+}
+
+.ctladder-svg {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+}

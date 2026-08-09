@@ -1,0 +1,30 @@
+/* CoherenceMoireLock lab mechanic (co-located). Square, 1px lines only, no
+   radius, no transitions (pure function of progress). Grating A rides the
+   theme text-dim token so the mechanic stays legible in day and night; the
+   annealing grating B is brand orange in both themes. */
+
+.cmlock {
+  border: 1px solid var(--frame);
+  aspect-ratio: 1000 / 420;
+  block-size: 100%;
+  margin-inline: auto;
+  max-inline-size: 100%;
+}
+
+.cmlock-svg {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+}
+
+.cmlock-a {
+  fill: none;
+  stroke: var(--txt-dim);
+  stroke-width: 1px;
+}
+
+.cmlock-b {
+  fill: none;
+  stroke: #ff6a2c;
+  stroke-width: 1px;
+}

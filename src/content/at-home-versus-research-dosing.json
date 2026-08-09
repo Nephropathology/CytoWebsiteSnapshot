@@ -1,0 +1,120 @@
+﻿{
+    "slug":  "at-home-versus-research-dosing",
+    "kind":  "article",
+    "title":  "At-Home versus Research Dosing",
+    "eyebrow":  "Article",
+    "intro":  "",
+    "sections":  [
+                     {
+                         "type":  "prose",
+                         "heading":  "Takeaways/Highlights",
+                         "paras":  [
+                                       "Subjective markers of optimal dosing probably hold some relevance.",
+                                       "Based on subjective markers, somewhat exceeding the doses seen in much of the research appears to be appropriate.",
+                                       "Reflection off the skin when using devices at a distance reduces the amount of light absorbed, increasing the amount needed.",
+                                       "Using LEDs instead of lasers, which have a wider beam angle, may increase the amount of light needed."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Glossary",
+                         "paras":  [
+                                       "Photobiomodulation (PBM)/LLLT/LEDT: Some of the terms often used in research for red light therapy. LLLT stands for low level laser therapy, or low level light therapy. LEDT stands for Light-Emitting Diode Therapy."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Total Doses in Research",
+                         "paras":  [
+                                       "Research doses in red light therapy are surprisingly low compared to natural sunlight exposure. A 2013 review notes that \"LED light has wider bandwidth, is not coherent, and is more divergent than laser light, resulting in more reflection and less transmission through skin.\""
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Michael Hamblin Interview",
+                         "paras":  [
+                                       "On subjective satiety as a dosing metric: Different individuals have varying susceptibility to light. A feeling of satiety may indicate relatively lower dose needs, though \"it will be difficult to be objective.\"",
+                                       "On higher doses across larger areas: \"The most important measure of dose is total Joules spread over a large area (hundreds or thousands of sq cm).\" One hour of midday sunbathing equals approximately 1 million joules of optical energy.",
+                                       "On whole-body LED treatments: Large LED panels effectively deliver photobiomodulation. \"Light is cheap so you can afford to throw a lot of it away.\" For full-body use, total optical power should be a few hundred watts."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Vladimir Heiskanen Interview",
+                         "paras":  [
+                                       "Typical research power densities: Most LED studies use power densities between 10-50 mW/cm², with average session duration around 10 minutes.",
+                                       "On higher doses for deeper tissue penetration: In humans, skin and underlying tissues absorb very high percentages of light, creating \"rationale for considering much higher doses to reach deeper tissues.\"",
+                                       "On subjective satiety: \"Subjective feelings could be used as a guideline, but it is not known in which manner the subjective feelings reflect a true physiological response.\"",
+                                       "Full-body dosing suggestion: A Chinese basketball study applied 30 J/cm² total energy density for whole-body irradiation, achievable through a 10-minute session at 50 mW/cm² or 20-minute session at 25 mW/cm²."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Skin Reflection and Air",
+                         "paras":  [
+                                       "Most research applies LED panels directly against skin. CytoLED recommends positioning at distance (around 50cm for their 30-degree beam angle models) for even light distribution. At distance, more light reflects off skin and travels through air particles, requiring higher energy output than typical contact research setups."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Beam Angle",
+                         "paras":  [
+                                       "Lasers maintain narrow beam angles (near 0 degrees) and preserve irradiance at distance. LEDs have natural 180-degree beam angles, narrowed through reflectors and lenses. \"A laser can hit the skin in a straight, perpendicular way, a divergent LED beam won\u0027t,\" though this may have minimal practical relevance for large body areas."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Conclusions",
+                         "paras":  [
+                                       "When taken together, all these pieces of information suggest:",
+                                       "When irradiating particular areas, it\u0027s a good idea to stay on the higher end of the research-doses, using our lights for 10-20 minutes achieves this, but watching for the response and experimenting oneself with what\u0027s ideal is also recommended, as there is variance between individuals.",
+                                       "When irradiating the entire body, or half of the body, we want a large amount of total light energy, and the subjective sense of \u0027satiety\u0027 is likely to be the best available guideline when doing this at home."
+                                   ]
+                     },
+                     {
+                         "type":  "links",
+                         "heading":  "References",
+                         "items":  [
+                                       {
+                                           "label":  "Borsa et al. \"Does phototherapy enhance skeletal muscle contractile function and postexercise recovery? A systematic review.\" J Athl Train, 2013.",
+                                           "href":  "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3554033/"
+                                       },
+                                       {
+                                           "label":  "Zhao et al. \"Red Light and the Sleep Quality and Endurance Performance of Chinese Female Basketball Players.\" J Athl Train, 2012.",
+                                           "href":  "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3499892/"
+                                       }
+                                   ]
+                     }
+                 ],
+    "images":  [
+                   {
+                       "src":  "PicsAndVidsOfPeople/TMinus_Promotional_Shoot/tminus-e0cfcf/IMG_5304.web.jpg",
+                       "alt":  "A CytoLED One on a sunlit outdoor wooden table",
+                       "placement":  "hero"
+                   },
+                   {
+                       "src":  "DownloadedImagesFromCurrentSite/ArticlesAndInterviews/originals/pf-6fdfc0df--vladhed.web.jpg",
+                       "alt":  "Vladimir Heiskanen, the red light therapy research compiler interviewed in this article",
+                       "placement":  "inline"
+                   }
+               ],
+    "flags":  {
+                  "emdash_normalized":  0,
+                  "stripped":  [
+                                   "site nav/header",
+                                   "footer social links (Facebook, Instagram)",
+                                   "footer FDA/legal disclaimer + copyright",
+                                   "Shop Devices / More Articles CTAs",
+                                   "engagement CTA (info@cytoled.com + social)",
+                                   "site navigation + shipping/returns/terms/privacy links",
+                                   "no stale promos or discount codes were present"
+                               ],
+                  "gaps":  [
+                               "Page has no standalone lead/intro paragraph; it opens directly with a Takeaways/Highlights box, so intro is left empty.",
+                               "No wavelengths (nm) are stated anywhere in the source.",
+                               "The two source scrapes differ in wording for the Borsa 2013 quote and the Conclusions; used the page-scrape wording for the Borsa quote and the explicitly-verbatim (fuller) Conclusions from the article-notes scrape.",
+                               "Interview sections are CytoLED-authored thematic summaries with embedded quotes, not literal Q\u0026A turns, so they are rendered as prose rather than qa to avoid inventing question text.",
+                               "Michael Hamblin has no photo in the asset inventory; only interviewee Vladimir Heiskanen (vladhed) is available as an inline portrait."
+                           ]
+              }
+}

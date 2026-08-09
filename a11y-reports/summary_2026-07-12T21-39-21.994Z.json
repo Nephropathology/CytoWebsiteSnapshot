@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 1,
+        "pass": 1948,
+        "potentialviolation": 56,
+        "potentialrecommendation": 2,
+        "manual": 1,
+        "elements": 50,
+        "elementsViolation": 0,
+        "elementsViolationReview": 49
+    },
+    "startReport": 1783892361994,
+    "endReport": 1783892363628,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "b32b228a-4e53-4fe7-a3b9-8ba673768148",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_5174/_mode_day#/science/at-home-versus-research-dosing",
+            "counts": {
+                "ignored": 0,
+                "elements": 50,
+                "elementsViolation": 0,
+                "elementsViolationReview": 49,
+                "violation": 0,
+                "potentialviolation": 56,
+                "recommendation": 1,
+                "potentialrecommendation": 2,
+                "manual": 1,
+                "pass": 1948
+            }
+        }
+    ]
+}

@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 1,
+        "recommendation": 0,
+        "pass": 1403,
+        "potentialviolation": 45,
+        "potentialrecommendation": 3,
+        "manual": 2,
+        "elements": 46,
+        "elementsViolation": 1,
+        "elementsViolationReview": 46
+    },
+    "startReport": 1783790919304,
+    "endReport": 1783790921007,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "988dcf34-c02e-4164-aba7-34013eaf5fd5",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_night#/science/ray-peat-interview",
+            "counts": {
+                "ignored": 0,
+                "elements": 46,
+                "elementsViolation": 1,
+                "elementsViolationReview": 46,
+                "violation": 1,
+                "potentialviolation": 45,
+                "recommendation": 0,
+                "potentialrecommendation": 3,
+                "manual": 2,
+                "pass": 1403
+            }
+        }
+    ]
+}

@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 1,
+        "pass": 2240,
+        "potentialviolation": 99,
+        "potentialrecommendation": 19,
+        "manual": 2,
+        "elements": 72,
+        "elementsViolation": 0,
+        "elementsViolationReview": 71
+    },
+    "startReport": 1783791341755,
+    "endReport": 1783791343597,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "32bca999-254f-4ad8-bd36-ee2f1689fb89",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_night#/science/resistance-exercise",
+            "counts": {
+                "ignored": 0,
+                "elements": 72,
+                "elementsViolation": 0,
+                "elementsViolationReview": 71,
+                "violation": 0,
+                "potentialviolation": 99,
+                "recommendation": 1,
+                "potentialrecommendation": 19,
+                "manual": 2,
+                "pass": 2240
+            }
+        }
+    ]
+}

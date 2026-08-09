@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CytoLED · Light, tuned to your day</title>
+  <meta name="description" content="Red and near-infrared panels to recover by day. CytoSleep glasses to protect the night. Time-local, measured, honest." />
+  <!-- Maurits pass 2026-07-22, item 23: IBM Plex is SELF-HOSTED via @font-face
+       in index.scss (the Google Fonts link left Plex Serif unloaded - headlines
+       silently rendered Georgia - and never carried Plex Mono 600). -->
+  <script>
+    /* Set the correct day/night theme BEFORE first paint so there is no day->night
+       crossfade flash on load (which briefly puts night text on a light bg). Mirrors
+       circadian.jsx's initial isDay logic (?mode, ?t, saved override, else real time). */
+    (function () {
+      try {
+        var SUNRISE = 6.5, SUNSET = 21.0, KEY = 'cyto-override-v2', TWO_DAYS = 172800000;
+        var q = new URLSearchParams(location.search), FORCED = q.get('mode'), T = q.get('t'), m;
+        if (T && /^\d{1,2}:\d{2}$/.test(T)) { var pp = T.split(':'); m = (+pp[0]) * 60 + (+pp[1]); }
+        else {
+          var ov = null;
+          try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o.m === 'number' && typeof o.ts === 'number' && Date.now() - o.ts <= TWO_DAYS) ov = o.m; } } catch (e) {}
+          if (ov != null) m = ov; else { var d = new Date(); m = d.getHours() * 60 + d.getMinutes(); }
+        }
+        var h = m / 60, isDay = FORCED ? FORCED === 'day' : (h >= SUNRISE && h < SUNSET);
+        var onC = /^#\/[ck](\/|$|\?)/.test(location.hash); /* variants C + K are always dark/night */
+        document.documentElement.setAttribute('data-carbon-theme', (onC || !isDay) ? 'night' : 'white');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

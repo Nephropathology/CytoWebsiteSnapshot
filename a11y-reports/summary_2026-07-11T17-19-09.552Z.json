@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 0,
+        "pass": 1256,
+        "potentialviolation": 36,
+        "potentialrecommendation": 2,
+        "manual": 1,
+        "elements": 34,
+        "elementsViolation": 0,
+        "elementsViolationReview": 34
+    },
+    "startReport": 1783790349552,
+    "endReport": 1783790350865,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "7dd50a2d-7f8a-4c81-a6f0-4e78e0f2a88d",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_day#/science/freddyfairhair-interview",
+            "counts": {
+                "ignored": 0,
+                "elements": 34,
+                "elementsViolation": 0,
+                "elementsViolationReview": 34,
+                "violation": 0,
+                "potentialviolation": 36,
+                "recommendation": 0,
+                "potentialrecommendation": 2,
+                "manual": 1,
+                "pass": 1256
+            }
+        }
+    ]
+}

@@ -1,0 +1,136 @@
+﻿{
+  "slug": "melatonin",
+  "kind": "article",
+  "title": "Filtering the light that keeps you awake.",
+  "eyebrow": "CytoSleep · 280-580nm Broad-Spectrum Lens",
+  "intro": "CytoSleep glasses are lab-tested to block 280-580nm with a virtually flat transmission profile, while passing the 610-630nm range typical of monitors. An optical approach to evening light, beside or instead of a melatonin pill.",
+  "sections": [
+    {
+      "type": "prose",
+      "heading": "Melanopsin links light to circadian timing.",
+      "paras": [
+        "Melanopsin is a photopigment in the human retina. It signals the suprachiasmatic nucleus (the brain's master clock), which then shapes the release of hormones, including melatonin and cortisol.",
+        "Peak activation occurs near 480nm and decline begins above 550nm. Small percentages still matter over hours of cumulative exposure, especially when bright indoor light and screens continue late into the evening."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "How the light signal travels",
+      "items": [
+        {
+          "t": "Retina",
+          "d": "Melanopsin senses daylight wavelengths. Intrinsically photosensitive ganglion cells respond strongest to blue and green light, sending the daytime signal upstream."
+        },
+        {
+          "t": "Brain clock",
+          "d": "The signal reaches the SCN. The suprachiasmatic nucleus reads the light pattern as a cue for time of day, and adjusts downstream rhythms to match."
+        },
+        {
+          "t": "Hormones",
+          "d": "Melatonin and cortisol shift. Onset and amplitude of these hormones move with the light signal, which is why evening exposure can delay the start of natural melatonin release."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Where most blue-blocking stops. CytoSleep keeps going.",
+      "paras": [
+        "Standard blue-blockers typically extend to about 540nm. CytoSleep extends the cutoff further, holding a virtually flat transmission profile all the way up to 580nm. That covers the green and yellow-green range where melanopsin is still meaningfully sensitive.",
+        "Screens still look red and amber rather than washed-out, but the wavelengths that most strongly tell your brain \"it's daytime\" are removed.",
+        "Peak near 480nm. Sensitivity remains meaningful across the blue and green range."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Measured under the same desk light.",
+      "paras": [
+        "Spectrometer readings of the baseline desk light, a typical competitor lens, and CytoSleep, plotted across the same 380-780nm window so the lens behavior reads at a glance."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Validated lens performance",
+      "items": [
+        {
+          "t": "Reference",
+          "d": "Baseline desk light, no glasses. Visible energy across blue, green, yellow, red."
+        },
+        {
+          "t": "Typical competitor",
+          "d": "A standard blue-blocking lens. Substantial transmission remains in the green & yellow-green band."
+        },
+        {
+          "t": "CytoSleep",
+          "d": "Broad-spectrum blocking through 580nm. High transmission preserved in the 610-630nm range."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Pill or filter.",
+      "paras": [
+        "This isn't a dismissal of melatonin. It separates an external hormone approach from an optical filtering approach for bright evenings and late screens."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Two approaches, one outcome",
+      "items": [
+        {
+          "t": "Melatonin pill",
+          "d": "Mechanism: Adds melatonin from outside the body. Best fit: Jet lag, shift work, or specific clinical guidance. Tradeoffs: Dose timing, product variability, and possible morning heaviness."
+        },
+        {
+          "t": "CytoSleep glasses",
+          "d": "Mechanism: Filters the wavelengths measured to activate melanopsin during evening exposure. Best fit: The final 1-3 hours before bed, around screens and bright rooms. Tradeoffs: Adherence is sometimes challenging, but very much worth it."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "The lens itself",
+      "paras": [
+        "The glasses built for this job, with the measured transmission data behind them, live on the CytoSleep page."
+      ]
+    },
+    {
+      "type": "links",
+      "heading": "",
+      "items": [
+        {
+          "label": "See the CytoSleep glasses and the measured data",
+          "href": "#/glasses"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "src":  "PicsAndVidsOfPeople/PNGCroppedAndResized/_DSC3841.web.jpg",
+      "alt": "Profile of a man wearing CytoSleep glasses in warm evening light",
+      "placement": "hero"
+    },
+    {
+      "src":  "DownloadedImagesFromCurrentSite/CollectionsPage/originals/DSC3856-2.web.jpg",
+      "alt": "Man reading a book at dusk wearing deep-red CytoSleep glasses under warm lamp light",
+      "placement": "inline"
+    }
+  ],
+  "flags": {
+    "emdash_normalized": 1,
+    "stripped": [
+      "nav/header links",
+      "footer navigation",
+      "currency selector",
+      "payment method icons",
+      "site-wide medical/legal disclaimer",
+      "hyperlinks summary table"
+    ],
+    "gaps": [
+      "interactive melanopsin relative-sensitivity chart (log-scale axis labels and annotations: Peak 480nm, still meaningful at 550nm) not reproduced as data",
+      "spectrometer lens-performance comparison chart across 380-780nm not reproduced as data",
+      "hero decorative caption 'Evening · 21:42 · Indoor' omitted",
+      "'See lens data' (#data) on-page anchor omitted as internal chrome"
+    ]
+  }
+}

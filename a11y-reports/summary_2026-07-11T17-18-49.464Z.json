@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 1,
+        "recommendation": 0,
+        "pass": 2273,
+        "potentialviolation": 43,
+        "potentialrecommendation": 2,
+        "manual": 2,
+        "elements": 43,
+        "elementsViolation": 1,
+        "elementsViolationReview": 43
+    },
+    "startReport": 1783790329464,
+    "endReport": 1783790331416,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "a65e2235-d032-4bf6-b054-7e45020aa66b",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_night#/science/melatonin",
+            "counts": {
+                "ignored": 0,
+                "elements": 43,
+                "elementsViolation": 1,
+                "elementsViolationReview": 43,
+                "violation": 1,
+                "potentialviolation": 43,
+                "recommendation": 0,
+                "potentialrecommendation": 2,
+                "manual": 2,
+                "pass": 2273
+            }
+        }
+    ]
+}

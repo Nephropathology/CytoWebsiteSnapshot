@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 1,
+        "pass": 977,
+        "potentialviolation": 34,
+        "potentialrecommendation": 1,
+        "manual": 1,
+        "elements": 34,
+        "elementsViolation": 0,
+        "elementsViolationReview": 33
+    },
+    "startReport": 1783451571935,
+    "endReport": 1783451573213,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "ff25f5f1-1ddf-42b8-8117-d966b73a18dd",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/overnight-builds-2026-07-07/v1-portal-instrument/dist/index.html_mode_day#/science/vladimir-heiskanen-interview",
+            "counts": {
+                "ignored": 0,
+                "elements": 34,
+                "elementsViolation": 0,
+                "elementsViolationReview": 33,
+                "violation": 0,
+                "potentialviolation": 34,
+                "recommendation": 1,
+                "potentialrecommendation": 1,
+                "manual": 1,
+                "pass": 977
+            }
+        }
+    ]
+}

@@ -1,0 +1,190 @@
+/* DoseAccumulator lab mechanic. Square, 1px lines, Carbon spacing vars,
+   brand hues only via the theme custom properties (relit by data-carbon-theme).
+   No animation or transition here: the Lab scrub owns time. */
+
+.doseacc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  font-family: var(--sans);
+  gap: var(--cds-spacing-07);
+  inline-size: 100%;
+}
+
+.doseacc-meter {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  block-size: 18rem;
+  gap: var(--cds-spacing-03);
+}
+
+/* J/cm2 graduations, right-aligned against the column */
+.doseacc-scale {
+  position: relative;
+  inline-size: 1.75rem;
+}
+
+.doseacc-scale span {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  inset-inline-end: 0;
+  transform: translateY(50%);
+}
+
+/* THE column: one square vessel, filling bottom-up with the session */
+.doseacc-col {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--frame);
+  inline-size: 6rem;
+}
+
+.doseacc-fill {
+  position: absolute;
+  background: var(--accent-vivid);
+  inset-block-end: 0;
+  inset-inline: 0;
+}
+
+.doseacc-tick {
+  position: absolute;
+  border-block-start: 1px solid var(--frame);
+  inline-size: var(--cds-spacing-03);
+  inset-inline-start: 0;
+}
+
+/* the 30 J/cm2 whole-body study-dose reference line */
+.doseacc-ref {
+  position: absolute;
+  border-block-start: 1px solid var(--txt-dim);
+  inset-inline: 0;
+}
+
+.doseacc-ref.is-hit {
+  border-block-start-color: var(--accent-vivid);
+}
+
+/* its label lives in a reserved lane right of the column, never clipped */
+.doseacc-reflane {
+  position: relative;
+  inline-size: 7.5rem;
+}
+
+.doseacc-ref-lab {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  inset-inline-start: 0;
+  transform: translateY(50%);
+  white-space: nowrap;
+}
+
+.doseacc-ref-lab.is-hit {
+  color: var(--accent-vivid);
+}
+
+/* readout stack */
+.doseacc-read {
+  flex: 1 1 16rem;
+  align-self: center;
+  min-inline-size: 0;
+}
+
+.doseacc-eyebrow {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doseacc-big {
+  color: var(--accent-vivid);
+  font-family: var(--mono);
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  line-height: 1;
+  margin-block-start: var(--cds-spacing-04);
+}
+
+.doseacc-big em {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-style: normal;
+  margin-inline-start: var(--cds-spacing-03);
+}
+
+/* #27: total delivered energy (dose x estimated area) */
+.doseacc-total {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  margin-block-start: var(--cds-spacing-02);
+}
+
+.doseacc-total em {
+  color: var(--accent-ink);
+  font-style: normal;
+  font-weight: 700;
+  margin-inline-start: var(--cds-spacing-02);
+}
+
+.doseacc-total span {
+  color: var(--txt-dim);
+  font-size: 0.78rem;
+  margin-inline-start: var(--cds-spacing-02);
+}
+
+.doseacc-time {
+  color: var(--txt);
+  font-family: var(--mono);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  margin-block-start: var(--cds-spacing-03);
+}
+
+.doseacc-time span {
+  color: var(--txt-dim);
+  font-size: 0.875rem;
+}
+
+/* one row per real wavelength-selector setting, measured mW/cm2 -> J/cm2 */
+.doseacc-rows {
+  display: grid;
+  border-block-start: 1px solid var(--line);
+  gap: var(--cds-spacing-02) var(--cds-spacing-05);
+  grid-template-columns: minmax(8rem, auto) auto auto;
+  margin-block-start: var(--cds-spacing-05);
+  max-inline-size: 30rem;
+  padding-block-start: var(--cds-spacing-04);
+}
+
+.doseacc-lab {
+  color: var(--txt);
+  font-size: 0.875rem;
+}
+
+.doseacc-val {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.doseacc-j {
+  color: var(--txt);
+}
+
+.doseacc-src {
+  color: var(--txt-dim);
+  font-size: 0.75rem;
+  margin-block-start: var(--cds-spacing-04);
+  max-inline-size: 30rem;
+}

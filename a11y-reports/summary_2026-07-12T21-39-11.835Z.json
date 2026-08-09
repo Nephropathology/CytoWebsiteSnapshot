@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 1,
+        "pass": 7956,
+        "potentialviolation": 350,
+        "potentialrecommendation": 293,
+        "manual": 1,
+        "elements": 352,
+        "elementsViolation": 0,
+        "elementsViolationReview": 349
+    },
+    "startReport": 1783892351835,
+    "endReport": 1783892359962,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "5d8ccf8b-c592-4f1a-869a-2396b53d7054",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_5174/_mode_day#/science/what-is-red-light-therapy",
+            "counts": {
+                "ignored": 0,
+                "elements": 352,
+                "elementsViolation": 0,
+                "elementsViolationReview": 349,
+                "violation": 0,
+                "potentialviolation": 350,
+                "recommendation": 1,
+                "potentialrecommendation": 293,
+                "manual": 1,
+                "pass": 7956
+            }
+        }
+    ]
+}

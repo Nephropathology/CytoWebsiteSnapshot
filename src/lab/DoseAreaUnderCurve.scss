@@ -1,0 +1,167 @@
+/* DoseAreaUnderCurve lab mechanic. Square, 1px lines, zero radius, Carbon spacing
+   vars, brand hues via theme tokens only (relit by data-carbon-theme). No
+   animation or transition: the Lab scrub owns time; pure function of progress. */
+
+.dauc {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  font-family: var(--sans);
+  gap: var(--cds-spacing-04);
+  inline-size: 100%;
+  min-block-size: 15rem;
+}
+
+.dauc-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  gap: var(--cds-spacing-02) var(--cds-spacing-05);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dauc-cap-name {
+  color: var(--txt);
+}
+
+.dauc-plot {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.dauc-svg {
+  position: absolute;
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  inset: 0;
+}
+
+/* the real 10-50 mW/cm2 research power-density band */
+.dauc-band {
+  fill: var(--accent);
+  opacity: 0.08;
+}
+
+.dauc-bandline {
+  stroke: var(--frame);
+  stroke-dasharray: 2 4;
+  stroke-width: 1px;
+}
+
+.dauc-axis {
+  stroke: var(--frame);
+  stroke-width: 1px;
+}
+
+/* faint whole-session profile (illustrative shape) */
+.dauc-curve {
+  fill: none;
+  stroke: var(--txt-dim);
+  stroke-width: 1px;
+}
+
+/* Riemann columns: filled area + crisp 1px quantization edge */
+.dauc-col {
+  fill: var(--accent);
+  opacity: 0.32;
+}
+
+.dauc-coledge {
+  fill: none;
+  stroke: var(--accent-vivid);
+  stroke-width: 1px;
+}
+
+.dauc-sweep {
+  stroke: var(--txt);
+  stroke-width: 1px;
+}
+
+.dauc-dot {
+  position: absolute;
+  border: 1px solid var(--txt);
+  background: var(--accent-vivid);
+  block-size: 0.5rem;
+  inline-size: 0.5rem;
+  transform: translate(-50%, -50%);
+}
+
+.dauc-ylab {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+}
+
+.dauc-yunit {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  inset-block-start: 8%;
+  inset-inline-start: 0;
+}
+
+.dauc-xlab {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  inset-block-start: 87%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.dauc-xlab-end {
+  transform: translateX(-100%);
+}
+
+.dauc-readout {
+  position: absolute;
+  display: grid;
+  align-items: baseline;
+  padding: var(--cds-spacing-03) var(--cds-spacing-04);
+  border: 1px solid var(--frame);
+  background: var(--surface);
+  gap: var(--cds-spacing-01) var(--cds-spacing-05);
+  grid-template-columns: auto auto;
+  inset-block-start: 4%;
+  inset-inline-end: 6%;
+}
+
+.dauc-ro-k {
+  align-self: center;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dauc-ro-v {
+  color: var(--txt);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.dauc-ro-v span {
+  color: var(--txt-dim);
+  font-size: 0.6875rem;
+}
+
+.dauc-ro-acc {
+  color: var(--accent-vivid);
+  font-size: 1.125rem;
+}

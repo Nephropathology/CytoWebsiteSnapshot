@@ -1,0 +1,111 @@
+{
+  "slug": "shipping",
+  "kind": "policy",
+  "title": "Shipping",
+  "eyebrow": "Policy",
+  "intro": "Up-to-date shipping information",
+  "sections": [
+    {
+      "type": "prose",
+      "heading": "When will my order ship?",
+      "paras": [
+        "Last updated: April 2nd 2026"
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Current Processing Times",
+      "items": [
+        {
+          "t": "CytoSleep Glasses",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED Zero",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED One",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED One Plus",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED Duplex",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED Triplex",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED Pentaplex",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED Small Boot Stand (Duplex/Triplex)",
+          "d": "In stock, expect up to 3 working days processing time"
+        },
+        {
+          "t": "CytoLED Large Boot Stand (Pentaplex)",
+          "d": "In stock, expect up to 3 working days processing time"
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "",
+      "paras": [
+        "Please note that on rare occasion there will be variance outside of our control.",
+        "We ask that you allow up to 3 working days for processing, but when items are in stock, orders often ship sooner, typically even the same day if placed before noon CET."
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "Do you ship to my country?",
+          "a": "Yes, we offer worldwide shipping."
+        },
+        {
+          "q": "How much does shipping cost?",
+          "a": "We currently offer free shipping."
+        },
+        {
+          "q": "How long does shipping take?",
+          "a": "Shipping duration depends on the country of destination. Within mainland Europe, most orders are received within 2-4 working days after shipping. Outside of Europe, it highly depends on the location."
+        },
+        {
+          "q": "What carriers do you use?",
+          "a": "Most orders are shipped using FedEx, but occasionally other carriers are used depending on circumstances."
+        },
+        {
+          "q": "How will I know when my order has shipped?",
+          "a": "Once your order has shipped, you will receive an email confirmation. This email also includes a tracking link so you can stay up to date on where your package is currently located and when it will arrive."
+        },
+        {
+          "q": "I have another question",
+          "a": "Feel free to send us an email at info@CytoLED.com or fill out our contact form."
+        }
+      ]
+    }
+  ],
+  "images": [],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "Navigation/header menu (Products, Articles + Interviews, Affiliates, Manuals, FAQ, About, Contact, language options, account links)",
+      "Footer links block (Products, Shipping, Returns, Terms And Conditions, Privacy Policy, Facebook, Instagram)",
+      "Site-wide legal disclaimer + copyright line (repeats site-wide; not part of the shipping policy content)",
+      "Standalone line 'Item(s) currently back-ordered.' (empty back-order list label in the scrape with no items listed under it)"
+    ],
+    "gaps": [
+      "The scrape lists no items under the back-ordered label; all nine products are marked in stock as of the April 2nd 2026 update, so the back-order block appears to be an empty template section rather than missing content."
+    ],
+    "imagery_fix_2026_07_11": "was: Glasses1-Downsized.png",
+    "imagery_fix_2026_07_15": "brief 15: hero DROPPED - the 07-11 replacement (glasses-unboxing-poster.jpg) was the same dark mid-motion unbox frame Maurits rejected, and no clean packaged-product shot exists in any on-disk pool (shoot gap, reported in the brief's Worker status)"
+  }
+}

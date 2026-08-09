@@ -1,0 +1,123 @@
+{
+  "slug": "ray-peat-interview",
+  "kind": "interview",
+  "title": "Ray Peat",
+  "eyebrow": "Interview",
+  "intro": "Raymond Peat PhD, better known online as Ray Peat, was a biologist and author whose work focuses on endocrine physiology, with a particular emphasis on achieving and maintaining a high metabolic rate. Ray was one of the few people who spoke about the mitochondrial effects of red and near-infrared radiation decades ago, before a large amount of research became available.",
+  "sections": [
+    {
+      "type": "prose",
+      "heading": "",
+      "paras": [
+        "Biologist and Author"
+      ]
+    },
+    {
+      "type": "qa",
+      "heading": "Interview",
+      "items": [
+        {
+          "q": "Could you tell us a bit about yourself, your background, and your interest in human physiology?",
+          "a": "I got BS and MA degrees, and taught various humanities subjects in the late '50s and early '60s, and operated Blake College in Mexico, a school with a critical attitude rather than a curriculum, before deciding in 1968 to return to the University of Oregon for a PhD (1972) in biology-biochemistry. The nature of light and its interactions with matter have been of continuing interest to me. In my teens I experimented with the effect of different colored lights on plants, and later began investigating the state of electrons in tissues."
+        },
+        {
+          "q": "You were the first person through whom we learned about the effects of red and near-infrared light. How and when did you first learn about the therapeutic effects of light in general, and specifically the effects of red and near-infrared light?",
+          "a": "I met a practitioner of chromotherapy and realized that the opposing effects of red and blue light that I had seen in my experiments had been recognized for a long time. When I moved to cloudy Eugene in 1966, I met several women who developed PMS within a few weeks of moving there to study, and whose symptoms disappeared when they used bright incandescent lights. Knowing about the toxic effects of blue light, I assumed that it contributed to the effect by increasing activity of the adrenergic nervous system."
+        },
+        {
+          "q": "Do you feel that humans have fully adapted to living as far from the equator as many do nowadays?",
+          "a": "I think part of the adaptation involves an increase of stress hormones; that is, the stress is objective, damaging the organism's energy production, and so can probably never really be adapted to."
+        },
+        {
+          "q": "You're known for being a proponent of people watching their physiological state in real time, and using markers such as body temperature to self-assess one's state. How have you found red and near-infrared light therapy to interact with body temperature, and other self-assessment markers?",
+          "a": "I think red light protects mitochondrial oxidative metabolism, and so allows the body to regulate its temperature. I think the main effect of [far-]infrared light is a direct heating action on cells. It's helpful when the environment is cool."
+        },
+        {
+          "q": "What has been your personal experience using red and near-infrared light on yourself?",
+          "a": "I found that full spectrum light was effective for \"winter sickness\". I usually rely on sunlight or incandescent bulbs(130 volt bulbs on 120 volt circult)."
+        },
+        {
+          "q": "What have been your experiences communicating with people who have used such light, perhaps based on your recommendation?",
+          "a": "Prolonged use on head and back have helped with neurodegenerative problems."
+        },
+        {
+          "q": "Are there any therapeutic modalities that you feel augment the effects of the light?",
+          "a": "Consuming carbohydrates."
+        },
+        {
+          "q": "Some recent research indicates that red light can exert at least some of its beneficial effects even when cytochrome c oxidase is absent, what do you think explains this?",
+          "a": "\"Many kinds of stress can cause displaced electrons in other structures that produce continuing inflammation and malfunctioning of immune processes.\""
+        },
+        {
+          "q": "We've spoken to Dr. Michael Hamblin, and he feels that fairly large doses (>100.000 J) of red and near-infrared light can be useful when distributed over a large enough surface area, such as half or all of the body. Anecdotally, we've found such doses to appear very beneficial to ourselves, reducing stress systemically to a notable degree. Do you have any general thoughts on using such large total amounts of light energy?",
+          "a": "Both intensity and larger area produce a quicker result."
+        },
+        {
+          "q": "We feel that using an LED setup is an effective way to administer large amounts of light without much heat accompanying it, do you have any personal experience using a large LED setup?",
+          "a": "In the 1990s I made some large arrays of LEDs on paddles and canvas strips that could be wrapped around the body. The time of day is probably important, to interrupt the stress as soon as possible, for example around dawn."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "",
+      "paras": [
+        "Picture credit: Brad Abrahams and Jeremy Stuart (from On the Back of a Tiger)"
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "",
+      "paras": [
+        "Thanks for answering our questions, Ray! To find out more about Dr. Peat, check out his website."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Updated: 02/11/2022",
+      "paras": [
+        "Yesterday we received the news of Dr. Raymond Peat, better known online as Ray Peat, having passed away on Thanksgiving, a bit over a week ago. It was through his work that we as founders of CytoLED first discovered red light therapy, and got interested in manufacturing large, powerful LED panels before they were readily available on the market. While we don't agree with 100% of his commonly made suggestions or views, Peat has personally helped us significantly almost a decade ago by helping bring our attention to self-monitoring of various aspects of the physiological state as feedback regarding our current health protocol and adapting to that feedback. Properties such as temperature, wakefulness, energy level and mood are often discussed by him.",
+        "We feel very fortunate that we got to speak to Peat earlier this year to ask him about a number of red light therapy related topics.",
+        "At the time of writing, the cause of death is still unknown, or at least not public. We hope Dr. Peat has not suffered in silence for an extended period prior to his passing, and instead got to enjoy life with good vitality until a sudden end.",
+        "We'd encourage anyone to check out some of Dr. Peat's work. While we do feel a need to advise discernment when it comes to some of his recommendations, we also feel he has contributed many valuable ideas to the world.",
+        "RIP Ray Peat"
+      ]
+    },
+    {
+      "type": "links",
+      "heading": "References",
+      "items": [
+        { "label": "On the Back of a Tiger", "href": "https://onthebackofatiger.com/" },
+        { "label": "Dr. Michael Hamblin (At-home versus research dosing)", "href": "https://cytoled.com/pages/at-home-versus-research-dosing" },
+        { "label": "Ray Peat's website", "href": "https://raypeat.com/" }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "src": "DownloadedImagesFromCurrentSite/ArticlesAndInterviews/originals/pf-3357b723--Rayheader.jpg",
+      "alt": "Ray Peat, an older grey-haired man with glasses, seated outdoors in warm golden-hour light",
+      "placement": "hero"
+    }
+  ],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "main navigation / header links",
+      "authentication links (Log In / Create Account)",
+      "call-to-action buttons (Shop Devices / More Articles)",
+      "footer navigation and social media links (Facebook / Instagram)",
+      "site-wide medical disclaimer and copyright line",
+      "Powered by Shopify link",
+      "speaker labels ('CytoLED:' / 'Ray Peat:') folded into the qa q/a structure"
+    ],
+    "gaps": [
+      "no em/en dashes used as punctuation were present, so none needed normalizing",
+      "source answer for the cytochrome c oxidase question is wrapped in quotation marks in the scrape; kept verbatim",
+      "verbatim typos preserved from the source scrape: 'circult' (for circuit) and missing space in 'bulbs(130' in the personal-use answer",
+      "the photo-credit caption ('Picture credit: Brad Abrahams and Jeremy Stuart (from On the Back of a Tiger)') appears mid-interview after the fourth Q&A in the source; captured verbatim as a prose section and its 'On the Back of a Tiger' link added to References",
+      "no original page hero image was in the scrape; hero portrait selected from the asset inventory by filename match (Rayheader) of the interviewee",
+      "'>100.000 J' kept verbatim (source uses a European-style thousands separator for 100,000 joules)"
+    ]
+  }
+}

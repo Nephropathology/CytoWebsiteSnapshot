@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 0,
+        "pass": 1322,
+        "potentialviolation": 40,
+        "potentialrecommendation": 0,
+        "manual": 2,
+        "elements": 40,
+        "elementsViolation": 0,
+        "elementsViolationReview": 40
+    },
+    "startReport": 1783791311775,
+    "endReport": 1783791313208,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "be8831f3-9c1a-4876-a643-470d148490bf",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_night#/science",
+            "counts": {
+                "ignored": 0,
+                "elements": 40,
+                "elementsViolation": 0,
+                "elementsViolationReview": 40,
+                "violation": 0,
+                "potentialviolation": 40,
+                "recommendation": 0,
+                "potentialrecommendation": 0,
+                "manual": 2,
+                "pass": 1322
+            }
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+/* CircadianTerminatorGlobe lab mechanic (co-located). Square, 1px, no radius,
+   no transitions: the component must stay a pure function of progress. The
+   sphere paints both brand palettes itself; text and frame lines ride the
+   page-theme tokens. */
+
+.ctglobe {
+  border: 1px solid var(--frame);
+  aspect-ratio: 1000 / 560;
+  block-size: 100%;
+  margin-inline: auto;
+  max-inline-size: 100%;
+}
+
+.ctglobe-svg {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+}

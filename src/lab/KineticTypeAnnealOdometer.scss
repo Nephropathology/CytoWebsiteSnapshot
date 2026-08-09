@@ -1,0 +1,125 @@
+/* KineticTypeAnnealOdometer lab mechanic. Square, 1px lines, zero radius, Carbon
+   spacing vars, brand hue via theme tokens. No animation/transition declared here:
+   the anneal is a pure function of progress (per-digit transform/filter set inline).
+   Digits use only translate/scaleY/blur - no rotation, nothing time-oscillating. */
+
+.kt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  font-family: var(--sans);
+  gap: var(--cds-spacing-06);
+  inline-size: 100%;
+  min-block-size: 16rem;
+}
+
+.kt-panel {
+  position: relative;
+  padding: var(--cds-spacing-07) var(--cds-spacing-08) var(--cds-spacing-06);
+  border: 1px solid var(--frame);
+  background: var(--surface);
+  inline-size: min(100%, 44rem);
+}
+
+/* the brand top rule */
+.kt-panel::after {
+  position: absolute;
+  background: var(--accent-vivid);
+  block-size: 3px;
+  content: "";
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+
+.kt-tag {
+  display: flex;
+  justify-content: space-between;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kt-tag b {
+  color: var(--accent-vivid);
+  font-weight: 600;
+}
+
+.kt-num {
+  display: flex;
+  justify-content: center;
+  color: var(--txt);
+  font-family: var(--mono);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  margin-block: var(--cds-spacing-05) var(--cds-spacing-02);
+}
+
+.kt-d {
+  display: inline-block;
+}
+
+.kt-comma {
+  color: var(--accent-vivid);
+}
+
+.kt-unit {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kt-yearrow {
+  display: flex;
+  align-items: center;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  gap: var(--cds-spacing-05);
+  margin-block-start: var(--cds-spacing-06);
+}
+
+.kt-track {
+  position: relative;
+  flex: 1;
+  background: var(--line);
+  block-size: 1px;
+}
+
+.kt-fill {
+  position: absolute;
+  background: var(--accent-vivid);
+  block-size: 1px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.kt-tick {
+  position: absolute;
+  background: var(--txt);
+  block-size: 5px;
+  inline-size: 2px;
+  inset-block-start: -2px;
+  transform: translateX(-50%);
+}
+
+.kt-yearval {
+  color: var(--txt);
+  font-variant-numeric: tabular-nums;
+}
+
+.kt-cap {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  inline-size: min(100%, 44rem);
+  line-height: 1.5;
+}

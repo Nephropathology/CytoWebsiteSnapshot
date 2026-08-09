@@ -1,0 +1,124 @@
+{
+  "slug": "science-hub",
+  "kind": "hub",
+  "title": "Articles + Interviews",
+  "eyebrow": "Hub",
+  "intro": "",
+  "sections": [
+    {
+      "type": "links",
+      "heading": "Research and Conversation",
+      "items": [
+        { "label": "What is red light therapy?", "href": "/pages/what-is-red-light-therapy" },
+        { "label": "At-Home versus Research Dosing", "href": "/pages/at-home-versus-research-dosing" },
+        { "label": "Resistance Exercise", "href": "/pages/resistance-exercise" },
+        { "label": "Red Light Therapy and Skin Health", "href": "/pages/skin" },
+        { "label": "Jelle Hoste", "href": "/pages/jelle-hoste-interview" },
+        { "label": "Ray Peat", "href": "/pages/ray-peat-interview" },
+        { "label": "Vladimir Heiskanen", "href": "/pages/vladimir-heiskanen-interview" },
+        { "label": "FreddyFairhair", "href": "/pages/freddyfairhair-interview" }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "What is red light therapy?",
+      "paras": [
+        "Guest Article: Vladimir Heiskanen",
+        "Red light therapy is a form of treatment in which body parts are locally irradiated with visible red light or invisible near-infrared light to treat various indications as well as improve overall metabolic function. In this guest article, Vladimir Heiskanen goes into the history and mechanisms, as well as current and future research, to help illuminate and demystify red light therapy."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "At-Home versus Research Dosing",
+      "paras": [
+        "Article",
+        "Many people are surprised when they find out how low the total doses used in much of the research on red light therapy are, especially when compared to the amount one would typically be exposed to while outside on a sunny day. In this article we'll try and explore why that is, and why at-home full-body use may require larger doses."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Resistance Exercise",
+      "paras": [
+        "Article",
+        "A lot of advertising for red light therapy centers around exercise and recovery in particular. In this article we'll take an evidence-based look at how useful red light therapy really is for muscle growth, recovery and injuries. We'll also take a look at how to best go about implementing red light therapy for performance and recovery enhancement when it comes to resistance exercise."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Red Light Therapy and Skin Health",
+      "paras": [
+        "Guest Article: Vladimir Heiskanen",
+        "Red light therapy has evidence of beneficial effects on skin, both for a number of specific skin disorders, as well as for generalized improvement of skin and reducing signs of skin aging. In this article Vladimir Heiskanen explores its benefits for specific skin disorders, as well as general rejuvenation of the skin."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Jelle Hoste",
+      "paras": [
+        "Interview",
+        "Jelle Hoste is a former judoka, winner of the national CrossFit championships in Belgium in 2020 and 2021, and CytoLED athlete. We go into his athletic history, how he got into CrossFit, and what his experience has been with full-body red light therapy so far."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Ray Peat",
+      "paras": [
+        "Interview",
+        "Biologist Ray Peat was one of the earliest people to extensively write about the benefits of red and near-infrared light. Decades back, before the large volumes of modern research on the subject, he was advocating for its application in a wide range of health conditions related to poor energy metabolism."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Vladimir Heiskanen",
+      "paras": [
+        "Interview",
+        "Vladimir Heiskanen is well-known in the red light therapy research community for compiling an extensive database of red light therapy research. He has also published his own academic papers and blog articles on the subject. In this interview we ask him about the past, present and future of red light therapy."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "FreddyFairhair",
+      "paras": [
+        "Interview",
+        "FreddyFairhair, formerly known for his pranks on YouTube, has turned to serious meditation practice over the last years. This steered his content in a new direction. We ask him about his transition in content, and his experience with using red light therapy to enhance his meditation practice."
+      ]
+    }
+  ],
+  "images": [
+    {
+      "src": "DownloadedImagesFromCurrentSite/ArticlesAndInterviews/claude/pf-14326996--JellePreview4.png",
+      "alt": "Jelle Hoste performing an overhead barbell lift in a gym",
+      "placement": "inline"
+    },
+    {
+      "src": "DownloadedImagesFromCurrentSite/ArticlesAndInterviews/originals/pf-3357b723--Rayheader.jpg",
+      "alt": "Ray Peat seated outdoors in warm golden-hour light, holding a large white board",
+      "placement": "inline"
+    },
+    {
+      "src":  "DownloadedImagesFromCurrentSite/ArticlesAndInterviews/claude/pf-6fdfc0df--vladhed.web.jpg",
+      "alt": "Vladimir Heiskanen smiling in a grey rain jacket beside a modern building",
+      "placement": "inline"
+    },
+    {
+      "src": "DownloadedImagesFromCurrentSite/ArticlesAndInterviews/originals/pf-ca7ce9e2--FredHighRes2.jpg",
+      "alt": "FreddyFairhair smiling on a white bench in a garden",
+      "placement": "inline"
+    }
+  ],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "primary navigation and header (language selector, account links, search, cart)",
+      "newsletter signup block (Stay In Touch! / Subscribe)",
+      "footer navigation and social links",
+      "site-wide legal disclaimer (not page content on this hub)",
+      "currency selector and payment methods lists",
+      "accessibility/slideshow UI helper text"
+    ],
+    "gaps": [
+      "This hub page carries only the real teaser blurbs; the full article/interview bodies live on their own pages and are not in this scrape.",
+      "The scrape does not reference the per-entry thumbnail images; the four interviewee images were matched from the asset inventory by filename (Jelle, Ray, Vlad, Fred), and no interviewee-specific imagery covers the four articles."
+    ]
+  }
+}

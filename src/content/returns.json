@@ -1,0 +1,43 @@
+{
+  "slug": "returns",
+  "kind": "policy",
+  "title": "Returns",
+  "eyebrow": "Policy",
+  "intro": "CytoLED offers a 30 day satisfaction guarantee on all products. If within 30 days of delivery you decide you are not satisfied with the product, you can return it to us, no questions asked.",
+  "sections": [
+    {
+      "type": "prose",
+      "heading": "Returns",
+      "paras": [
+        "If you wish to return a product within this period, please contact CytoLED through the contact form or email Info@CytoLED.com with your order number and, optionally, a reason for your return.",
+        "CytoLED does not cover return shipping, and is not liable for lost shipments or damage to the product during return shipping.",
+        "Once we have received the item, we will inspect it, and issue a 100% refund if it was returned in good condition."
+      ]
+    },
+    {
+      "type": "links",
+      "heading": "Start a return",
+      "items": [
+        {
+          "label": "Contact form",
+          "href": "https://cytoled.com/pages/contact"
+        },
+        {
+          "label": "Info@CytoLED.com",
+          "href": "mailto:Info@CytoLED.com"
+        }
+      ]
+    }
+  ],
+  "images": [],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "Navigation Menu block (site-wide chrome)",
+      "Footer Links block (site-wide chrome)"
+    ],
+    "gaps": [],
+    "imagery_fix_2026_07_11": "was: Glasses1-Downsized.png, DuplexImage3.png",
+    "imagery_fix_2026_07_15": "brief 15: hero DROPPED - the 07-11 replacement (jordan-real-unbox-poster.jpg) was the same dark unbox frame as the shipping page, exactly the duplicated random shoot frame the brief bans; no fitting returns imagery exists on disk"
+  }
+}

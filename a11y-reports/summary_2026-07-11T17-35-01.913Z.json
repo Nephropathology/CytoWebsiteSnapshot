@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 6,
+        "pass": 4607,
+        "potentialviolation": 56,
+        "potentialrecommendation": 0,
+        "manual": 4,
+        "elements": 59,
+        "elementsViolation": 0,
+        "elementsViolationReview": 53
+    },
+    "startReport": 1783791301913,
+    "endReport": 1783791303780,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "0f066dc3-d6e6-4ec7-9e6d-6226d9625dfa",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_day#/glasses",
+            "counts": {
+                "ignored": 0,
+                "elements": 59,
+                "elementsViolation": 0,
+                "elementsViolationReview": 53,
+                "violation": 0,
+                "potentialviolation": 56,
+                "recommendation": 6,
+                "potentialrecommendation": 0,
+                "manual": 4,
+                "pass": 4607
+            }
+        }
+    ]
+}

@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 1,
+        "pass": 936,
+        "potentialviolation": 41,
+        "potentialrecommendation": 2,
+        "manual": 2,
+        "elements": 39,
+        "elementsViolation": 0,
+        "elementsViolationReview": 38
+    },
+    "startReport": 1783451586647,
+    "endReport": 1783451587867,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "46ab0143-4fc9-437c-b4ad-d84ed2a3f0bc",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/overnight-builds-2026-07-07/v1-portal-instrument/dist/index.html_mode_night#/science/jelle-hoste-interview",
+            "counts": {
+                "ignored": 0,
+                "elements": 39,
+                "elementsViolation": 0,
+                "elementsViolationReview": 38,
+                "violation": 0,
+                "potentialviolation": 41,
+                "recommendation": 1,
+                "potentialrecommendation": 2,
+                "manual": 2,
+                "pass": 936
+            }
+        }
+    ]
+}

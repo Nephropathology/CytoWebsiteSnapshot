@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 0,
+        "recommendation": 1,
+        "pass": 3255,
+        "potentialviolation": 99,
+        "potentialrecommendation": 49,
+        "manual": 1,
+        "elements": 98,
+        "elementsViolation": 0,
+        "elementsViolationReview": 97
+    },
+    "startReport": 1783791466871,
+    "endReport": 1783791469140,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "d9bf6474-ccdd-4f14-b6fe-38ebce57f427",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-2026-07-12/dist/index.html_mode_day#/science/red-light-therapy-and-skin-health",
+            "counts": {
+                "ignored": 0,
+                "elements": 98,
+                "elementsViolation": 0,
+                "elementsViolationReview": 97,
+                "violation": 0,
+                "potentialviolation": 99,
+                "recommendation": 1,
+                "potentialrecommendation": 49,
+                "manual": 1,
+                "pass": 3255
+            }
+        }
+    ]
+}

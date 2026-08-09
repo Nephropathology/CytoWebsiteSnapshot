@@ -1,0 +1,85 @@
+{
+  "slug": "affiliates",
+  "kind": "company",
+  "title": "CytoLED Affiliates",
+  "eyebrow": "Collaborate with us",
+  "intro": "The CytoLED Affiliate Program was created with the aim of helping bring affordable red light therapy to the average consumer, through collaborating voices in the health and wellness space.",
+  "sections": [
+    {
+      "type": "prose",
+      "heading": "Join Us",
+      "paras": [
+        "We provide collaborators with easy sign-up and tracking tools to keep track of their audience's engagement with us, and collect their earnings."
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Three Easy Steps",
+      "paras": [
+        "Becoming a CytoLED Affiliate is as easy as completing three easy steps:"
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "",
+      "items": [
+        { "t": "Sign up", "d": "Sign up in our menu down below" },
+        { "t": "Share", "d": "Share about us with your audience" },
+        { "t": "Earn", "d": "Earn your commission as a percentage of all sales made through your recommendation" }
+      ]
+    },
+    {
+      "type": "prose",
+      "heading": "Extra Perks",
+      "paras": [
+        "If you have a substantially sized audience, collaborating with us comes with some extra perks, including a free device and early access to CytoLED updates, as well as receiving next generation models before consumer release.",
+        "We are intending on releasing very specific guidelines regarding required audience size, engagement and the associated perks we will provide our collaborators with. For the time being, it's best to simply send us an email at info@cytoled.com or hit us up on our social media if you think you may qualify."
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "How do I qualify for this program?",
+          "a": "Everyone qualifies! As of now, there are no particular qualifiers to join our affiliate program and collaborate with us."
+        },
+        {
+          "q": "How can I earn with this program?",
+          "a": "When you send people to our website, and they make a purchase using your link or affiliate code, you will receive a percentage of the revenue from this purchase."
+        },
+        {
+          "q": "How will I know when I've earned a commission?",
+          "a": "You will be able to keep track of all visits to and purchases from our website using your special affiliate link or code with our integrated affiliate software."
+        },
+        {
+          "q": "Do I need to promote your products unconditionally?",
+          "a": "No, we like our collaborators to be honest. If they perceive certain benefits from our devices that we advertise, that's great! If they do not perceive certain benefits, even if our website and the existing scientific literature indicates the devices can benefit those areas, we prefer you to be honest about your experience."
+        },
+        {
+          "q": "How do I sign up?",
+          "a": "You can do so through the sign up box below."
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "src":  "PicsAndVidsOfPeople/TMinus_Promotional_Shoot/tminus-e0cfcf/IMG_5220.web.jpg",
+      "alt": "Man reclining on a grey sofa with a red light therapy panel on the table in front of him",
+      "placement": "hero"
+    }
+  ],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "header navigation and language/account/cart chrome",
+      "footer navigation, social links, currency selector, payment methods, copyright",
+      "site-wide legal disclaimer (repeats on every page; not page content here)"
+    ],
+    "gaps": [
+      "Comment 15 (formal brief 2026-07-21): rebuilt STRICTLY from the live /pages/affiliates scrape (research/cyto-page-affiliates.md). The earlier merge-in of the /pages/welcome-to-the-cytoled-affiliate-program content (company intro, what-is-RLT, device tour, PRODUCT LISTING) is removed - Maurits: products do not belong on the affiliates page.",
+      "The affiliate sign-up form ('sign up box below') is a third-party widget not captured in the scrape."
+    ]
+  }
+}

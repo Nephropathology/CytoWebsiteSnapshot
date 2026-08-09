@@ -1,0 +1,45 @@
+{
+    "counts": {
+        "ignored": 0,
+        "violation": 6,
+        "recommendation": 5,
+        "pass": 4774,
+        "potentialviolation": 86,
+        "potentialrecommendation": 0,
+        "manual": 6,
+        "elements": 94,
+        "elementsViolation": 6,
+        "elementsViolationReview": 89
+    },
+    "startReport": 1783869777246,
+    "endReport": 1783869779742,
+    "toolID": "accessibility-checker-v4.0.26",
+    "policies": [
+        "IBM_Accessibility"
+    ],
+    "reportLevels": [
+        "violation",
+        "potentialviolation"
+    ],
+    "failLevels": [
+        "violation"
+    ],
+    "scanID": "4ffd66ad-d40a-44e4-925a-747be35cfca1",
+    "pageScanSummary": [
+        {
+            "label": "127.0.0.1_8123/variant-a-flow-review-2026-07-12/dist/index.html_mode_night#/",
+            "counts": {
+                "ignored": 0,
+                "elements": 94,
+                "elementsViolation": 6,
+                "elementsViolationReview": 89,
+                "violation": 6,
+                "potentialviolation": 86,
+                "recommendation": 5,
+                "potentialrecommendation": 0,
+                "manual": 6,
+                "pass": 4774
+            }
+        }
+    ]
+}

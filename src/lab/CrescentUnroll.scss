@@ -1,0 +1,105 @@
+/* CrescentUnroll lab mechanic - scoped styles only. Square, 1px lines, zero
+   radius; day-family orange for the measured entity, theme tokens for text
+   and structure. */
+
+.cru {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  block-size: 100%;
+  gap: var(--cds-spacing-06);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.cru-svg {
+  display: block;
+  flex: 1 1 auto;
+  block-size: 100%;
+  min-inline-size: 0;
+}
+
+/* the real on-disk mark paths (fidelity underlay at low progress) */
+.cru-real {
+  fill: #ff6a2c;
+  fill-opacity: 0.5;
+}
+
+.cru-band {
+  fill: #ff6a2c;
+  fill-opacity: 0.12;
+}
+
+.cru-edge {
+  fill: none;
+  opacity: 0.85;
+  stroke: var(--txt);
+  stroke-width: 1px;
+}
+
+.cru-center {
+  fill: none;
+  stroke: #ff6a2c;
+  stroke-dasharray: 10 24; /* user units on a constant-length line: the dash
+                              count itself never changes - length is conserved */
+  stroke-width: 1px;
+}
+
+.cru-tick {
+  stroke: var(--txt-dim);
+  stroke-width: 1px;
+}
+
+.cru-anchor {
+  fill: #ff6a2c;
+}
+
+.cru-panel {
+  display: flex;
+  flex: 0 0 17rem;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.cru-h {
+  border-block-end: 1px solid var(--txt);
+  color: var(--txt);
+  margin-block-end: var(--cds-spacing-03);
+  padding-block-end: var(--cds-spacing-03);
+  text-transform: uppercase;
+}
+
+.cru-row {
+  display: flex;
+  justify-content: space-between;
+  border-block-end: 1px solid var(--frame);
+  gap: var(--cds-spacing-04);
+  padding-block: 3px;
+}
+
+.cru-row span:first-child { color: var(--txt-dim); }
+
+.cru-row span:last-child { color: var(--txt); }
+
+.cru-note {
+  color: var(--txt-dim);
+  line-height: 1.55;
+  margin-block-start: var(--cds-spacing-04);
+}
+
+.cru-src {
+  color: var(--txt-dim);
+  margin-block-start: var(--cds-spacing-03);
+  opacity: 0.75;
+}
+
+@media (width <= 42rem) {
+  .cru { gap: var(--cds-spacing-04); }
+
+  .cru-panel { flex-basis: 12rem; }
+
+  .cru-note, .cru-src { display: none; }
+}

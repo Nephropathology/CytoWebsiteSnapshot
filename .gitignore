@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+_shots/
+a11y-reports/
+_*.mjs
+_*.txt
+_*.json
+.vite-cache/

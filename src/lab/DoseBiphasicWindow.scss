@@ -1,0 +1,233 @@
+/* DoseBiphasicWindow lab mechanic. Square, 1px lines, zero radius, Carbon spacing
+   vars, brand hue via theme tokens + color-mix (theme-aware; depleted = neutral
+   --txt-dim, never a competing hue). No animation/transition: pure in progress. */
+
+.dbw {
+  display: flex;
+  align-items: stretch;
+  block-size: 100%;
+  font-family: var(--sans);
+  gap: var(--cds-spacing-07);
+  inline-size: 100%;
+  min-block-size: 16rem;
+}
+
+/* ---- left: the delivered power-density column ---- */
+.dbw-side {
+  display: flex;
+  flex: none;
+  inline-size: 6rem;
+}
+
+.dbw-colwrap {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  inline-size: 100%;
+}
+
+.dbw-col {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  border: 1px solid var(--frame);
+  min-block-size: 0;
+}
+
+.dbw-fill {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+}
+
+/* the real 10-50 mW/cm2 therapeutic window marked on the column */
+.dbw-window {
+  position: absolute;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-block: 1px dashed var(--frame);
+  inset-inline: 0;
+}
+
+.dbw-wlab {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  inset-inline-start: calc(100% + 0.25rem);
+  white-space: nowrap;
+}
+
+.dbw-wtop {
+  inset-block-start: 0;
+  transform: translateY(-50%);
+}
+
+.dbw-wbot {
+  inset-block-end: 0;
+  transform: translateY(50%);
+}
+
+.dbw-colcap {
+  margin-block-start: var(--cds-spacing-04);
+  text-align: center;
+}
+
+.dbw-colcap-v {
+  font-family: var(--mono);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbw-colcap-u {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---- right: the biphasic response plot ---- */
+.dbw-plot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--cds-spacing-04);
+  min-inline-size: 0;
+}
+
+.dbw-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  gap: var(--cds-spacing-02) var(--cds-spacing-05);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dbw-cap-name {
+  color: var(--txt);
+}
+
+.dbw-plotbox {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.dbw-svg {
+  position: absolute;
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  inset: 0;
+}
+
+.dbw-band {
+  fill: var(--accent);
+  opacity: 0.07;
+}
+
+.dbw-bandline {
+  stroke: var(--frame);
+  stroke-dasharray: 2 4;
+  stroke-width: 1px;
+}
+
+.dbw-axis {
+  stroke: var(--frame);
+  stroke-width: 1px;
+}
+
+.dbw-peak {
+  stroke: var(--txt-dim);
+  stroke-dasharray: 2 3;
+  stroke-width: 1px;
+}
+
+.dbw-marker {
+  position: absolute;
+  border: 1px solid var(--txt);
+  block-size: 0.5625rem;
+  inline-size: 0.5625rem;
+  transform: translate(-50%, -50%);
+}
+
+.dbw-ylab {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  inset-block-start: 12%;
+  inset-inline-start: 0;
+}
+
+.dbw-x0 {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  inset-block-start: 87%;
+  inset-inline-start: 0;
+}
+
+.dbw-xmax {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  inset-block-start: 87%;
+  inset-inline-end: 4%;
+  white-space: nowrap;
+}
+
+.dbw-peaklab {
+  position: absolute;
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  inset-block-start: 3%;
+  transform: translateX(-50%);
+}
+
+.dbw-readout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: var(--cds-spacing-03) var(--cds-spacing-04);
+  border: 1px solid var(--frame);
+  background: var(--surface);
+  gap: var(--cds-spacing-01);
+  inset-block-start: 4%;
+  inset-inline-end: 6%;
+}
+
+.dbw-ro-k {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dbw-ro-v {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.dbw-ro-v span {
+  color: var(--txt-dim);
+  font-size: 0.6875rem;
+}
+
+.dbw-verdict {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  margin-block-start: var(--cds-spacing-02);
+  text-transform: uppercase;
+}

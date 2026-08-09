@@ -1,0 +1,17 @@
+{
+ "global": {
+  "style": "w8",
+  "intensity": 2.4,
+  "speed": 1,
+  "density": 1,
+  "scale": 0.5,
+  "hue": 0,
+  "glo": 2.2,
+  "cglow": 1,
+  "lumen": 0.55,
+  "cover": 0.55,
+  "posx": 0.5,
+  "posy": 0.5
+ },
+ "perPage": {}
+}

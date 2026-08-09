@@ -1,0 +1,394 @@
+﻿{
+    "slug":  "red-light-therapy-and-skin-health",
+    "kind":  "article",
+    "title":  "Red Light Therapy and Skin Health",
+    "eyebrow":  "Article",
+    "intro":  "A research overview of red light therapy for skin health",
+    "sections":  [
+                     {
+                         "type":  "prose",
+                         "heading":  "",
+                         "paras":  [
+                                       "Written for CytoLED.com by Vladimir Heiskanen"
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Takeaways",
+                         "paras":  [
+                                       "Red light therapy has evidence of beneficial effects on skin, both for a number of specific skin disorders, as well as for generalized improvement of skin and reducing signs of skin aging.",
+                                       "Red light therapy exerts its effects by different mechanisms; compared to therapies like laser resurfacing, which induce mild thermal damage to skin, which can initially cause erythema and other side effects, but will eventually lead to regenerative healing of the skin, and improved appearance of the skin surface. Instead, it alters the metabolism of skin tissue and exerts its effects without such initial damage.",
+                                       "When one is irradiating the skin, one might simultaneously be activating biological processes that could affect the whole body in a beneficial way. Perhaps these systematic effects of red light could partially explain why exposure to sunlight, containing plenty of red light, has been linked to beneficial health outcomes."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Introduction",
+                         "paras":  [
+                                       "Red light therapy (also called photobiomodulation), is a medical and general wellness promoting treatment that has been studied since the 1960s, but has become rapidly more popular during the past 10 years. In our overview article What is Red Light Therapy? we show that red light therapy has shown promise for a variety of diseases, and abundant red light exposure may also be beneficial for general health.",
+                                       "This article focuses on what we know about red light therapy and skin.",
+                                       "Red light therapy has been primarily studied for acne vulgaris and general skin rejuvenation. However, there also exists preliminary research about red light therapy for other skin-related ailments, such as allergic dermatitis, burn scars, erythema, psoriasis, shingles and vitiligo. While our article aims to provide an easy-to-read summary of the subject, it has also been covered in a more detailed and technical manner in these two review articles from 2021:"
+                                   ]
+                     },
+                     {
+                         "type":  "links",
+                         "heading":  "",
+                         "items":  [
+                                       {
+                                           "label":  "Light emitting diodes technology-based photobiomodulation therapy (PBMT) for dermatology and aesthetics: Recent applications, challenges, and perspectives",
+                                           "href":  "https://www.sciencedirect.com/science/article/abs/pii/S0030399220313311"
+                                       },
+                                       {
+                                           "label":  "Photobiomodulation: The Clinical Applications of Low-Level Light Therapy",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/33471046/"
+                                       }
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "",
+                         "paras":  [
+                                       "Red light therapy of skin should not be confused with some other light-based skin therapies, such as ablative laser resurfacing, non-ablative resurfacing, fractional resurfacing or intense pulsed light. These other therapies are mostly based on inflicting mild thermal damage to skin, which initially can cause erythema and other side effects, but will eventually lead to regenerative healing of the skin and improved appearance of skin surface. Unlike these treatments, red light therapy is based on using light skin metabolism stimulation without causing any thermal damage."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Red Light and Skin Rejuvenation",
+                         "paras":  [
+                                       "It has been previously shown that red light and near-infrared may stimulate the skin to increase collagen synthesis, which can result in increased skin thickness. These effects have been demonstrated in cultured human skin cells, mice and rats (1-4). It has also been shown that red light may protect skin cell cultures against premature senescence induced by hydrogen peroxide (5).",
+                                       "The effects of red light therapy on skin health have been studied in a dozen countries including France, Germany, Korea, the United Kingdom and the United States. The highest quality evidence comes from the five randomized trials testing LED-based devices on skin health. There are also approximately 20 other human studies with lower methodological quality, and a couple of animal trials evaluating the light\u0027s effects on skin collagen synthesis.",
+                                       "The randomized clinical studies have shown generally favourable results for red light, suggesting various beneficial effects such as increased skin smoothness, increased elasticity, reduced wrinkles, nasolabial fold reduction and cheek uplifting (6-8). For example, one split-face study showed a 26% decrease in wrinkle severity on the treated side of the face compared to 20% worsening in wrinkle severity on untreated side (9).",
+                                       "The trials cited above had 32 to 76 participants, and they lasted from 4 weeks to 4 months. The most common irradiation schedule seems to be a daily irradiation lasting from 3 to 20 minutes. The results were obtained in various ways, but usually they were based on both subjective and objective measurements suggesting beneficial effects. For example, one study used a 3D skin analysis camera for the determination of nasolabial fold flattening and a skin scanner device to assess the improvement in skin density (6).",
+                                       "While the study results have been mostly favourable, some trials have also shown modest or zero effect from red light. For example, one study showed no additional benefit from red light therapy on wrinkles treated by non-ablative radiofrequency (10)."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Red Light and Acne",
+                         "paras":  [
+                                       "In the treatment of acne, there have been many studies evaluating various wavelengths of light as a therapeutic tool. Intriguingly, for acne treatment there exist studies utilising blue light, red light, near-infrared light and even ultraviolet light.",
+                                       "The reason why blue light has been studied might be related to the fact that the P. acnes bacteria appear to be susceptible to blue light irradiation (11). The effects of red light are supposed to be related to the general skin health-promoting effects that it has. This appears to be the reason why many research groups have been using the combination of both (blue and red) for synergetic effects.",
+                                       "In general, the literature includes a large number of inadequately controlled trials, but also a few well-designed randomized trials. There is one 12-week randomized study with 35 participants, suggesting that a home-use LED device emitting blue and red light decreased inflammatory acne lesions by 77%, and non-inflammatory lesions by 54%, while no improvement was noticed in the placebo group (12). Another randomized study with 28 participants, reported that red light alleviated acne during the 8-week period. A 55 percent reduction in total lesion count was seen in the treatment group, while there was a 19 percent increase in lesions in control group (13).",
+                                       "There is preliminary research suggesting that light-based treatment of acne might have comparable benefits to a pharmaceutical treatment. For example, one randomized trial suggested that combined blue-red light may be superior to blue light alone and more effective than the benzoyl peroxide cream (14). Another study showed that the blue-red light was slightly more effective than salicylic acid peel (15)."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Red Light and Other Skin Conditions",
+                         "paras":  [
+                                       "There are a few preliminary clinical trials, suggesting that a combination of red and near-infrared light, may slightly alleviate radiation dermatitis in radiotherapy patients (16).",
+                                       "There is preliminary evidence that green or red light therapy, could be beneficial for body contouring by inducing small reductions in hip, waist and thigh circumference when compared to sham treatment (17-18).",
+                                       "There are controlled studies suggesting, that red light might mitigate erythema (redness of skin) after ultraviolet irradiation (19) or thermal light therapies, such as intense pulsed light treatment (20) or fractional laser (21).",
+                                       "For atopic dermatitis, there are a handful of animal trials (22-23) and a single-arm human trial, suggesting decreased itching in 79 percent of the patients after the treatment (24).",
+                                       "For burn scars in children, three randomized trials suggest that red or polychromatic light, may improve the scar appearance (25-27). For post-surgical scars, a single clinical trial suggests that red light therapy, may not be effective for improving scar pliability (28).",
+                                       "Psoriasis is an autoimmune skin disease, characterized by \"skin plaque\" (raised areas of abnormal skin). A case series study with nine patients, showed 60-100% clearance rates with a combination of red and near-infrared light in recalcitrant psoriasis (29). Another study with psoriasis patients, showed improvement in symptoms after either red or blue LED light (30). These studies are not controlled, so additional research efforts are needed for making conclusions regarding the true efficacy.",
+                                       "Vitiligo is a skin condition characterized by pigment loss in certain skin areas. A 2003 study of red light therapy, revealed an at least 50% repigmentation response in 60% of the patients after 8 weeks, which was comparable to a previously treated group which received PUVA therapy (31)."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Systemic Effects by Skin Irradiation",
+                         "paras":  [
+                                       "Red light irradiation is known to have potential systemic effects on health. In academic texts this is referred to as \"remote effects\", \"systemic effects\" or \"abscopal effects\".",
+                                       "There have been several experimental studies suggesting that irradiating one part of body can be beneficial for another body part. Here are some human study results to demonstrate the effect:"
+                                   ]
+                     },
+                     {
+                         "type":  "steps",
+                         "heading":  "Human Studies Showing Systemic Effects",
+                         "items":  [
+                                       {
+                                           "t":  "Zhevago 2006 (32)",
+                                           "d":  "Irradiation of lower back decreased inflammatory markers in blood of study participants"
+                                       },
+                                       {
+                                           "t":  "Zhao 2012 (33)",
+                                           "d":  "Irradiation of whole body improved sleep in young athletes"
+                                       },
+                                       {
+                                           "t":  "Samoilova 2008 (34)",
+                                           "d":  "Irradiation of right hand was followed by increased blood flow in left hand"
+                                       },
+                                       {
+                                           "t":  "de Sá 2021 (35)",
+                                           "d":  "Irradiation of right foot was followed by warming of both feet"
+                                       },
+                                       {
+                                           "t":  "Oron 2022 (36)",
+                                           "d":  "Irradiation of legs increased CD34+ cells and macrophages in circulating blood"
+                                       }
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "",
+                         "paras":  [
+                                       "Similarly, the systemic effects have been demonstrated in animal studies:"
+                                   ]
+                     },
+                     {
+                         "type":  "steps",
+                         "heading":  "Animal Studies Showing Systemic Effects",
+                         "items":  [
+                                       {
+                                           "t":  "Johnstone 2014 (37)",
+                                           "d":  "Irradiation of back alleviated brain damage in neurotoxin-exposed mice"
+                                       },
+                                       {
+                                           "t":  "Park 2021 (38)",
+                                           "d":  "Irradiation of ears decreased aortic plaque in rabbits"
+                                       },
+                                       {
+                                           "t":  "Chen 2022 (39)",
+                                           "d":  "Irradiation of right foot improves the healing of diabetic ulcer in left foot in rats"
+                                       },
+                                       {
+                                           "t":  "Silva 2020 (40)",
+                                           "d":  "Irradiation of body mitigated insulin resistance in high-fat fed mice"
+                                       },
+                                       {
+                                           "t":  "Saliba 2015 (41)",
+                                           "d":  "Irradiation of body protected eyes from diabetic complications in mice"
+                                       }
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "",
+                         "paras":  [
+                                       "So, when one is irradiating the skin, one might simultaneously be activating biological processes that could affect the whole body in a beneficial way. This area of research is still at an early stage however, and it is difficult to get a complete picture of these effects at the current time.",
+                                       "Perhaps these systematic effects of red light, could partially explain why exposure to sunlight; containing plenty of red light, has been linked to beneficial health outcomes, such as lower mortality (42) and a smaller risk of diseases, such as cancer, diabetes, hypertension, multiple sclerosis and vital infections (43-47)."
+                                   ]
+                     },
+                     {
+                         "type":  "prose",
+                         "heading":  "Conclusions",
+                         "paras":  [
+                                       "Red light irradiation has shown early promise for a wide range of skin conditions, including acne, skin aging, dermatitis, burn scars, psoriasis and vitiligo. Based on the published findings, it may be feasible to consider red light as a potentially favourable agent for general skin health."
+                                   ]
+                     },
+                     {
+                         "type":  "links",
+                         "heading":  "References",
+                         "items":  [
+                                       {
+                                           "label":  "1. Kim SK, You HR, Kim SH, Yun SJ, Lee SC, Lee JB. Skin photorejuvenation effects of light-emitting diodes (LEDs): a comparative study of yellow and red LEDs in vitro and in vivo. Clinical and Experimental Dermatology. 2016 Sep 23;41(7):798-805.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/27663159/"
+                                       },
+                                       {
+                                           "label":  "2. Li W, Seo I, Kim B, Fassih A, Southall MD, Parsa R. Low-level red plus near infrared lights combination induces expressions of collagen and elastin in human skin in vitro. International Journal of Cosmetic Science. 2021 May 25;43(3):311-20.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/33594706/"
+                                       },
+                                       {
+                                           "label":  "3. Dang Y, Liu B, Liu L, Ye X, Bi X, Zhang Y, et al. The 800-nm diode laser irradiation induces skin collagen synthesis by stimulating TGF-Î²/Smad signaling pathway. Lasers in Medical Science. 2011 Sep 4;26(6):837-43.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/21892789/"
+                                       },
+                                       {
+                                           "label":  "4. Ren X, Ge M, Qin X, Xu P, Zhu P, Dang Y, et al. S100a8/NF-ÎºB signal pathway is involved in the 800-nm diode laser-induced skin collagen remodeling. Lasers in Medical Science. 2016 Feb 25 [cited 2022 May 30];31(4):673-8.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/26914682/"
+                                       },
+                                       {
+                                           "label":  "5. Maldaner DR, Azzolin VF, Barbisan F, Mastela MH, Teixeira CF, Dihel A, et al. In vitro effect of low-level laser therapy on the proliferative, apoptosis modulation, and oxi-inflammatory markers of premature-senescent hydrogen peroxide-induced dermal fibroblasts. Lasers in Medical Science. 2019 Feb 2;34(7):1333-43.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/30712124/"
+                                       },
+                                       {
+                                           "label":  "6. Guermonprez C, Declercq L, Decaux G, Grimaud J. Safety and efficacy of a novel home-use device for light-potentiated ( LED ) skin treatment. Journal of Biophotonics. 2020 Oct 5;13(12).",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/32949447/"
+                                       },
+                                       {
+                                           "label":  "7. Kim DS, Song KU, Lee HK, Park JH, Kim BJ, Yoo KH, et al. Synergistic effects of using novel home-use 660- and 850-nm light-emitting diode mask in combination with hyaluronic acid ampoule on photoaged Asian skin: A prospective, controlled study. Journal of Cosmetic Dermatology. 2020 Jul 27;19(10):2606-15.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/32716115/"
+                                       },
+                                       {
+                                           "label":  "8. Stirling RJ, Haslam JD. A self-reported clinical trial investigates the efficacy of 1072 nm light as an anti-ageing agent. Journal of Cosmetic and Laser Therapy. 2007 Jan;9(4):226-30.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/17852628/"
+                                       },
+                                       {
+                                           "label":  "9. Lee SY, Park K-H, Choi J-W, Kwon J-K, Lee DR, Shin MS, et al. A prospective, randomized, placebo-controlled, double-blinded, and split-face clinical study on LED phototherapy for skin rejuvenation: Clinical, profilometric, histologic, ultrastructural, and biochemical evaluations and comparison of three different treatment settings. Journal of Photochemistry and Photobiology B: Biology. 2007 Jul;88(1):51-67.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/17566756/"
+                                       },
+                                       {
+                                           "label":  "10. Pereira TRC, Vassão PG, Venancio MG, Renno ACM, Aveiro MC. Non-ablative radiofrequency associated or not with low-level laser therapy on the treatment of facial wrinkles in adult women: A randomized single-blind clinical trial. Journal of Cosmetic and Laser Therapy. 2017 Feb;19(3):133-9.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/27997267/"
+                                       },
+                                       {
+                                           "label":  "11. Boyd JM, Lewis KA, Mohammed N, Desai P, Purdy M, Li W, et al. Propionibacterium acnessusceptibility to low-level 449 nm blue light photobiomodulation. Lasers in Surgery and Medicine. 2019 Mar 28;51(8):727-34.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/30919507/"
+                                       },
+                                       {
+                                           "label":  "12. Kwon HH, Lee JB, Yoon JY, Park SY, Ryu HH, Park BM, et al. The clinical and histological effect of home-use, combination blue-red LED phototherapy for mild-to-moderate acne vulgaris in Korean patients: a double-blind, randomized controlled trial. British Journal of Dermatology. 2013 Apr 25;168(5):1088-94.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/23278295/"
+                                       },
+                                       {
+                                           "label":  "13. NA JI, SUH DH. Red Light Phototherapy Alone Is Effective for Acne Vulgaris: Randomized, Single-Blinded Clinical Trial. Dermatologic Surgery. 2007 Oct;33(10):1228-33.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/17903156/"
+                                       },
+                                       {
+                                           "label":  "14. Papageorgiou P, Katsambas A, Chu A. Phototherapy with blue (415 nm) and red (660 nm) light in the treatment of acne vulgaris. British Journal of Dermatology. 2000 May;142(5):973-8.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/10809858/"
+                                       },
+                                       {
+                                           "label":  "15. Alba MN, Gerenutti M, Yoshida VMH, Grotto D. Clinical comparison of salicylic acid peel and LED-Laser phototherapy for the treatment of Acne vulgaris in teenagers. Journal of Cosmetic and Laser Therapy. 2016 Nov 23;19(1):49-53.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/27762647/"
+                                       },
+                                       {
+                                           "label":  "16. Aguiar BRL de, Guerra ENS, Normando AGC, Martins CC, Reis PED dos, Ferreira EB. Effectiveness of photobiomodulation therapy in radiation dermatitis: A systematic review and meta-analysis. Critical Reviews in Oncology/Hematology. 2021 Jun;162:103349.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/33989768/"
+                                       },
+                                       {
+                                           "label":  "17. Roche GC, Shanks S, Jackson RF, Holsey LJ. Low-Level Laser Therapy for Reducing the Hip, Waist, and Upper Abdomen Circumference of Individuals with Obesity. Photomedicine and Laser Surgery. 2017 Mar;35(3):142-9.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/27935737/"
+                                       },
+                                       {
+                                           "label":  "18. Caruso-Davis MK, Guillot TS, Podichetty VK, Mashtalir N, Dhurandhar NV, Dubuisson O, et al. Efficacy of Low-Level Laser Therapy for Body Contouring and Spot Fat Reduction. Obesity Surgery. 2010 Apr 15;21(6):722-9.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/20393809/"
+                                       },
+                                       {
+                                           "label":  "19. Barolet D, Boucher A. LED photoprevention: Reduced MED response following multiple LED exposures. Lasers in Surgery and Medicine. 2008;40(2):106-12.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/18306161/"
+                                       },
+                                       {
+                                           "label":  "20. Khoury JG, Goldman MP. Use of light-emitting diode photomodulation to reduce erythema and discomfort after intense pulsed light treatment of photodamage. Journal of Cosmetic Dermatology. 2008 Mar;7(1):30-4.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/18254808/"
+                                       },
+                                       {
+                                           "label":  "21. Alster TS, Wanitphakdeedecha R. Improvement of Postfractional Laser Erythema with Light-Emitting Diode Photomodulation. Dermatologic Surgery. 2009 May;35(5):813-5.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/19397672/"
+                                       },
+                                       {
+                                           "label":  "22. Kim Y, Lim H, Lee S. Effect of low-level laser intervention on dermatitis symptoms and cytokine changes in DNCB-induced atopy mouse model: A randomized controlled trial. Experimental and Therapeutic Medicine. 2021 Aug 20;22(5).",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/34584541/"
+                                       },
+                                       {
+                                           "label":  "23. Kim C-H, Cheong KA, Lim WS, Park H-M, Lee A-Y. Effects of low-dose light-emitting-diode therapy in combination with water bath for atopic dermatitis in NC/Nga mice. Photodermatology, Photoimmunology \u0026 Photomedicine. 2015 Nov 6;32(1):34-43.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/26479265/"
+                                       },
+                                       {
+                                           "label":  "24. Morita H, Kohno J, Tanaka S, Kitano Y, Sagami S. Clinical application of GaAlAs 830 nm diode laser for atopic dermatitis. Laser Therapy. 1993;5(2):75-8.",
+                                           "href":  "https://www.jstage.jst.go.jp/article/islsm/5/2/5_93-OR-08/_article/-char/en"
+                                       },
+                                       {
+                                           "label":  "25. Alsharnoubi J, Mohamed O, Fawzy M. Photobiomodulation effect on children\u0027s scars. Lasers in Medical Science. 2017 Nov 24;33(3):497-501.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/29177979/"
+                                       },
+                                       {
+                                           "label":  "26. Alsharnoubi J, Shoukry KE-S, Fawzy MW, Mohamed O. Evaluation of scars in children after treatment with low-level laser. Lasers in Medical Science. 2018 Jul 4;33(9):1991-5.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/29974280/"
+                                       },
+                                       {
+                                           "label":  "27. Elrashid NAA, Sanad DA, Mahmoud NF, Hamada HA, Abdelmoety AM, Kenawy AM. Effect of orange polarized light on post burn pediatric scar: a single blind randomized clinical trial. Journal of Physical Therapy Science. 2018;30(10):1227-31.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/30349154/"
+                                       },
+                                       {
+                                           "label":  "28. Kurtti A, Nguyen JK, Weedon J, Mamalis A, Lai Y, Masub N, et al. Light emitting diode-red light for reduction of post-surgical scarring: Results from a dose-ranging, split-face, randomized controlled trial. Journal of Biophotonics. 2021 May 4 [cited 2022 May 30].",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/33788987/"
+                                       },
+                                       {
+                                           "label":  "29. Ablon G. Combination 830-nm and 633-nm Light-Emitting Diode Phototherapy Shows Promise in the Treatment of Recalcitrant Psoriasis: Preliminary Findings. Photomedicine and Laser Surgery. 2010 Feb;28(1):141-6.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/19764893/"
+                                       },
+                                       {
+                                           "label":  "30. Kleinpenning MM, Otero ME, van Erp PEJ, Gerritsen MJP, van de Kerkhof PCM. Efficacy of blue light vs. red light in the treatment of psoriasis: a double-blind, randomized comparative study. Journal of the European Academy of Dermatology and Venereology. 2011 Mar 24;26(2):219-25.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/21435024/"
+                                       },
+                                       {
+                                           "label":  "31. Yu H-S, Wu C-S, Kao Y-H, Chiou M-H, Yu C-L. Helium-Neon Laser Irradiation Stimulates Migration and Proliferation in Melanocytes and Induces Repigmentation in Segmental-Type Vitiligo. Journal of Investigative Dermatology. 2003 Jan;120(1):56-64.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/12535198/"
+                                       },
+                                       {
+                                           "label":  "32. Zhevago NA, Samoilova KA. Pro- and Anti-inflammatory Cytokine Content in Human Peripheral Blood after Its Transcutaneous (in Vivo) and Direct (in Vitro) Irradiation with Polychromatic Visible and Infrared Light. Photomedicine and Laser Surgery. 2006 Apr;24(2):129-39.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/16706691/"
+                                       },
+                                       {
+                                           "label":  "33. Zhao J, Tian Y, Nie J, Xu J, Liu D. Red Light and the Sleep Quality and Endurance Performance of Chinese Female Basketball Players. Journal of Athletic Training. 2012 Nov 1;47(6):673-8.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/23182016/"
+                                       },
+                                       {
+                                           "label":  "34. Samoilova KA, Zhevago NA, Petrishchev NN, Zimin AA. Role of Nitric Oxide in the Visible Light-Induced Rapid Increase of Human Skin Microcirculation at the Local and Systemic Levels: II. Healthy Volunteers. Photomedicine and Laser Surgery. 2008 Oct;26(5):443-9.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/18922087/"
+                                       },
+                                       {
+                                           "label":  "35. de Sá CMD. Effect of 660/850 nm LED on the microcirculation of the foot: neurovascular biphasic reflex. Lasers in Medical Science. 2021 Jan 5;36(9):1883-9.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/33398615/"
+                                       },
+                                       {
+                                           "label":  "36. Oron A, Efrati S, Doenyas-Barak K, Tuby H, Maltz L, Oron U. Photobiomodulation Therapy to Autologous Bone Marrow in Humans Significantly Increases the Concentration of Circulating Stem Cells and Macrophages: A Pilot Study. Photobiomodulation, Photomedicine, and Laser Surgery. 2022 Mar 1;40(3):178-82.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/35196142/"
+                                       },
+                                       {
+                                           "label":  "37. Johnstone DM, el Massri N, Moro C, Spana S, Wang XS, Torres N, et al. Indirect application of near infrared light induces neuroprotection in a mouse model of parkinsonism. An abscopal neuroprotective effect. Neuroscience. 2014 Aug;274:93-101.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/24857852/"
+                                       },
+                                       {
+                                           "label":  "38. Park D, Kyung J, Kim D, Hwang S-Y, Choi E-K, Kim Y-B. Anti-hypercholesterolemic and anti-atherosclerotic effects of polarized-light therapy in rabbits fed a high-cholesterol diet. Laboratory Animal Research. 2012;28(1):39.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/22474473/"
+                                       },
+                                       {
+                                           "label":  "39. Chen Q, Yang J, Yin H, Li Y, Qiu H, Gu Y, et al. Optimization of photo-biomodulation therapy for wound healing of diabetic foot ulcers in vitro and in vivo. Biomedical Optics Express. 2022 Mar 25;13(4):2450.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/35519257/"
+                                       },
+                                       {
+                                           "label":  "40. Silva G, Ferraresi C, Almeida RT, Motta ML, Paixão T, Ottone VO, et al. Insulin resistance is improved in high-fat fed mice by photobiomodulation therapy at 630 nm. Journal of Biophotonics. 2020 Jan 7;13(3).",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/31707768/"
+                                       },
+                                       {
+                                           "label":  "41. Saliba A, Du Y, Liu H, Patel S, Roberts R, Berkowitz BA, et al. Photobiomodulation Mitigates Diabetes-Induced Retinopathy by Direct and Indirect Mechanisms: Evidence from Intervention Studies in Pigmented Mice. Bui BV, editor. PLOS ONE. 2015 Oct 1;10(10):e0139003.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/26426815/"
+                                       },
+                                       {
+                                           "label":  "42. Lindqvist PG, Epstein E, Landin-Olsson M, Ingvar C, Nielsen K, Stenbeck M, et al. Avoidance of sun exposure is a risk factor for all-cause mortality: results from the Melanoma in Southern Sweden cohort. Journal of Internal Medicine. 2014 Apr 23;276(1):77-86.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/24697969/"
+                                       },
+                                       {
+                                           "label":  "43. Marshall JE, Byrne SN. Does sunlight protect us from cancer? Photochemical \u0026 Photobiological Sciences. 2017;16(3):416-25.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/28102417/"
+                                       },
+                                       {
+                                           "label":  "44. Lindqvist PG, Olsson H, Landin-Olsson M. Are active sun exposure habits related to lowering risk of type 2 diabetes mellitus in women, a prospective cohort study? Diabetes Research and Clinical Practice. 2010 Oct;90(1):109-14.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/20619913/"
+                                       },
+                                       {
+                                           "label":  "45. Lindqvist PG, Landin-Olsson M, Olsson H. Low sun exposure habits is associated with a dose-dependent increased risk of hypertension: a report from the large MISS cohort. Photochemical \u0026 Photobiological Sciences. 2021 Feb;20(2):285-92.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/33721253/"
+                                       },
+                                       {
+                                           "label":  "46. Langer-Gould A, Lucas R, Xiang A, Chen L, Wu J, Gonzalez E, et al. MS Sunshine Study: Sun Exposure But Not Vitamin D Is Associated with Multiple Sclerosis Risk in Blacks and Hispanics. Nutrients. 2018 Feb 27;10(3):268.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/29495467/"
+                                       },
+                                       {
+                                           "label":  "47. Tang L, Liu M, Ren B, Wu Z, Yu X, Peng C, et al. Sunlight ultraviolet radiation dose is negatively correlated with the percent positive of SARS-CoV-2 and four other common human coronaviruses in the U.S. Science of The Total Environment. 2021 Jan;751:141816.",
+                                           "href":  "https://pubmed.ncbi.nlm.nih.gov/32861186/"
+                                       }
+                                   ]
+                     }
+                 ],
+    "images":  [
+                   {
+                       "src":  "PicsAndVidsOfPeople/TMinus_Promotional_Shoot/tminus-e0cfcf/IMG_5221.web.jpg",
+                       "alt":  "A woman\u0027s profile bathed in red light",
+                       "placement":  "hero"
+                   }
+               ],
+    "flags":  {
+                  "emdash_normalized":  2,
+                  "stripped":  [
+                                   "top nav (Products, Articles + Interviews, Affiliates, Manuals, FAQ, About, Contact)",
+                                   "language selector (EN ES DE FR)",
+                                   "Log In / Create Account",
+                                   "in-article CTA buttons (Shop Devices, More Articles)",
+                                   "footer nav (Products, Shipping, Returns, Terms And Conditions, Privacy Policy)",
+                                   "social links (Facebook, Instagram)",
+                                   "currency selector (150+ currencies)",
+                                   "copyright and Powered by Shopify",
+                                   "payment methods list",
+                                   "site-wide medical disclaimer boilerplate",
+                                   "no stale promo/discount codes present"
+                               ],
+                  "gaps":  [
+                               "Both source scrapes agree and the article body is complete; article text discloses no dose/irradiance (J/cm2 or mW/cm2) or treatment distances (not in source).",
+                               "Inline internal link \u0027What is Red Light Therapy?\u0027 is kept as plain text within the Introduction (its href https://cytoled.com/pages/what-is-red-light-therapy is not attached).",
+                               "Two systemic-effects tables rendered as steps (t=study/year+ref, d=finding); the two 2021 review links preserved as a links block between intro paragraphs to keep reading order.",
+                               "emdash_normalized counts 2 non-numeric en dashes in references (ref 31 \u0027Helium-Neon\u0027 compound rendered as hyphen; ref 37 subtitle en dash rendered as a period); numeric page ranges kept as plain hyphens and non-breaking hyphens normalized to plain hyphens (uncounted)."
+                           ]
+              }
+}

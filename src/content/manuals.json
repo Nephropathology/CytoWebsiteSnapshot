@@ -1,0 +1,63 @@
+{
+  "slug": "manuals",
+  "kind": "company",
+  "title": "Manuals",
+  "eyebrow": "Support",
+  "intro": "Usage, assembly, and more",
+  "sections": [
+    {
+      "type": "links",
+      "heading": "Red/near-infrared light therapy devices",
+      "cover": "DownloadedImagesFromCurrentSite/Manuals/claude/English.png",
+      "coverAlt": "Cover of the CytoLED Operating Manual (Gen 3, v1.2) for red and near-infrared light therapy devices",
+      "items": [
+        { "label": "English", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/CytoLED_Operating_Manual_1.2.pdf?v=1679935165" },
+        { "label": "Spanish", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/CytoLED_Operating_Manual_1.2_Spanish.pdf?v=1737580748" },
+        { "label": "French", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/CytoLED_Manual_French_2022.pdf?v=1679586542" },
+        { "label": "German (coming soon)", "href": "" }
+      ]
+    },
+    {
+      "type": "links",
+      "heading": "Sleep glasses",
+      "cover": "DownloadedImagesFromCurrentSite/Manuals/claude/English_Cover_ce1146b4-e4fb-4877-bf82-f5f03debd694.png",
+      "coverAlt": "Cover of the CytoLED Sleep Glasses manual, a split day and night desert illustration with a Joshua tree",
+      "items": [
+        { "label": "English", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/English_Manual.pdf?v=1759876684" },
+        { "label": "Spanish", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/Spanish_Manual.pdf?v=1759876685" },
+        { "label": "French", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/French_Manual.pdf?v=1759876684" },
+        { "label": "German", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/German_Manual.pdf?v=1759876684" }
+      ]
+    },
+    {
+      "type": "links",
+      "heading": "Legacy stands",
+      "cover": "DownloadedImagesFromCurrentSite/Manuals/claude/pf-d392d3e3--PentaplexStandAssemblyManualCover.png",
+      "coverAlt": "Cover of the CytoLED Pentaplex stand assembly manual",
+      "items": [
+        { "label": "English", "href": "https://cdn.shopify.com/s/files/1/0477/0689/8581/files/CytoLED_Pentaplex_Stand_Assembly_Manual_2022.pdf?v=1679586542" }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "src":  "DownloadedImagesFromCurrentSite/Manuals/claude/DSC3856.web.jpg",
+      "alt": "Man reading a book at dusk wearing CytoLED red-lens sleep glasses in warm ambient light",
+      "placement": "inline"
+    }
+  ],
+  "flags": {
+    "emdash_normalized": 0,
+    "stripped": [
+      "site navigation and header (Products / Articles + Interviews / Affiliates / Manuals / FAQ / About / Contact, language options, Log In / Create Account / Cart)",
+      "call-to-action blocks (Shop Devices, Read Articles)",
+      "Stay In Touch! newsletter subscribe block",
+      "footer navigation and social media links",
+      "site-wide legal disclaimer and copyright line (repeats site-wide; this is not a policy page)"
+    ],
+    "gaps": [
+      "German manual for red/near-infrared devices is listed on the source page as 'coming soon' with no PDF link; kept verbatim with empty href",
+      "page body is only headings plus PDF download links; no additional prose exists in the scrape, so intro is the page's real subtitle 'Usage, assembly, and more'"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "cytoled-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint:css": "stylelint \"src/**/*.{css,scss}\"",
+    "check:copy": "node scripts/no-emdash.mjs",
+    "check:motion": "node scripts/check-motion.mjs",
+    "a11y": "achecker http://127.0.0.1:8123/cytoled-site/dist/index.html",
+    "verify:fast": "node scripts/verify-all.mjs fast",
+    "verify:full": "node scripts/verify-all.mjs full"
+  },
+  "dependencies": {
+    "@carbon/react": "^1.110.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "accessibility-checker": "^4.0.26",
+    "puppeteer": "^25.2.1",
+    "sass": "^1.79.0",
+    "stylelint": "^17.13.0",
+    "stylelint-config-carbon": "^1.22.0",
+    "vite": "^5.4.0"
+  }
+}

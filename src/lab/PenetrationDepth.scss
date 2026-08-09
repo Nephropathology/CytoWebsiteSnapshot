@@ -1,0 +1,192 @@
+/* Penetration-depth lab mechanic. z=0 schematic: square (zero radius), 1px lines,
+   Carbon spacing tokens, brand hues only. NO transitions on the beams (the mechanic
+   is a pure function of progress; the Lab owns time). NO glows: beams are crisp
+   draw-on lines. The tissue block carries its own fixed near-black ground so the
+   orange (660) and purple (850) beams read the same in day and night themes; the
+   surrounding axis and legend text relight via Carbon tokens. */
+
+.pen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cds-spacing-07);
+  inline-size: 100%;
+}
+
+/* left depth axis (qualitative, no numbers) */
+.pen-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  block-size: clamp(200px, 15rem, 260px);
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  gap: var(--cds-spacing-03);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pen-axis-rule {
+  position: relative;
+  flex: 1;
+  background: var(--frame);
+  inline-size: 1px;
+}
+
+.pen-axis-rule::after {
+  position: absolute;
+  border-block-start: 5px solid var(--txt-dim);
+  border-inline: 3px solid transparent;
+  content: "";
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+/* tissue cross-section: flat layered bands on a fixed near-black ground */
+.pen-tissue {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  block-size: clamp(200px, 15rem, 260px);
+  inline-size: clamp(150px, 13rem, 210px);
+}
+
+.pen-band {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.pen-band--epi {
+  background: #141019;
+  block-size: 14%;
+}
+
+.pen-band--derm {
+  background: #100b16;
+  block-size: 32%;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pen-band--sub {
+  background: #0b0912;
+  block-size: 54%;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pen-band-name {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.42);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  inset-block-start: 0.3rem;
+  inset-inline-end: 0.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* the skin surface: a brighter 1px line at the very top */
+.pen-surface {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  block-size: 1px;
+  inline-size: 100%;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+/* a beam column spans the full tissue depth; the LINE inside draws downward */
+.pen-beam {
+  position: absolute;
+  inline-size: 0;
+  inset-block: 0;
+}
+
+.pen-beam-line {
+  position: absolute;
+  inline-size: 3px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: translateX(-50%);
+}
+
+.pen-beam-tag {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  letter-spacing: 0.04em;
+  transform: translate(-50%, -145%);
+  white-space: nowrap;
+}
+
+/* the absorption front: a small crisp square node at the beam tip */
+.pen-beam-tip {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  block-size: 9px;
+  inline-size: 9px;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.pen-beam--red .pen-beam-line { background: #ff6a2c; }
+
+.pen-beam--red .pen-beam-tag { color: #ff8a3c; }
+
+.pen-beam--red .pen-beam-tip { background: #ff6a2c; }
+
+.pen-beam--nir .pen-beam-line { background: #6e3cff; }
+
+.pen-beam--nir .pen-beam-tag { color: #9a78ff; }
+
+.pen-beam--nir .pen-beam-tip { background: #6e3cff; }
+
+/* legend */
+.pen-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-spacing-04);
+  max-inline-size: 12rem;
+}
+
+.pen-legend-row {
+  display: flex;
+  align-items: flex-start;
+  color: var(--txt);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  gap: var(--cds-spacing-03);
+  line-height: 1.35;
+}
+
+.pen-sw {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  block-size: 0.7rem;
+  inline-size: 0.7rem;
+  margin-block-start: 0.1rem;
+}
+
+.pen-sw--red { background: #ff6a2c; }
+
+.pen-sw--nir { background: #6e3cff; }
+
+.pen-note {
+  color: var(--txt-dim);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+@media (width <= 640px) {
+  .pen {
+    flex-wrap: wrap;
+    gap: var(--cds-spacing-05);
+  }
+}
