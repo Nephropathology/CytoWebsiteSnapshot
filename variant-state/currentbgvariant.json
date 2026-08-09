@@ -1,14 +1,14 @@
 {
  "global": {
-  "style": "cb6",
-  "intensity": 3.8,
+  "style": "h5",
+  "intensity": 0.5,
   "speed": 1,
   "density": 7.7,
-  "scale": 2.48,
+  "scale": 0.56,
   "hue": 0,
-  "glo": 0.1,
-  "cglow": 0.65,
-  "lumen": 1,
+  "glo": 3.2,
+  "cglow": 3.25,
+  "lumen": 0.7,
   "cover": 0.55,
   "posx": 0.5,
   "posy": 0.5
