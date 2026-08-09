@@ -3,7 +3,12 @@ import { imgProps } from '../imgset.js';
 import { Link as RouterLink } from 'react-router-dom';
 import { ArrowRight } from '@carbon/icons-react';
 import CountUp from '../components/CountUp.jsx';
-import { contentIndex } from './ContentPage.jsx';
+import Deferred from '../components/Deferred.jsx';
+/* SNAPSHOT perf: the hub used to import contentIndex, eagerly parsing all 19
+   content JSONs (the 87 KB gz ContentPage chunk) for nine cards. The tiny
+   generated manifest (scripts/gen-hub-manifest.mjs) carries exactly the
+   fields the cards render. */
+import hubManifest from '../hub-manifest.json';
 const sp = (n) => `var(--cds-spacing-${n})`;
 
 /* Overnight 2026-07-07: the Articles + Interviews hub (flagship new page).
@@ -22,23 +27,21 @@ const asUrl = (src) => String(src).replace(/\\/g, '/').replace(/^\/+/, '');
    poster frames from the raw t-minus clips as card art - banned. Cards use
    each article's own real imagery (shoot stills / interview headers), which
    are all distinct files now. */
-function excerptOf(d) {
-  if (d.intro) return d.intro;
-  const prose = (d.sections || []).find((s) => s.type === 'prose' && (s.paras || []).length);
-  return prose ? prose.paras[0] : '';
-}
+const bySlug = Object.fromEntries(hubManifest.map((d) => [d.slug, d]));
 
-function Card({ d }) {
-  const img = (d.images || [])[0];
+function Card({ d, eager }) {
+  const img = d.img;
   const src = img && asUrl(img.src);
   const to = '/science/' + d.slug;
   return (
     <RouterLink className="hub-card" to={to}>
-      {src && <span className="hub-card-media"><img {...imgProps(src, '(max-width: 720px) 92vw, 480px')} alt={(img && img.alt) || ''} loading="lazy" /></span>}
+      {/* SNAPSHOT perf: the first cards are the hub's LCP candidates - they
+          load eagerly at high priority; the rest stay lazy */}
+      {src && <span className="hub-card-media"><img {...imgProps(src, '(max-width: 720px) 92vw, 480px')} alt={(img && img.alt) || ''} {...(eager ? { fetchpriority: 'high' } : { loading: 'lazy' })} /></span>}
       <span className="hub-card-body">
         <span className="tag">{d.kind === 'interview' ? 'Interview' : 'Article'}</span>
         <h3>{d.title}</h3>
-        <p>{excerptOf(d).slice(0, 220)}</p>
+        <p>{d.excerpt.slice(0, 220)}</p>
         <span className="go">Read <ArrowRight size={16} /></span>
       </span>
     </RouterLink>
@@ -46,8 +49,8 @@ function Card({ d }) {
 }
 
 export default function ScienceHub() {
-  const articles = ARTICLE_ORDER.map((s) => contentIndex[s]).filter(Boolean);
-  const interviews = INTERVIEW_ORDER.map((s) => contentIndex[s]).filter(Boolean);
+  const articles = ARTICLE_ORDER.map((s) => bySlug[s]).filter(Boolean);
+  const interviews = INTERVIEW_ORDER.map((s) => bySlug[s]).filter(Boolean);
   return (
     <>
       <section className="section no-rule cp-hero">
@@ -74,18 +77,18 @@ export default function ScienceHub() {
         <div className="wrap">
           <h2>Articles</h2>
           <div className="hub-grid" style={{ marginTop: sp('06') }}>
-            {articles.map((d) => <Card key={d.slug} d={d} />)}
+            {articles.map((d, i) => <Card key={d.slug} d={d} eager={i < 2} />)}
           </div>
         </div>
       </section>
-      <section className="section">
+      <Deferred minHeight={700}><section className="section">
         <div className="wrap">
           <h2>Interviews</h2>
           <div className="hub-grid" style={{ marginTop: sp('06') }}>
             {interviews.map((d) => <Card key={d.slug} d={d} />)}
           </div>
         </div>
-      </section>
+      </section></Deferred>
     </>
   );
 }

@@ -529,7 +529,9 @@ export default function ContentPage({ slug: fixedSlug }) {
           About - the page opens typographically (title + the kytos line). */}
       {hero && d.kind !== 'faq' && slug !== 'about' && (
         <section className="section no-rule cp-heromedia"><div className="wrap">
-          <figure className="cp-frame"><img {...imgProps(asUrl(hero.src), '(max-width: 720px) 92vw, 860px')} alt={hero.alt || ''} loading="lazy" /></figure>
+          {/* SNAPSHOT perf: the masthead figure is the article LCP element -
+              eager + high priority, never lazy */}
+          <figure className="cp-frame"><img {...imgProps(asUrl(hero.src), '(max-width: 720px) 92vw, 860px')} alt={hero.alt || ''} fetchpriority="high" /></figure>
         </div></section>
       )}
       {slug === 'about' && (

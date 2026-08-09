@@ -138,7 +138,7 @@ export default function PanelsInstrument() {
           </div>
 
           <div className="jv-gallery">
-            <div className="jv-main"><img {...imgProps(shots[idx], '(max-width: 720px) 92vw, 700px')} alt={`CytoLED ${m.name}, view ${idx + 1}`} /></div>
+            <div className="jv-main"><img {...imgProps(shots[idx], '(max-width: 720px) 92vw, 700px')} alt={`CytoLED ${m.name}, view ${idx + 1}`} fetchpriority="high" /></div>
             <div className="jv-thumbs" role="group" aria-label={`${m.name} images`}>
               {shots.map((src, i) => (
                 <button key={src} type="button" className={'jv-thumb' + (i === idx ? ' on' : '')} aria-pressed={i === idx} aria-label={`View image ${i + 1} of ${shots.length}`} onClick={() => setShot(i)}>

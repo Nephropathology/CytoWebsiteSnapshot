@@ -7,6 +7,7 @@ import BuyButton from '../components/BuyButton.jsx';
 import Reviews from '../components/Reviews.jsx';
 import Reveal from '../components/Reveal.jsx';
 import CountUp from '../components/CountUp.jsx';
+import Deferred from '../components/Deferred.jsx';
 import PinnedBlockShutter from '../components/PinnedBlockShutter.jsx';
 import PinnedMech from '../components/PinnedMech.jsx';
 import Melanopsin480Sweep from '../lab/Melanopsin480Sweep.jsx';
@@ -42,7 +43,7 @@ export default function GlassesInstrument() {
       <section className="section no-rule jv-hero">
         <div className="wrap jv-grid">
           <div className="jv-gallery">
-            <div className="jv-main"><img {...imgProps(imgs[img], '(max-width: 720px) 92vw, 700px')} alt="CytoSleep glasses" /></div>
+            <div className="jv-main"><img {...imgProps(imgs[img], '(max-width: 720px) 92vw, 700px')} alt="CytoSleep glasses" fetchpriority="high" /></div>
             <div className="jv-thumbs" role="group" aria-label="CytoSleep images">
               {imgs.map((src, i) => (
                 <button key={i} type="button" className={'jv-thumb' + (i === img ? ' on' : '')} aria-pressed={i === img} aria-label={`View image ${i + 1} of ${imgs.length}`} onClick={() => setImg(i)}>
@@ -83,7 +84,7 @@ export default function GlassesInstrument() {
       {/* every spec, explained (critique C18/C19: reframe + explain why it matters)
           brief 13: ambient bg classes now carry CONTINUOUSLY down the page (the
           three flat sections before "One pigment" were the filed inconsistency) */}
-      <section className="section no-rule jv-band bg-rings">
+      <Deferred minHeight={900}><section className="section no-rule jv-band bg-rings">
         <div className="wrap">
           <p className="eyebrow">Specifications</p>
           <h2>Every number, <b>and why it matters at night.</b></h2>
@@ -100,9 +101,9 @@ export default function GlassesInstrument() {
             ))}
           </Reveal>
         </div>
-      </section>
+      </section></Deferred>
 
-      <section className="section no-rule jv-band bg-soft">
+      <Deferred minHeight={800}><section className="section no-rule jv-band bg-soft">
         <div className="wrap">
           <p className="eyebrow">The measurement, CytoSleep vs a typical competitor</p>
           <h2>Blocks where it counts. <b>Leaks nowhere.</b></h2>
@@ -111,10 +112,10 @@ export default function GlassesInstrument() {
               collision) with the three original graphs from live cytoled.com. */}
           <OriginalTransmissionGraphs />
         </div>
-      </section>
+      </section></Deferred>
 
       {/* the science, real cytoled.com melanopsin copy (the 'why it matters' the critique asked for) */}
-      <section className="section no-rule jv-band bg-soft">
+      <Deferred minHeight={800}><section className="section no-rule jv-band bg-soft">
         <div className="wrap" style={{ maxWidth: '64rem' }}>
           <p className="eyebrow">Why blocking blue and green works</p>
           <h2>One pigment decides whether your brain <b>thinks it is daytime.</b></h2>
@@ -130,7 +131,7 @@ export default function GlassesInstrument() {
           </div>
           <p className="cite" style={{ marginTop: sp('05') }}>Drawn from the melanopsin and wakefulness explainer on cytoled.com. General mechanism, not medical advice.</p>
         </div>
-      </section>
+      </section></Deferred>
 
       {/* brief 14: THE GATE melanopsin graph REMOVED. brief 16/17: the STAR-KEEPER
           melanopsin-480 sweep (Maurits: "really, really excellent") takes its slot -
@@ -138,17 +139,17 @@ export default function GlassesInstrument() {
           a probe across the spectrum and watch the wakeful-signal meter spike at
           480 nm blue-green, then flatline through red and IR. Real curve (Govardovskii
           A1 nomogram, peak 480). No placeholder copy. */}
-      <PinnedMech
+      <Deferred minHeight={900}><PinnedMech
         mech={Melanopsin480Sweep}
         kicker="The wakeful signal, measured"
         title="Only one colour wakes you up."
         caption="Your brain reads daytime through one pigment, melanopsin, and its response peaks at 480 nm blue-green. Across red and the 660 to 850 nm band it is essentially silent. That is why CytoSleep blocks the cool end and keeps the warm band open. The curve is the standard human melanopsin action spectrum, peaking at 480 nm."
         viewports={2.6}
         mobileViewports={2.2}
-      />
+      /></Deferred>
 
       {/* who it's for (critique #15 MORE CONTENT) */}
-      <section className="section no-rule jv-band bg-rings">
+      <Deferred minHeight={700}><section className="section no-rule jv-band bg-rings">
         <div className="wrap">
           <p className="eyebrow">Who wears them, and when</p>
           <h2>One job, <b>done at the right time.</b></h2>
@@ -158,22 +159,22 @@ export default function GlassesInstrument() {
             ))}
           </Reveal>
         </div>
-      </section>
+      </section></Deferred>
 
-      <section className="section no-rule jv-band bg-mesh">
+      <Deferred minHeight={620}><section className="section no-rule jv-band bg-mesh">
         <div className="wrap" style={{ maxWidth: '56rem' }}>
           <p className="eyebrow">FAQ</p>
           <h2>Before you <b>put them on.</b></h2>
           <Accordion size="lg" style={{ marginTop: sp('06') }}>{GLASSES_FAQ.map((f, i) => (<AccordionItem key={i} title={f.q}>{f.a}</AccordionItem>))}</Accordion>
         </div>
-      </section>
+      </section></Deferred>
 
-      <section className="section no-rule jv-band bg-soft">
+      <Deferred minHeight={860}><section className="section no-rule jv-band bg-soft">
         <div className="wrap">
           <p className="eyebrow">What people say</p><h2>Real wearers, in their words.</h2>
           <Reviews count={6} /><p className="cite" style={{ marginTop: sp('06') }}>Verbatim from CytoSleep affiliates. Words unedited, photos as provided.</p>
         </div>
-      </section>
+      </section></Deferred>
     </>
   );
 }
