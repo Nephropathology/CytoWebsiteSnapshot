@@ -48,10 +48,10 @@ export const INTERVIEWS = [
      pages (person with the device), fetched 2026-07-22 into
      ArticlesAndInterviews/live/. Heiskanen's live page carries no in-article
      photo, so his listing portrait stays. */
-  { name: 'Ray Peat', note: 'The biologist who wrote about the mitochondrial effects of red light decades early, and started us on this path.', img: '/DownloadedImagesFromCurrentSite/ArticlesAndInterviews/live/PeatInArticle.png', to: '/science/ray-peat-interview' },
-  { name: 'Vladimir Heiskanen', note: 'Compiler of the photobiomodulation research database, on the past, present and future of the field.', img: '/DownloadedImagesFromCurrentSite/ArticlesAndInterviews/originals/pf-6fdfc0df--vladhed.png', to: '/science/vladimir-heiskanen-interview' },
-  { name: 'Jelle Hoste', note: 'Two-time Belgian CrossFit champion on taking recovery as seriously as training.', img: '/DownloadedImagesFromCurrentSite/ArticlesAndInterviews/live/Jelle1halfsize.png', to: '/science/jelle-hoste-interview' },
-  { name: 'FreddyFairhair', note: 'From YouTube to meditation coaching, on routine, confidence, and where the Triplex fits.', img: '/DownloadedImagesFromCurrentSite/ArticlesAndInterviews/live/Fredinlight.jpg', to: '/science/freddyfairhair-interview' },
+  { name: 'Ray Peat', note: 'The biologist who wrote about the mitochondrial effects of red light decades early, and started us on this path.', img: 'DownloadedImagesFromCurrentSite/ArticlesAndInterviews/live/PeatInArticle.png', to: '/science/ray-peat-interview' },
+  { name: 'Vladimir Heiskanen', note: 'Compiler of the photobiomodulation research database, on the past, present and future of the field.', img: 'DownloadedImagesFromCurrentSite/ArticlesAndInterviews/originals/pf-6fdfc0df--vladhed.png', to: '/science/vladimir-heiskanen-interview' },
+  { name: 'Jelle Hoste', note: 'Two-time Belgian CrossFit champion on taking recovery as seriously as training.', img: 'DownloadedImagesFromCurrentSite/ArticlesAndInterviews/live/Jelle1halfsize.png', to: '/science/jelle-hoste-interview' },
+  { name: 'FreddyFairhair', note: 'From YouTube to meditation coaching, on routine, confidence, and where the Triplex fits.', img: 'DownloadedImagesFromCurrentSite/ArticlesAndInterviews/live/Fredinlight.jpg', to: '/science/freddyfairhair-interview' },
 ];
 
 export const FAQ_LONG = [

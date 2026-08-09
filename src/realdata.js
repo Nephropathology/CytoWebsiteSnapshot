@@ -3,8 +3,8 @@
    from the reference build's data files. Specs/prices from CANON §12. Reviews
    verbatim. Assets absolute-from-server-root so they resolve from any subpath. */
 
-const PANEL = '/DownloadedImagesFromCurrentSite/CollectionsPage/originals/';
-const PEOPLE = '/_archive/website-site-v1-2026-05-31/assets/people/';
+const PANEL = 'DownloadedImagesFromCurrentSite/CollectionsPage/originals/';
+const PEOPLE = '_archive/website-site-v1-2026-05-31/assets/people/';
 const CDN = 'https://cdn.shopify.com/s/files/1/0477/0689/8581/files/';
 
 export const ASSETS = {
@@ -12,25 +12,25 @@ export const ASSETS = {
      product lines - jordan reading in the glasses crossfading into t-minus
      panel footage (cut STRICTLY from Tminuscut/...chf3.mp4, the designated
      high-fps master; raw shoot clips are banned site-wide). */
-  portalVideo: '/forge-assets/video/tminus/hero-mark-mix.mp4',
-  portalPoster: '/forge-assets/video/real/jordan-real-reading-poster.jpg',
-  recoveryPhoto: '/DownloadedImagesFromCurrentSite/One/originals/OneImage2.jpg',
-  manPanels: '/DownloadedImagesFromCurrentSite/CollectionsPage/originals/6-topaz-exposure_76bf989b-0c54-4f76-9a84-926ee3d1605e.jpg',
+  portalVideo: 'forge-assets/video/tminus/hero-mark-mix.mp4',
+  portalPoster: 'forge-assets/video/real/jordan-real-reading-poster.jpg',
+  recoveryPhoto: 'DownloadedImagesFromCurrentSite/One/originals/OneImage2.jpg',
+  manPanels: 'DownloadedImagesFromCurrentSite/CollectionsPage/originals/6-topaz-exposure_76bf989b-0c54-4f76-9a84-926ee3d1605e.jpg',
   jordanReading: PEOPLE + 'jordan-glasses-reading-closeup.jpg',
-  glassesProduct: '/DownloadedImagesFromCurrentSite/CytoSleepGlasses/originals/pf-901a7906--Glasses1.jpg',
+  glassesProduct: 'DownloadedImagesFromCurrentSite/CytoSleepGlasses/originals/pf-901a7906--Glasses1.jpg',
   glassesPeople: [PEOPLE + 'jordan-glasses-three-quarter.jpg', PEOPLE + 'woman-glasses-selfie.jpg', PEOPLE + 'man-glasses-laughing-1.jpg', PEOPLE + 'jordan-glasses-reading-sofa.jpg'],
 };
 const PHOTO = { zero: PANEL + 'pf-b7a85eee--ZeroPre.jpg', one: PANEL + 'pf-a85eee50--OnePre.jpg', 'one-plus': PANEL + 'pf-5eee5074--OnePlusPre.jpg', duplex: PANEL + 'pf-ee507476--DuplexPre.jpg', triplex: PANEL + 'pf-507476a8--TriplexPre.jpg', pentaplex: PANEL + 'pf-7476a87c--PentaplexPre.jpg' };
 
 /* REAL people-using-the-lights footage (verified by frames, round 8). webm+poster
    ready. RV = web-ready glasses/lifestyle set; r8/ = newly transcoded panel clips. */
-const RV = '/forge-assets/video/real/', R8 = '/forge-assets/video/r8/', TM = '/forge-assets/video/tminus/';
+const RV = 'forge-assets/video/real/', R8 = 'forge-assets/video/r8/', TM = 'forge-assets/video/tminus/';
 const clip = (base, dir = RV) => ({ mp4: dir + base + '.mp4', webm: dir + base + '.webm', poster: dir + base + '-poster.jpg' });
 export const VIDEO = {
   /* D-H2 (2026-07-23): the raw-shoot overnight/ namespace is BANNED. The nine
      unused raw entries are deleted; the jordan glasses clip (allowed footage -
      the shoot has no glasses scenes) moved to /forge-assets/video/jordan/. */
-  bedGlasses: { mp4: '/forge-assets/video/jordan/jordan-bed-glasses.mp4', webm: '/forge-assets/video/jordan/jordan-bed-glasses.webm', poster: '/forge-assets/video/jordan/jordan-bed-glasses-poster.jpg' },
+  bedGlasses: { mp4: 'forge-assets/video/jordan/jordan-bed-glasses.mp4', webm: 'forge-assets/video/jordan/jordan-bed-glasses.webm', poster: 'forge-assets/video/jordan/jordan-bed-glasses-poster.jpg' },
   /* Maurits pass 2026-07-22: clips cut from the DESIGNATED t-minus master
      (Tminuscut/...starlight_mini_1_chf3.mp4, 1080p50) - the only permitted
      source for t-minus motion. Scene-clean cuts, 2-5s loops. */
@@ -48,12 +48,12 @@ export const VIDEO = {
   panelWoman: clip('cytowoman', R8),       // woman in the glowing red panel light
   oneplusDimmer: clip('oneplus-dimmer', R8), // close-up of the One Plus dimmer dial + fan
 };
-export function gallery(id) { const g = [PHOTO[id], ASSETS.recoveryPhoto, ASSETS.manPanels]; if (id === 'one' || id === 'one-plus') g.splice(1, 0, '/DownloadedImagesFromCurrentSite/One/originals/OneImage3_2.jpg'); return g; }
+export function gallery(id) { const g = [PHOTO[id], ASSETS.recoveryPhoto, ASSETS.manPanels]; if (id === 'one' || id === 'one-plus') g.splice(1, 0, 'DownloadedImagesFromCurrentSite/One/originals/OneImage3_2.jpg'); return g; }
 
 // REAL per-model product gallery (critique #12a: products need multiple images). These are
 // the actual shots from each model's OWN cytoled.com product page — never another model's
 // photo (integrity). Front "Pre" shot + that model's own extra images that are on disk.
-const DL = '/DownloadedImagesFromCurrentSite/';
+const DL = 'DownloadedImagesFromCurrentSite/';
 export const GALLERY = {
   zero: [PHOTO.zero, DL + 'Zero/originals/Zero2.png', DL + 'Zero/originals/Zero3.png'],
   one: [PHOTO.one, DL + 'One/originals/OneImage2.jpg', DL + 'One/originals/OneImage3_2.jpg'],
@@ -164,13 +164,13 @@ export const IRRADIANCE = {
 };
 
 export const REVIEWS = [
-  { name: 'Ty Ronning', role: 'Pro Ice Hockey Player', badge: 'Fast evening effect', img: '/PicsAndVidsOfPeople/tronn7_post_10_13_2025_12_56_06_PM3742434380569771101.jpg', cdn: CDN + 'tronn7_post_10_13_2025_12_56_06_PM3742434380569771101.jpg?v=1777250379', quote: 'The glasses are amazing. I didn’t expect them to work so fast. 30 minutes and I feel the effects. It’s insane.' },
-  { name: 'Jordan Motyl', role: 'Cameraman', badge: 'Sleep quality before bed', img: '/PicsAndVidsOfPeople/DSC3839_03dfe1d5-3ab2-45b2-b09a-eb52671e9859.png', cdn: CDN + 'DSC3839_03dfe1d5-3ab2-45b2-b09a-eb52671e9859.png?v=1777250576', quote: 'These glasses had a surprising effect. I’ll admit, my first impression was a bit disorienting, but I started noticing the benefits as soon as the next day. I was falling asleep faster, and there was a real sense of calm that, combined with avoiding screens before bed, turned out to be incredibly beneficial for my sleep. After several weeks, my activity tracker shows a genuine improvement in my sleep quality.' },
-  { name: 'Tracy Williamson', role: 'Bodybuilder', badge: 'Deeper sleep, wakes refreshed', img: '/PicsAndVidsOfPeople/tracy-williamson-cytosleep.png', cdn: null /* v11 H-02: self-hosted (was the bundle's one live Shopify-CDN embed) */, quote: 'Three weeks in with my red light glasses from @cytoledmedia and the difference is real. I’m sleeping deeper, tossing and turning way less, and waking up refreshed instead of groggy. It’s like my circadian rhythm finally got the memo. Grateful for this game-changing wellness tool. If you’ve been struggling with sleep or sluggish mornings, this might be your sign to give it a try.' },
-  { name: 'Antoine Fombonne', role: 'Fitness coach, Bayesian France', badge: 'Evening routine', img: '/PicsAndVidsOfPeople/WhatsApp_Image_2025-11-02_at_20.33.23.jpg', cdn: CDN + 'WhatsApp_Image_2025-11-02_at_20.33.23.jpg?v=1777250385', quote: 'I really like my CytoSleep glasses. Before receiving them I was afraid they would fit a bit too wide on my face, but they actually fit great. They’re perfect for when I’m working late on my computer or smartphone, as I get quite a lot of screen time unfortunately. The frame is minimal and elegant compared to the construction worker designs glasses I used to buy before I discovered CytoLED. Now my wife lets me wear them at home before going to bed, and I can take care of my circadian rhythm.' },
-  { name: 'Elisa Senra', role: 'Holistic Health Coach', badge: 'Falls asleep faster', img: '/PicsAndVidsOfPeople/IMG_2551_1.jpg', cdn: CDN + 'IMG_2551_1.jpg?v=1777250384', quote: 'I love my CytoLED red glasses. They’re extremely lightweight and I’ve already gotten very used to wearing them to look at my phone, my computer, or to watch a movie at night. I’ve noticed a huge difference in how quickly I fall asleep. My sleep quality is much better, and my eyes also get less tired if I have to work with screens at night. I truly recommend them.' },
-  { name: 'Jara Díaz', role: 'Longevity & biohacking coach', badge: 'Restorative sleep', img: '/PicsAndVidsOfPeople/O7r8Jafu4R7VzB8RikPWm_FkDuzPWm.png', cdn: CDN + 'O7r8Jafu4R7VzB8RikPWm_FkDuzPWm.png?v=1777250384', quote: 'I’ve tried different types of blue light blocking glasses, and the CytoLED red-lens glasses have made the biggest difference in my sleep quality. CytoLED offers a broader spectrum of light blocking. Since using them consistently in the evening, my sleep feels more restorative and I wake up feeling more refreshed. They’re now an essential part of my afternoon-nighttime routine.' },
-  { name: 'Charles, Kiné Coach Santé', role: 'Holistic Health Coach', badge: 'Less tired eyes', img: '/PicsAndVidsOfPeople/9.jpg', cdn: CDN + '9.jpg?v=1777250384', quote: 'When I’m working on my laptop at night, I can genuinely feel the difference. My eyes don’t get as tired, and I fall asleep so much more easily, even after finishing work late. On evenings when I’m not working, I naturally feel like heading to bed earlier, without forcing anything. I’m pretty blown away by the effect so far.' },
+  { name: 'Ty Ronning', role: 'Pro Ice Hockey Player', badge: 'Fast evening effect', img: 'PicsAndVidsOfPeople/tronn7_post_10_13_2025_12_56_06_PM3742434380569771101.jpg', cdn: CDN + 'tronn7_post_10_13_2025_12_56_06_PM3742434380569771101.jpg?v=1777250379', quote: 'The glasses are amazing. I didn’t expect them to work so fast. 30 minutes and I feel the effects. It’s insane.' },
+  { name: 'Jordan Motyl', role: 'Cameraman', badge: 'Sleep quality before bed', img: 'PicsAndVidsOfPeople/DSC3839_03dfe1d5-3ab2-45b2-b09a-eb52671e9859.png', cdn: CDN + 'DSC3839_03dfe1d5-3ab2-45b2-b09a-eb52671e9859.png?v=1777250576', quote: 'These glasses had a surprising effect. I’ll admit, my first impression was a bit disorienting, but I started noticing the benefits as soon as the next day. I was falling asleep faster, and there was a real sense of calm that, combined with avoiding screens before bed, turned out to be incredibly beneficial for my sleep. After several weeks, my activity tracker shows a genuine improvement in my sleep quality.' },
+  { name: 'Tracy Williamson', role: 'Bodybuilder', badge: 'Deeper sleep, wakes refreshed', img: 'PicsAndVidsOfPeople/tracy-williamson-cytosleep.png', cdn: null /* v11 H-02: self-hosted (was the bundle's one live Shopify-CDN embed) */, quote: 'Three weeks in with my red light glasses from @cytoledmedia and the difference is real. I’m sleeping deeper, tossing and turning way less, and waking up refreshed instead of groggy. It’s like my circadian rhythm finally got the memo. Grateful for this game-changing wellness tool. If you’ve been struggling with sleep or sluggish mornings, this might be your sign to give it a try.' },
+  { name: 'Antoine Fombonne', role: 'Fitness coach, Bayesian France', badge: 'Evening routine', img: 'PicsAndVidsOfPeople/WhatsApp_Image_2025-11-02_at_20.33.23.jpg', cdn: CDN + 'WhatsApp_Image_2025-11-02_at_20.33.23.jpg?v=1777250385', quote: 'I really like my CytoSleep glasses. Before receiving them I was afraid they would fit a bit too wide on my face, but they actually fit great. They’re perfect for when I’m working late on my computer or smartphone, as I get quite a lot of screen time unfortunately. The frame is minimal and elegant compared to the construction worker designs glasses I used to buy before I discovered CytoLED. Now my wife lets me wear them at home before going to bed, and I can take care of my circadian rhythm.' },
+  { name: 'Elisa Senra', role: 'Holistic Health Coach', badge: 'Falls asleep faster', img: 'PicsAndVidsOfPeople/IMG_2551_1.jpg', cdn: CDN + 'IMG_2551_1.jpg?v=1777250384', quote: 'I love my CytoLED red glasses. They’re extremely lightweight and I’ve already gotten very used to wearing them to look at my phone, my computer, or to watch a movie at night. I’ve noticed a huge difference in how quickly I fall asleep. My sleep quality is much better, and my eyes also get less tired if I have to work with screens at night. I truly recommend them.' },
+  { name: 'Jara Díaz', role: 'Longevity & biohacking coach', badge: 'Restorative sleep', img: 'PicsAndVidsOfPeople/O7r8Jafu4R7VzB8RikPWm_FkDuzPWm.png', cdn: CDN + 'O7r8Jafu4R7VzB8RikPWm_FkDuzPWm.png?v=1777250384', quote: 'I’ve tried different types of blue light blocking glasses, and the CytoLED red-lens glasses have made the biggest difference in my sleep quality. CytoLED offers a broader spectrum of light blocking. Since using them consistently in the evening, my sleep feels more restorative and I wake up feeling more refreshed. They’re now an essential part of my afternoon-nighttime routine.' },
+  { name: 'Charles, Kiné Coach Santé', role: 'Holistic Health Coach', badge: 'Less tired eyes', img: 'PicsAndVidsOfPeople/9.jpg', cdn: CDN + '9.jpg?v=1777250384', quote: 'When I’m working on my laptop at night, I can genuinely feel the difference. My eyes don’t get as tired, and I fall asleep so much more easily, even after finishing work late. On evenings when I’m not working, I naturally feel like heading to bed earlier, without forcing anything. I’m pretty blown away by the effect so far.' },
 ];
 
 export const MARK = {

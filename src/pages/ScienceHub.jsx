@@ -14,7 +14,8 @@ const sp = (n) => `var(--cds-spacing-${n})`;
 const ARTICLE_ORDER = ['what-is-red-light-therapy', 'at-home-versus-research-dosing', 'red-light-therapy-and-skin-health', 'resistance-exercise', 'melatonin'];
 const INTERVIEW_ORDER = ['vladimir-heiskanen-interview', 'ray-peat-interview', 'jelle-hoste-interview', 'freddyfairhair-interview'];
 
-const asUrl = (src) => '/' + String(src).replace(/\\/g, '/');
+/* SNAPSHOT: relative urls (subpath hosting; see ContentPage.jsx) */
+const asUrl = (src) => String(src).replace(/\\/g, '/').replace(/^\/+/, '');
 
 /* Maurits 2026-07-23: the brief-46 CARD_IMG override pulled RANDOM video
    poster frames from the raw t-minus clips as card art - banned. Cards use

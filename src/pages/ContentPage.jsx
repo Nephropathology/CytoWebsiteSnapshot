@@ -45,7 +45,10 @@ const bySlug = {};
 for (const m of Object.values(modules)) { const d = m.default || m; if (d && d.slug) bySlug[d.slug] = d; }
 export const contentIndex = bySlug;
 
-const asUrl = (src) => '/' + String(src).replace(/\\/g, '/');
+/* SNAPSHOT: RELATIVE urls - the site is hosted under a subpath (GitHub Pages
+   /CytoWebsiteSnapshot/, local /dist/), where root-absolute media 404s. Hash
+   routing keeps the document path constant, so relative always resolves. */
+const asUrl = (src) => String(src).replace(/\\/g, '/').replace(/^\/+/, '');
 const wordCount = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
 // collapse a container cleanly if its image fails to load (some asset trees are
 // not present in every build), instead of showing a broken-image placeholder
@@ -581,9 +584,9 @@ export default function ContentPage({ slug: fixedSlug }) {
               </div>
               <figure className="about-eng-fig">
                 <SectionVideo
-                  src="/forge-assets/video/about/led-exploded.mp4"
-                  webm="/forge-assets/video/about/led-exploded.webm"
-                  poster="/forge-assets/video/about/led-exploded-poster.jpg"
+                  src="forge-assets/video/about/led-exploded.mp4"
+                  webm="forge-assets/video/about/led-exploded.webm"
+                  poster="forge-assets/video/about/led-exploded-poster.jpg"
                 />
                 <figcaption className="pmech-cap">The One head, exploded. Blender render from the measured lattice.</figcaption>
               </figure>

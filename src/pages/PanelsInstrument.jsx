@@ -250,7 +250,7 @@ export default function PanelsInstrument() {
           of a mood statement. ---- */}
       <section className="section no-rule jv-band">
         <div className="wrap jv-split jv-split--rev">
-          <figure className="jv-photo"><img src="/forge-assets/video/tminus/tminus-evening-couch-poster.jpg" alt="An evening panel session on the couch" loading="lazy" /></figure>
+          <figure className="jv-photo"><img src="forge-assets/video/tminus/tminus-evening-couch-poster.jpg" alt="An evening panel session on the couch" loading="lazy" /></figure>
           <div className="jv-split-copy">
             <p className="eyebrow">Where it fits your day</p>
             <h2>Ten minutes, <b>whenever suits you.</b></h2>
