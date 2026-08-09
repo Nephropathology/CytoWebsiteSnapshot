@@ -1,3 +1,5 @@
+import { DIALS } from './variantlab.js';
+
 /* ORB GL (2026-07-24, Maurits: "needs to be a real 3d object and the
    rendering needs to be taken seriously").
 
@@ -387,20 +389,13 @@ export function mountOrbGL(root, { reduced = false, preset = 'o1' } = {}) {
   const orbs = [...root.querySelectorAll('.hero-orb')];
   if (!orbs.length) return null;
 
-  /* live ORBS dial overrides from the variant lab (no remount needed) */
-  let dialOv = {};
-  try { dialOv = (JSON.parse(localStorage.getItem('cyto-varlab-v1') || '{}').dials || {}).orbs || {}; } catch (_) { /* defaults */ }
-  const onLab = (e) => {
-    dialOv = ((e.detail || {}).dials || {}).orbs || {};
-    if (reduced) units.forEach((u) => { if (!u.lost) drawUnit(u, 0); });
-  };
-  window.addEventListener('cyto-varlab', onLab);
+  /* SNAPSHOT LOCK: the saved ORBS dials are baked constants now */
+  const dialOv = DIALS.orbs || {};
 
   const units = [];
   /* a mid-loop GL failure must UNDO the orbs already mounted, or their DOM
      fallbacks stay hidden under dead canvases (Sol finding #10) */
   const bail = () => {
-    window.removeEventListener('cyto-varlab', onLab);
     for (const o of orbs) {
       const c = o.querySelector('.orb-glcv');
       if (c) c.remove();
@@ -560,7 +555,6 @@ export function mountOrbGL(root, { reduced = false, preset = 'o1' } = {}) {
   return () => {
     cancelAnimationFrame(raf);
     if (ro) ro.disconnect();
-    window.removeEventListener('cyto-varlab', onLab);
     lossHandlers.forEach(({ u, onLost }) => u.cv.removeEventListener('webglcontextlost', onLost));
     units.forEach((u) => { u.cv.remove(); u.orb.classList.remove('orb--gl', 'orb--textin'); });
   };

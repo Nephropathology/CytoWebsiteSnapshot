@@ -3,8 +3,6 @@ import { GlobalTheme } from '@carbon/react';
 import { Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import PageMeta from './pagemeta.jsx';
 import { useCircadian } from './circadian.jsx';
-import { initVariantState } from './variantstate.js';
-import { applyAutoTier } from './autotier.js';
 import { CartProvider } from './cart.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
 import AmbientGlow from './components/AmbientGlow.jsx';
@@ -21,7 +19,6 @@ import Glasses from './pages/Glasses.jsx';
    stay in the entry chunk. */
 const ContentPage = lazy(() => import('./pages/ContentPage.jsx'));
 const ScienceHub = lazy(() => import('./pages/ScienceHub.jsx'));
-const Lab = lazy(() => import('./pages/Lab.jsx'));
 
 /* Overnight build 2026-07-07: this app is ONE standalone site (forked from variant A,
    which stays frozen in cytoled-site/). A's pages mount at the ROOT; the other
@@ -61,12 +58,9 @@ function Layout() {
 
 export default function App() {
   const { carbonTheme } = useCircadian();
-  /* Maurits 2026-07-24: the saved variant-state files (variant-state/*.json,
-     written by the lab's Save buttons through serve_lan.py) load once on boot
-     and win over localStorage - pick on the desktop, see it on the phone. */
-  /* v8+ auto-fallback: the tier heuristic runs AFTER the state files load
-     so its (weak-device-only) decision is the last word at boot */
-  useEffect(() => { initVariantState().then(() => applyAutoTier()).catch(() => applyAutoTier()); }, []);
+  /* SNAPSHOT LOCK: the variant-state boot fetch is gone - every pick is baked
+     as a constant (variantlab.js). Progressive tier init runs in main.jsx
+     BEFORE the first render so strong devices never paint the baseline. */
   return (
     <GlobalTheme theme={carbonTheme}>
       <CartProvider>
@@ -83,7 +77,6 @@ export default function App() {
           <Route path="panels" element={<Panels />} />
           <Route path="glasses" element={<Glasses />} />
           <Route path="science" element={<ScienceHub />} />
-          <Route path="lab" element={<Lab />} />
           <Route path="science/:slug" element={<ContentPage />} />
           <Route path="faq" element={<ContentPage slug="faq" />} />
           <Route path="about" element={<ContentPage slug="about" />} />

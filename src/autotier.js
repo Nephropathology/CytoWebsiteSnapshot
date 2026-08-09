@@ -1,83 +1,63 @@
-/* AUTOMATIC FALLBACK (Maurits 2026-07-29: "strong automatic fallback is
-   the next thing"). The light tiers existed but were dial-picked only -
-   a weak phone got the FULL tier by default. This module is the
-   automatic transmission over the existing gearbox:
+/* PROGRESSIVE ENHANCEMENT (Maurits ruling 2026-08-09, replacing the old
+   auto-DEMOTION heuristic): every device starts at the baseline tiers in
+   variantlab.js (lite background, solid surfaces, still video) and is
+   UPGRADED to the chosen full experience when it proves capable.
 
-   - BOOT heuristic: deviceMemory / hardwareConcurrency / saveData /
-     connection class pick bgq + glass + video tiers before first paint
-     of the heavy systems.
-   - RUNTIME backstop (in BgField): if the full tier's render-cost
-     governor stays engaged for 10s, the background demotes to lite for
-     the session - catches weak hardware the heuristic cannot see
-     (Firefox/Safari report no deviceMemory).
-   - PRECEDENCE: any EXPLICIT tier choice in the Variant Control strip
-     sets a permanent flag and auto-tier never touches the lab again.
-     Files/localStorage defaults are presets, not choices - auto-tier
-     outranks them ONLY on detected-weak devices.
+   - Strong positive signals (memory + cores) upgrade instantly, before the
+     heavy systems first paint - most desktops and recent phones never see
+     the baseline at all.
+   - Everything else gets a short measured rAF probe on the baseline; a
+     sustained smooth cadence upgrades the visuals a moment later. Weak
+     hardware simply keeps the baseline - nothing is ever silently taken
+     away from a device that was already showing the full experience.
+   - prefers-reduced-motion keeps video on stills (autoplaying clips are
+     motion) and the background canvas renders its single static frame
+     regardless of tier (handled in BgField).
+   - Data-saver / 2g connections keep video on stills: the clips are
+     multi-MB and "enhancement" must not eat a metered connection.
 
-   orbeng is never auto-set: the DOM engine costs MORE CPU than WebGL
-   (measured +47%) - its only honest trigger is WebGL being absent,
-   which already falls back automatically in orbgl.js. */
-import { readLab, writeLab } from './variantlab.js';
+   The runtime render-cost governor in BgField stays: it reacts to MEASURED
+   sustained jank on this session only - that is the honest floor under
+   progressive enhancement, not a heuristic guess. */
+import { writeLab, TARGET_TIERS } from './variantlab.js';
 
-/* v9 M-02: PER-CATEGORY choice flags - one explicit bgq pick must not
-   orphan glass/video from auto management. The old v1 boolean migrates
-   as "all categories chosen" (conservative). */
-const USER_FLAG = 'cyto-tier-user-v2';
-const TIER_KEYS = ['bgq', 'glass', 'video', 'orbeng'];
-
-function readFlags() {
-  try {
-    /* Sol v9: the v1 boolean only ever existed on dev machines (2 days,
-       our own probes) - a sticky all-chosen migration would exempt those
-       profiles from per-category automation forever. One-time convert:
-       drop v1, keep whatever v2 says. */
-    if (localStorage.getItem('cyto-tier-user-v1')) localStorage.removeItem('cyto-tier-user-v1');
-    return JSON.parse(localStorage.getItem(USER_FLAG)) || {};
-  } catch (_) { return {}; }
-}
-
-export function markTierChoice(key) {
-  if (!TIER_KEYS.includes(key)) return;
-  try {
-    const f = readFlags(); f[key] = 1;
-    localStorage.setItem(USER_FLAG, JSON.stringify(f));
-  } catch (_) { /* noop */ }
-}
-
-export function userChoseTier(key) {
-  const f = readFlags();
-  return key ? !!f[key] : Object.keys(f).length > 0;
-}
-
-export function detectTier() {
-  const mem = navigator.deviceMemory || 8;          /* undefined (FF/Safari) = no signal */
-  const cores = navigator.hardwareConcurrency || 8;
+export function initProgressiveTier() {
+  if (typeof window === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mem = navigator.deviceMemory; /* undefined on FF/Safari = no signal */
+  const cores = navigator.hardwareConcurrency || 0;
   const conn = navigator.connection || {};
   const slowNet = !!conn.saveData || ['slow-2g', '2g', '3g'].includes(conn.effectiveType);
-  /* v9 M-01: 4GB/4-core describes half the world's mid phones and they
-     run lite fine - veryWeak is <=2GB only */
-  const veryWeak = mem <= 2;
-  const weak = mem <= 4 || cores <= 4;
-  const out = {};
-  if (veryWeak) { out.bgq = 'min'; out.glass = 'lite'; }
-  else if (weak) { out.bgq = 'lite'; out.glass = 'lite'; }
-  if (slowNet || veryWeak) out.video = 'still';      /* the videos are multi-MB */
-  return out;
-}
+  const videoTier = () => (reduced || slowNet ? 'still' : TARGET_TIERS.video);
 
-/* call AFTER initVariantState resolves so the auto decision is the last
-   word at boot (explicit user choices still short-circuit it, per key) */
-export function applyAutoTier() {
-  const t = detectTier();
-  const lab = readLab();
-  const patch = {};
-  for (const [k, v] of Object.entries(t)) if (lab[k] !== v && !userChoseTier(k)) patch[k] = v;
-  if (!Object.keys(patch).length) return null;
-  writeLab(patch);
-  /* honest breadcrumb for anyone (incl. Maurits reviewing on a phone)
-     wondering why the tiers moved */
-  console.info('[cyto] light tiers applied for this device/network:', patch,
-    '- any Variant Control tier change makes your own choice permanent.');
-  return patch;
+  /* strong positive evidence: upgrade before first paint of the heavy systems */
+  const strong = (mem ? mem >= 6 : cores >= 8) && cores >= 6;
+  if (strong) {
+    writeLab({ ...TARGET_TIERS, video: videoTier() });
+    return;
+  }
+
+  /* unknown/modest hardware: prove capability with a measured cadence probe
+     on the baseline, then enhance. ~1.2s of rAF sampling; sustained ~50fps
+     (median gap under 22ms tolerates one dropped frame) upgrades. */
+  const gaps = [];
+  let lastT = 0;
+  let raf = 0;
+  const sample = (now) => {
+    if (lastT) gaps.push(now - lastT);
+    lastT = now;
+    if (gaps.length < 60) { raf = requestAnimationFrame(sample); return; }
+    const sorted = [...gaps].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    if (median <= 22) {
+      writeLab({ ...TARGET_TIERS, video: videoTier() });
+      console.info('[cyto] device proved capable (median frame gap ' + median.toFixed(1) + 'ms) - full experience enabled.');
+    } else {
+      console.info('[cyto] baseline experience kept for this device (median frame gap ' + median.toFixed(1) + 'ms).');
+    }
+  };
+  /* wait for load so the probe measures steady-state, not startup jank */
+  if (document.readyState === 'complete') raf = requestAnimationFrame(sample);
+  else window.addEventListener('load', () => { raf = requestAnimationFrame(sample); }, { once: true });
+  window.addEventListener('pagehide', () => cancelAnimationFrame(raf), { once: true });
 }
