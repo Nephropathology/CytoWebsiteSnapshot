@@ -99,7 +99,17 @@ export default function PanelsInstrument() {
                 product. This compact media frame renders between price and
                 selector on mobile only (hidden >900px); the real gallery below
                 stays the accessible one, so this frame is decorative. */}
-            <div className="jv-buy-media" aria-hidden="true"><img {...imgProps(shots[idx], '(max-width: 720px) 44vw, 320px')} alt="" /></div>
+            <div className="jv-buy-media" aria-hidden="true"><img {...imgProps(shots[idx], '(max-width: 720px) 92vw, 320px')} alt="" /></div>
+            {/* Maurits 2026-08-10: on PHONES the clickable gallery thumbs sit
+                right under the buy-box image (the desktop gallery is hidden
+                there); css shows this strip <=900px only */}
+            <div className="jv-thumbs jv-buy-thumbs" role="group" aria-label={`${m.name} images`}>
+              {shots.map((src, i) => (
+                <button key={src} type="button" className={'jv-thumb' + (i === idx ? ' on' : '')} aria-pressed={i === idx} aria-label={`View image ${i + 1} of ${shots.length}`} onClick={() => setShot(i)}>
+                  <img src={src + '.thumb.jpg'} onError={(e) => { if (e.currentTarget.src !== src) e.currentTarget.src = src; }} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
 
             <div className="jv-selector" role="radiogroup" aria-label="Choose your panel">
               <span className="jv-selector-l">Choose your panel</span>
@@ -237,12 +247,16 @@ export default function PanelsInstrument() {
           times" image band and the family-scaling animation told the same story
           back to back - they are ONE section now, the band's copy folded into
           the animation's framing (the animation carries the visual). */}
+      {/* Maurits 2026-08-10 round 3: 1.8 viewports undocked before the docking
+          read as complete - hold the pin much longer (same track register as
+          the glasses melanopsin sweep, plus a bit) */}
       <PinnedMech
         mech={FamilyScaling}
         kicker="The panel family"
         title={<>One head, <b>docked more times.</b></>}
         caption="Duplex, Triplex and Pentaplex are exact integer gangs of the One's 70-LED head: 140, 210 and 350 LEDs in one chassis, and the Zero is one half-head of 35. Same LEDs, same 660 + 850 nm board, same fixed 1.3 : 1 ratio - a bigger panel simply covers more of you. The family steps from x3 straight to x5."
-        viewports={1.8}
+        viewports={3}
+        mobileViewports={2.4}
       />
 
       {/* ---- image + text band 2 (brief 34 rethink): evening is an OPTION the

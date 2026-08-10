@@ -62,7 +62,16 @@ export default function GlassesInstrument() {
             {/* Codex finding 4 (see PanelsInstrument): the product must appear
                 in the first phone viewport - shape/appearance is the core
                 decision input for glasses. Mobile-only, decorative. */}
-            <div className="jv-buy-media" aria-hidden="true"><img {...imgProps(imgs[img], '(max-width: 720px) 44vw, 320px')} alt="" /></div>
+            <div className="jv-buy-media" aria-hidden="true"><img {...imgProps(imgs[img], '(max-width: 720px) 92vw, 320px')} alt="" /></div>
+            {/* Maurits 2026-08-10: phone gallery thumbs directly under the
+                buy-box image, same as the panels page */}
+            <div className="jv-thumbs jv-buy-thumbs" role="group" aria-label="CytoSleep images">
+              {imgs.map((src, i) => (
+                <button key={i} type="button" className={'jv-thumb' + (i === img ? ' on' : '')} aria-pressed={i === img} aria-label={`View image ${i + 1} of ${imgs.length}`} onClick={() => setImg(i)}>
+                  <img src={src + '.thumb.jpg'} onError={(e) => { if (e.currentTarget.src !== src) e.currentTarget.src = src; }} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
             <p className="jv-fit"><span>Best for</span> reading screens after dark without losing sleep.</p>
             <BuyButton label="Add to cart" price={GLASSES.price_eur} id="cytosleep" name="CytoSleep glasses" />
             <ul className="jv-trust">

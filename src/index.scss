@@ -1686,11 +1686,6 @@ h3 {
   }
 }
 
-@media (width > 1100px) {
-  .split .home-otg .otg {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 
 /* A-H1 (deep audit 2026-07-23): with the four-control header the 15px mark
    still overlapped both neighbours by 3.5px at 320 - 13px (83px wide) keeps
@@ -5202,6 +5197,13 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
 
 .site-header--dark .dnc-now {
   color: var(--accent-warm);
+}
+
+/* Maurits 2026-08-10: the Now chip stayed ORANGE at night (accent-warm is
+   the warm register) - at night it follows the purple night accent */
+[data-carbon-theme="night"] .dnc-now,
+[data-carbon-theme="night"] .site-header--dark .dnc-now {
+  color: var(--accent);
 }
 @media (width <=720px) {
   .dnc-range {
@@ -16053,8 +16055,10 @@ html.theme-scrub .inst-readout .hint {
     display: block;
     overflow: hidden;
     border: 1px solid var(--frame);
-    aspect-ratio: 4 / 3;
-    margin-block: $spacing-04 $spacing-05;
+    /* Maurits 2026-08-10: was 4/3 - shallower frame so image + thumbs +
+       model selector all land in the first phone viewport */
+    aspect-ratio: 16 / 10;
+    margin-block: $spacing-04 $spacing-03;
   }
 
   .jv-buy-media img {
@@ -16062,6 +16066,19 @@ html.theme-scrub .inst-readout .hint {
     block-size: 100%;
     inline-size: 100%;
     object-fit: cover;
+  }
+}
+
+/* Maurits 2026-08-10: phone-only gallery thumbs strip directly under the
+   buy-box image (the desktop two-column layout keeps its own gallery) */
+.jv-buy-thumbs {
+  display: none;
+}
+
+@media (width <=900px) {
+  .jv-buy-thumbs {
+    display: grid;
+    margin-block: 0 $spacing-05;
   }
 }
 
@@ -16476,8 +16493,10 @@ html.theme-scrub .inst-readout .hint {
   }
 
   .jv-grid > .jv-gallery {
-    grid-column: 1;
-    grid-row: 2;
+    /* Maurits 2026-08-10 round 3: with the buy-box image + thumbs strip on
+       phones this second gallery under the first viewport was a DUPLICATE -
+       phones get one gallery, in the buy box */
+    display: none;
   }
 
   .jv-selector {
@@ -19612,5 +19631,23 @@ html[data-orbmat="o9"] .inst-stage--big .orb-ball::before{
    (every accordion sitewide: home FAQ, glasses FAQ, panels FAQ, faq page) */
 :is(h2, h3):has(+ .cds--accordion) {
   padding-block-end: 0.75rem;
+}
+
+/* Maurits 2026-08-10 round 2: ALL transmission-graph rows go three-across on
+   desktop - the glasses page's 72rem wrap only auto-fitted two columns.
+   (Lives at the end of the sheet: the base .otg auto-fit rule would
+   otherwise win the cascade at equal specificity.) */
+@media (width > 1100px) {
+  .otg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Maurits 2026-08-10 round 3: the product pages' FIRST section (the jv hero
+   on panels + glasses) runs at 2/5 of the standard no-rule section padding,
+   so the full buy column - image, thumbs, every product button - lands in
+   the first viewport */
+.variant-a .section.no-rule.jv-hero {
+  padding-block: calc(clamp(2.5rem, 5vw, 5rem) * 0.4);
 }
 
