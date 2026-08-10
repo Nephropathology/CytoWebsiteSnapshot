@@ -40,7 +40,7 @@ export default function GlassesInstrument() {
     <>
       {/* #15: Joovv-style commerce hero - gallery left, buy box right (same .jv-
           register as the Panels redo). All values real, from the spectrometer. */}
-      <section className="section no-rule jv-hero">
+      <section className="section no-rule jv-hero jv-hero--glasses">
         <div className="wrap jv-grid">
           <div className="jv-gallery">
             <div className="jv-main"><img {...imgProps(imgs[img], '(max-width: 720px) 92vw, 700px')} alt="CytoSleep glasses" fetchpriority="high" /></div>
