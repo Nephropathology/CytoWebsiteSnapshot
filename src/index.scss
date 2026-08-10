@@ -16075,13 +16075,16 @@ html.theme-scrub .inst-readout .hint {
 }
 
 /* Maurits 2026-08-10: phone-only gallery thumbs strip directly under the
-   buy-box image (the desktop two-column layout keeps its own gallery) */
-.jv-buy-thumbs {
+   buy-box image (the desktop two-column layout keeps its own gallery).
+   Compound selector on purpose: the shared .jv-thumbs base rule declares
+   display:grid LATER in the sheet and would win at equal specificity -
+   that put a duplicate strip under the desktop price. */
+.jv-thumbs.jv-buy-thumbs {
   display: none;
 }
 
 @media (width <=900px) {
-  .jv-buy-thumbs {
+  .jv-thumbs.jv-buy-thumbs {
     display: grid;
     margin-block: 0 $spacing-05;
   }
