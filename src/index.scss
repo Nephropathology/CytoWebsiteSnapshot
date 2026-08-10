@@ -8933,7 +8933,11 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
       color-mix(in srgb, #ff5a26 calc(var(--lit) * 100%), #241017));
   /* height-driven with a hard width cap: the box is min(rowH, cellW) in both
      axes, so no model geometry can push a diode outside the chassis */
-  block-size: 100%;
+  /* Maurits 2026-08-10: the real product's diode size is CONSTANT across the
+     family - row-filling LEDs made the 7-row Zero's diodes twice the One's
+     and they burst the chassis (and the viewport) on phones. Normalise to
+     the 14-row head: rph 14 -> full row, rph 7 (Zero) -> half row. */
+  block-size: calc(100% * var(--rph, 14) / 14);
   box-shadow:
     0 0 calc(var(--lit) * 12px) rgba(255, 112, 56, calc(var(--lit) * 0.95)),
     0 0 calc(var(--lit) * 26px) calc(var(--lit) * 4px) rgba(255, 72, 24, calc(var(--lit) * 0.5));
