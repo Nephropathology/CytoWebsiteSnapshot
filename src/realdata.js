@@ -61,7 +61,9 @@ export const GALLERY = {
   zero: [PHOTO.zero, DL + 'Zero/originals/Zero2.png', DL + 'Zero/originals/Zero3.png'],
   one: [PHOTO.one, DL + 'One/originals/OneImage2.jpg', DL + 'One/originals/OneImage3_2.jpg'],
   'one-plus': [PHOTO['one-plus'], DL + 'OnePlus/originals/OnePlusImage2.jpg', DL + 'OnePlus/originals/OnePlusImage3.jpg'],
-  duplex: [PHOTO.duplex, DL + 'Duplex/originals/1_c90fa3e7-73c8-4ccd-8171-a37bb2e71861.png', DL + 'Duplex/originals/DuplexImage3.jpg', DL + 'Duplex/originals/5.png', DL + 'Duplex/originals/3_a050212b-67e9-46a3-b2eb-245e8cce81bb.png'],
+  /* Maurits 2026-08-10: image 2 (1_c90fa3e7) dropped - five thumbs overflowed
+     the phone gallery strip */
+  duplex: [PHOTO.duplex, DL + 'Duplex/originals/DuplexImage3.jpg', DL + 'Duplex/originals/5.png', DL + 'Duplex/originals/3_a050212b-67e9-46a3-b2eb-245e8cce81bb.png'],
   /* brief 8: Triplex + Pentaplex were one-shot galleries; these are each model's OWN
      product-page shots found on disk (lit front, lit room context, chassis back). */
   triplex: [PHOTO.triplex, DL + 'Triplex/originals/1_307c3f5a-9654-45b3-b22b-9340e958bf9d.png', DL + 'Triplex/originals/TriplexImage3.jpg', DL + 'Triplex/originals/2_4e9ed6e2-98a2-4f9f-b776-3ebad88949c7.png'],
