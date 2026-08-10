@@ -17,7 +17,6 @@ export default function Footer() {
           <RouterLink to="/science">Articles + interviews</RouterLink>
           <RouterLink to="/faq">FAQ</RouterLink>
           <RouterLink to="/manuals">Manuals</RouterLink>
-          <RouterLink to="/glasses">Transmission data</RouterLink>
         </div>
         <div>
           <h5>Company</h5>

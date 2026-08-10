@@ -14,6 +14,7 @@
 );
 @use '@carbon/styles/scss/themes';
 @use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/layout' as carbonlayout;
 @use '@carbon/styles/scss/reset';
 @use '@carbon/styles/scss/type';
 @use '@carbon/styles/scss/components/accordion';
@@ -30,4 +31,13 @@
    per data-carbon-theme once circadian.jsx stamps the attribute */
 :root {
   @include theme.theme(themes.$white);
+  /* Maurits 2026-08-10 (accordion headings had ZERO inline padding): the
+     component partials emit clamp()s over the GLOBAL layout scale that only
+     the full styles.css bundle used to define at :root - emit it here too,
+     plus the min/max bounds the clamp()s reference. */
+  @include carbonlayout.emit-layout-tokens;
+  --cds-layout-size-height-min: 0px;
+  --cds-layout-size-height-max: 999999999px;
+  --cds-layout-density-padding-inline-min: 0px;
+  --cds-layout-density-padding-inline-max: 999999999px;
 }

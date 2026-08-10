@@ -4,7 +4,6 @@ import { useParams, Link as RouterLink } from 'react-router-dom';
 import { Accordion, AccordionItem, TextInput, TextArea, Button } from '@carbon/react';
 import { ArrowRight } from '@carbon/icons-react';
 import Reveal from '../components/Reveal.jsx';
-import SectionVideo from '../components/SectionVideo.jsx';
 import PinnedMech from '../components/PinnedMech.jsx';
 import Melanopsin480Sweep from '../lab/Melanopsin480Sweep.jsx';
 const sp = (n) => `var(--cds-spacing-${n})`;
@@ -534,29 +533,17 @@ export default function ContentPage({ slug: fixedSlug }) {
           <figure className="cp-frame"><img {...imgProps(asUrl(hero.src), '(max-width: 720px) 92vw, 860px')} alt={hero.alt || ''} fetchpriority="high" /></figure>
         </div></section>
       )}
-      {slug === 'about' && (
-        <section className="section no-rule about-name">
-          <div className="wrap">
-            <p className="eyebrow">What the name means</p>
-            <p className="lead about-name-line">Cyto is the Greek <b>kytos</b>: the cell. Red and near-infrared light, 660 and 850 nm, is the band the research follows into tissue toward the cell - and the mitochondria most often named as its absorption site. LED is the instrument that makes that band repeatable.</p>
-          </div>
-        </section>
-      )}
       {slug === 'about' ? (
-        /* Maurits 2026-07-24 evening ("absolute nonsensical garbage, make a
-           sensible page, use the current one as a baseline"): the eclipse
-           SCRUB is gone (its 160vh runway read as a broken orange blob over
-           dead space on a short page). One calm flow now: mission -> the two
-           instruments as a STATIC band -> engineering as a copy+figure split
-           -> the founding story. Everything on the same themed sheets as the
-           rest of the site. */
+        /* Maurits 2026-08-10 restructure: the kytos "what the name means"
+           block and the "One head, layer by layer" engineering split are
+           GONE. One sheet carries the full poured story (Our Mission first,
+           then the founding Q&A + values + links), and the sun/moon tiles sit
+           below it, title-less. */
         <>
           <section className="section cp-body"><div className="wrap cp-measure">
-            {d.sections[0] && <Section s={d.sections[0]} />}
+            {(d.sections || []).map((s, i) => <Section key={i} s={s} />)}
           </div></section>
           <section className="section no-rule about-inst"><div className="wrap">
-            <p className="eyebrow">The two instruments</p>
-            <h2>The sun for your day, <b>the moon for your night.</b></h2>
             <div className="about-inst-grid">
               <RouterLink to="/panels" className="about-inst-card about-inst-card--sun">
                 <span className="about-inst-disc" aria-hidden="true" />
@@ -571,36 +558,14 @@ export default function ContentPage({ slug: fixedSlug }) {
                 <span className="go">Glasses <ArrowRight size={16} /></span>
               </RouterLink>
             </div>
-            <p className="cite about-inst-cite">One rhythm, two instruments.</p>
-          </div></section>
-          {/* Maurits 2026-07-24: About is PEOPLE-FREE (the circle photo was a
-              glasses-page affiliate shot mislabeled "founder" in the content
-              pour - truth rule). The centrepiece is ENGINEERING: the One head
-              exploded layer by layer, rendered in Blender from the verified
-              lattice geometry (ledpattern.js), turning slowly. */}
-          <section className="section no-rule about-eng"><div className="wrap">
-            <div className="about-eng-split">
-              <div className="about-eng-copy">
-                <p className="eyebrow">Engineered, not assembled</p>
-                <h2>One head, <b>layer by layer.</b></h2>
-                <p className="lead">Chassis, board, lens: and between them the 70-diode lattice every CytoLED head carries, 660 and 850 nm in their real diagonal chains. The animation is rendered from the same verified geometry the product pages animate - nothing decorative, nothing invented.</p>
-              </div>
-              <figure className="about-eng-fig">
-                <SectionVideo
-                  src="forge-assets/video/about/led-exploded.mp4"
-                  webm="forge-assets/video/about/led-exploded.webm"
-                  poster="forge-assets/video/about/led-exploded-poster.jpg"
-                />
-                <figcaption className="pmech-cap">The One head, exploded. Blender render from the measured lattice.</figcaption>
-              </figure>
-            </div>
-          </div></section>
-          <section className="section cp-body"><div className="wrap cp-measure">
-            {(d.sections || []).slice(1).map((s, i) => <Section key={i} s={s} />)}
           </div></section>
         </>
       ) : withRail ? (
         <section className="section no-rule cp-shellwrap"><div className="wrap">
+          {/* Maurits 2026-08-10: the railed policy pages (terms, privacy) get the
+              same solid themed-glass sheet as returns/manuals (.cp-measure) and
+              the editorial shell - bare prose on the canvas read as unfinished */}
+          <div className="cp-sheet">
           <div className="cp-shell">
             <aside className="cp-rail" aria-label="Table of contents">
               <nav className="cp-toc" aria-label="Contents">
@@ -637,6 +602,7 @@ export default function ContentPage({ slug: fixedSlug }) {
                 <div className="cp-sec" id={'sec-' + i} key={i}><Section s={s} /></div>
               ))}
             </div>
+          </div>
           </div>
         </div></section>
       ) : (

@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer';
+const OUT = 'C:/Users/mclgm/AppData/Local/Temp/claude/C--Users-mclgm-Documents-WebsiteForSnapshotHost/c74c97d3-fa80-4d8c-a4a7-423948f64f83/scratchpad/';
+const b = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const pg = await b.newPage();
+await pg.setViewport({ width: 1440, height: 900 });
+await pg.goto('http://127.0.0.1:8250/?mode=day#/faq', { waitUntil: 'load', timeout: 60000 });
+await new Promise((r) => setTimeout(r, 2400));
+await pg.evaluate(() => { const h = document.querySelectorAll('.cds--accordion__heading')[1]; h.scrollIntoView({ block: 'center' }); h.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); });
+await pg.evaluate(() => { const h = document.querySelectorAll('.cds--accordion__heading')[0]; h.click(); });
+await new Promise((r) => setTimeout(r, 700));
+await pg.screenshot({ path: OUT + 'v2-acc.png' });
+/* home OTG (desktop 3-across) */
+await pg.goto('http://127.0.0.1:8250/?mode=day#/', { waitUntil: 'load', timeout: 60000 });
+await new Promise((r) => setTimeout(r, 2600));
+await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r2) => setTimeout(r2, 40)); } });
+await pg.evaluate(() => { const el = document.querySelector('.home-otg'); if (el) el.scrollIntoView({ block: 'center' }); });
+await new Promise((r) => setTimeout(r, 900));
+await pg.screenshot({ path: OUT + 'v2-home-otg.png' });
+await b.close();
+console.log('done');

@@ -1677,6 +1677,21 @@ h3 {
   }
 }
 
+/* Maurits 2026-08-10: on desktop the home graphs read like the glasses page -
+   THREE ACROSS. The split's narrow right column stacked them vertically, so
+   the graph row now spans the full split width below the copy. */
+@media (width > 720px) {
+  .split .home-otg {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width > 1100px) {
+  .split .home-otg .otg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* A-H1 (deep audit 2026-07-23): with the four-control header the 15px mark
    still overlapped both neighbours by 3.5px at 320 - 13px (83px wide) keeps
    >=10px of daylight between every hit rectangle down to 320. */
@@ -5315,8 +5330,13 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
   }
 }
 
+/* Maurits 2026-08-10 REVERSAL of the 07-28 flush-left ruling: with the
+   accent-spine hover (inset 3px box-shadow below) the flush title put the
+   spine ON the first letter. Every accordion heading now carries real
+   inline padding so the spine never touches the question; the answers
+   align with the padded question text. */
 .site .cds--accordion__heading {
-  padding-inline-start: 0;
+  padding-inline-start: 1rem;
   transition: background-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -5326,7 +5346,7 @@ $mask: "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox
 }
 
 .site .cds--accordion__content {
-  padding-inline-start: 0;
+  padding-inline-start: 1rem;
 }
 
 /* FAQ accordion hover (Maurits 2026-07-28: "terrible"): Carbon's raw
@@ -19583,3 +19603,14 @@ html[data-orbmat="o9"] .inst-stage--big .orb-ball::before{
 }
 
 /* (the V5-02 flip-halo rules live beside the BUG-01 hero-copy transition block) */
+
+/* ============================================================================
+   Maurits 2026-08-10 punch list
+   ============================================================================ */
+
+/* a little breathing room between a section title and the accordion under it
+   (every accordion sitewide: home FAQ, glasses FAQ, panels FAQ, faq page) */
+:is(h2, h3):has(+ .cds--accordion) {
+  padding-block-end: 0.75rem;
+}
+
